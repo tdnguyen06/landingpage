@@ -1,0 +1,574 @@
+{
+  "meta": {
+    "title": "Hệ Sinh Thái Đào Tạo Kỹ Sư Công Nghệ Thực Chiến",
+    "subtitle": "3 chương trình đào tạo chính thức từ AI5 & MMO5A — Giữ nguyên lộ trình, quyền lợi, học phí công bố và định hướng nghề nghiệp thực tế.",
+    "unavailableLabel": "Chưa công bố",
+    "primaryWebsite": "https://ai5.vn",
+    "announcementText": "3 Chương trình đào tạo chính thức: AI Engineer 360 • AI Mobile App Engineer Pro • Embedded & IoT Engineer"
+  },
+  "programs": [
+    {
+      "id": "ai-engineer-360",
+      "shortLabel": "AI Engineer 360",
+      "brand": "AI5 | AI ENGINEER 360",
+      "brandBadge": "AI5",
+      "name": "AI ENGINEER 360",
+      "subtitle": null,
+      "slogan": "Dùng AI để xây dựng sản phẩm AI.",
+      "description": "Lộ trình 12 tháng từ nền tảng lập trình, hạ tầng và dữ liệu đến phát triển ứng dụng AI thực tế.",
+      "orientation": [
+        "Có thể bắt đầu từ số 0",
+        "Học đến đâu, xây sản phẩm đến đó",
+        "Hoàn thiện hồ sơ năng lực"
+      ],
+      "messaging": [],
+      "duration": "12 tháng",
+      "learningFormat": "Online",
+      "totalSessions": null,
+      "classSize": "Lớp tối đa 6 học viên, có hỗ trợ cá nhân",
+      "techStack": [
+        "Python & Git",
+        "Hạ tầng CNTT",
+        "Dữ liệu",
+        "Machine Learning",
+        "Deep Learning",
+        "LLM, RAG & Agent",
+        "Triển khai AI",
+        "AI5LMS"
+      ],
+      "roadmapTitle": "Lộ trình đào tạo 8 giai đoạn",
+      "roadmapTotalNote": null,
+      "roadmap": [
+        {
+          "order": 1,
+          "phase": null,
+          "title": "Nền tảng Python & Git",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 2,
+          "phase": null,
+          "title": "Hạ tầng CNTT",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 3,
+          "phase": null,
+          "title": "Dữ liệu",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 4,
+          "phase": null,
+          "title": "Machine Learning",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 5,
+          "phase": null,
+          "title": "Deep Learning",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 6,
+          "phase": null,
+          "title": "LLM, RAG & Agent",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 7,
+          "phase": null,
+          "title": "Triển khai AI",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 8,
+          "phase": null,
+          "title": "Đồ án & Portfolio",
+          "duration": null,
+          "description": null
+        }
+      ],
+      "capstone": null,
+      "privilegesTitle": "Đặc quyền học viên AI5",
+      "privileges": [
+        {
+          "title": "Lớp tối đa 6 học viên, có hỗ trợ cá nhân.",
+          "details": []
+        },
+        {
+          "title": "Giảng viên/chuyên gia trên 8 năm kinh nghiệm trong AI & dữ liệu.",
+          "details": []
+        },
+        {
+          "title": "Đồng hành cùng chuyên gia từng và đang làm việc với IBM, SK, NVIDIA.",
+          "details": []
+        },
+        {
+          "title": "Tiếp cận tài liệu kỹ thuật chính thức từ NVIDIA.",
+          "details": []
+        },
+        {
+          "title": "Cập nhật công nghệ AI và bài toán thực tế từ doanh nghiệp, địa phương.",
+          "details": []
+        },
+        {
+          "title": "Giao lưu, trao đổi cùng chuyên gia quốc tế.",
+          "details": []
+        },
+        {
+          "title": "Hỗ trợ CV, portfolio và luyện phỏng vấn kỹ thuật.",
+          "details": []
+        },
+        {
+          "title": "Quản lý lớp chuyên nghiệp, đồng hành, theo dõi tiến độ, hỗ trợ giải đáp 24/7.",
+          "details": []
+        },
+        {
+          "title": "Có ghi hình 100% buổi học, học lại không giới hạn.",
+          "details": []
+        },
+        {
+          "title": "Update kiến thức cùng khóa sau, mở rộng kỹ năng và công nghệ mới.",
+          "details": []
+        }
+      ],
+      "benefitsTitle": "Những lợi ích chính",
+      "benefits": [
+        {
+          "title": "Có thể bắt đầu từ số 0",
+          "description": null,
+          "items": [
+            "Đánh giá đầu vào.",
+            "Hướng dẫn từng giai đoạn.",
+            "Theo sát tiến độ trên AI5LMS."
+          ]
+        },
+        {
+          "title": "Học đến đâu, xây sản phẩm đến đó",
+          "description": null,
+          "items": [
+            "Xử lý và gắn nhãn dữ liệu.",
+            "Huấn luyện mô hình.",
+            "Xây trợ lý tra cứu tài liệu.",
+            "Triển khai ứng dụng AI."
+          ]
+        },
+        {
+          "title": "Hoàn thiện hồ sơ năng lực",
+          "description": null,
+          "items": [
+            "Có mã nguồn.",
+            "Có sản phẩm demo.",
+            "Có báo cáo kiểm thử.",
+            "Có dự án được giảng viên đánh giá."
+          ]
+        }
+      ],
+      "outcomes": {
+        "roles": [
+          "AI Application Developer",
+          "Machine Learning Engineer",
+          "AI Automation Developer"
+        ],
+        "outputLevel": "Đầu ra hướng tới năng lực Fresher → Junior.",
+        "jobPlacementCommitment": null
+      },
+      "pricing": {
+        "originalFee": null,
+        "discountedFee": null,
+        "promoDeadline": null
+      },
+      "enrollment": {
+        "websiteUrl": "https://ai5.vn",
+        "websiteLabel": "ai5.vn",
+        "keyword": "AI360",
+        "instruction": "Nhắn tin với từ khóa AI360 để nhận lộ trình và ưu đãi tháng tri ân.",
+        "schedule": null,
+        "conditions": null
+      }
+    },
+    {
+      "id": "ai-mobile-app-engineer-pro",
+      "shortLabel": "AI Mobile App Engineer Pro",
+      "brand": "MMO5A | Học viện khởi nghiệp sáng tạo từ công nghệ",
+      "brandBadge": "MMO5A",
+      "name": "AI MOBILE APP ENGINEER PRO",
+      "subtitle": "Học viện khởi nghiệp sáng tạo từ công nghệ",
+      "slogan": "Đào tạo theo định hướng sản phẩm thật – xây app thật – phát hành thật – có người dùng thật.",
+      "description": "Từ ý tưởng đến khi app lên Google Play hoặc App Store. Quy mô 8 giai đoạn – 40 buổi học chính (chưa tính đồ án cuối khóa).",
+      "orientation": [
+        "Đào tạo theo định hướng sản phẩm thật – xây app thật – phát hành thật – có người dùng thật.",
+        "Từ ý tưởng đến khi app lên Google Play hoặc App Store."
+      ],
+      "messaging": [
+        "Học để xây app thật.",
+        "Phát hành thật.",
+        "Có người dùng thật.",
+        "Chứng minh năng lực thật."
+      ],
+      "duration": "5–6 tháng",
+      "learningFormat": "Online",
+      "totalSessions": "40 buổi học chính, chưa tính đồ án",
+      "classSize": "Giới hạn 6 học viên/lớp",
+      "techStack": [
+        "React Native",
+        "TypeScript",
+        "API",
+        "AI Automation",
+        "iOS / Android",
+        "Google Play / App Store"
+      ],
+      "roadmapTitle": "Lộ trình đào tạo 8 giai đoạn",
+      "roadmapTotalNote": "Tổng cộng: 40 buổi học chính.",
+      "roadmap": [
+        {
+          "order": 1,
+          "phase": null,
+          "title": "Tư duy Mobile Product và lộ trình nghề nghiệp",
+          "duration": "3 buổi",
+          "description": "Hiểu app thương mại, quy trình sản phẩm và tiêu chuẩn Fresher Mobile."
+        },
+        {
+          "order": 2,
+          "phase": null,
+          "title": "JavaScript, TypeScript & React Native Core",
+          "duration": "6 buổi",
+          "description": "Nền tảng code, component, hooks, debug và cấu trúc source code."
+        },
+        {
+          "order": 3,
+          "phase": null,
+          "title": "UI/UX Mobile App & Design System",
+          "duration": "6 buổi",
+          "description": "Xây giao diện đẹp, trải nghiệm tốt, navigation và design system."
+        },
+        {
+          "order": 4,
+          "phase": null,
+          "title": "API, Authentication & Data Flow",
+          "duration": "8 buổi",
+          "description": "Làm app có dữ liệu thật, đăng nhập, phân quyền, state và xử lý lỗi."
+        },
+        {
+          "order": 5,
+          "phase": null,
+          "title": "Mobile Features & Tích hợp thiết bị",
+          "duration": "5 buổi",
+          "description": "Camera, Notification, Deep link, QR, Maps/Location, Realtime, Offline."
+        },
+        {
+          "order": 6,
+          "phase": null,
+          "title": "AI Automation trong Mobile App",
+          "duration": "4 buổi",
+          "description": "Tích hợp AI: chatbot, gợi ý, phân tích dữ liệu, tự động hóa sản phẩm."
+        },
+        {
+          "order": 7,
+          "phase": null,
+          "title": "Tối ưu hiệu năng, bảo mật & kiểm thử",
+          "duration": "5 buổi",
+          "description": "Tối ưu tốc độ. Bảo mật dữ liệu. Test. Review code. Checklist release."
+        },
+        {
+          "order": 8,
+          "phase": null,
+          "title": "Build Release, Store Submission & Nghề nghiệp",
+          "duration": "3 buổi",
+          "description": "Build app. Hồ sơ Store. CV/Portfolio. Demo phỏng vấn."
+        }
+      ],
+      "capstone": {
+        "note": "Đồ án cuối khóa không tính trong 40 buổi học chính.",
+        "description": "Xây dựng một ứng dụng iOS/Android có định hướng phát hành, có người dùng thật để làm minh chứng năng lực nghề nghiệp."
+      },
+      "privilegesTitle": "Đặc quyền học viên",
+      "privileges": [
+        {
+          "title": "Lớp giới hạn 6 học viên",
+          "details": [
+            "Đào tạo sát sao.",
+            "Giảng viên theo sát từng học viên."
+          ]
+        },
+        {
+          "title": "Đào tạo sát sao, hỗ trợ 1:1",
+          "details": [
+            "Review code.",
+            "Xử lý lỗi.",
+            "Hoàn thiện sản phẩm.",
+            "Chuẩn bị CV/Portfolio và luyện demo."
+          ]
+        },
+        {
+          "title": "Học một lần – quay lại học không giới hạn",
+          "details": [
+            "Cập nhật công nghệ.",
+            "Cập nhật chính sách Store.",
+            "AI Automation.",
+            "Hoàn thiện sản phẩm."
+          ]
+        },
+        {
+          "title": "Đội ngũ giảng viên cao cấp",
+          "details": [
+            "Tối thiểu 10 năm kinh nghiệm.",
+            "Ít nhất 3 năm ở vị trí Lead, Tech Lead, PM."
+          ]
+        },
+        {
+          "title": "Sản phẩm thật có người dùng",
+          "details": [
+            "Đồ án hướng tới app có người dùng đầu tiên.",
+            "Có feedback và dữ liệu thực tế."
+          ]
+        },
+        {
+          "title": "Làm quen pháp lý & Store Policy",
+          "details": [
+            "Privacy Policy.",
+            "Terms of Service.",
+            "Quyền truy cập dữ liệu.",
+            "Mô tả app.",
+            "Checklist Google Play & App Store."
+          ]
+        },
+        {
+          "title": "AI Automation trong sản phẩm",
+          "details": [
+            "Tích hợp AI API an toàn.",
+            "Chatbot.",
+            "Gợi ý nội dung.",
+            "Báo cáo thông minh.",
+            "Tự động hóa vận hành."
+          ]
+        },
+        {
+          "title": "Chứng chỉ & cơ hội nghề nghiệp",
+          "details": [
+            "Hỗ trợ định hướng chứng chỉ quốc tế.",
+            "Kết nối cơ hội tại doanh nghiệp, startup công nghệ hoặc cơ quan nhà nước."
+          ]
+        }
+      ],
+      "benefitsTitle": null,
+      "benefits": [],
+      "outcomes": {
+        "roles": [
+          "Fresher Mobile App Developer"
+        ],
+        "outputLevel": "Tối thiểu tương đương năng lực Fresher Mobile App Developer",
+        "jobPlacementCommitment": null
+      },
+      "pricing": {
+        "originalFee": "24.000.000 VNĐ",
+        "discountedFee": "18.000.000 VNĐ",
+        "promoDeadline": "Áp dụng hết 15/07/2026"
+      },
+      "enrollment": {
+        "websiteUrl": "https://ai5.vn",
+        "websiteLabel": "ai5.vn",
+        "keyword": null,
+        "instruction": "Đăng ký trực tiếp tại https://ai5.vn",
+        "schedule": null,
+        "conditions": null
+      }
+    },
+    {
+      "id": "embedded-iot-engineer",
+      "shortLabel": "Embedded & IoT Engineer",
+      "brand": "AI5 | Embedded & IoT Engineer",
+      "brandBadge": "AI5",
+      "name": "EMBEDDED & IoT ENGINEER",
+      "subtitle": "Kỹ sư Hệ nhúng & IoT",
+      "slogan": "Từ code đến thiết bị thông minh.",
+      "description": "9 tháng thực hành từ lập trình C, vi điều khiển STM32/ESP32, Firmware & Driver, FreeRTOS đến xây dựng, kết nối và kiểm thử thiết bị thông minh.",
+      "orientation": [
+        "Tự viết Firmware – tự vận hành thiết bị",
+        "Học trên kit, kiểm chứng trên phần cứng thật",
+        "Đồ án gắn với tình huống thực tế"
+      ],
+      "messaging": [],
+      "duration": "9 tháng",
+      "learningFormat": "Online",
+      "totalSessions": null,
+      "classSize": "Tối đa 10 học viên/lớp",
+      "techStack": [
+        "Lập trình C",
+        "Firmware",
+        "Vi điều khiển",
+        "Kết nối IoT",
+        "STM32",
+        "FreeRTOS",
+        "ESP32",
+        "AI5LMS"
+      ],
+      "roadmapTitle": "Lộ trình đào tạo 2 giai đoạn",
+      "roadmapTotalNote": null,
+      "roadmap": [
+        {
+          "order": 1,
+          "phase": "Giai đoạn 1: Nền tảng",
+          "title": "Lập trình C & Điện tử",
+          "duration": null,
+          "description": "Nền tảng lập trình C và kiến thức điện tử."
+        },
+        {
+          "order": 2,
+          "phase": "Giai đoạn 1: Nền tảng",
+          "title": "STM32 & Ngoại vi",
+          "duration": null,
+          "description": "Làm việc với vi điều khiển STM32 và các thiết bị ngoại vi."
+        },
+        {
+          "order": 3,
+          "phase": "Giai đoạn 1: Nền tảng",
+          "title": "Firmware & Driver",
+          "duration": null,
+          "description": "Phát triển Firmware và Driver."
+        },
+        {
+          "order": 4,
+          "phase": "Giai đoạn 2: Chuyên môn",
+          "title": "FreeRTOS",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 5,
+          "phase": "Giai đoạn 2: Chuyên môn",
+          "title": "ESP32 & IoT",
+          "duration": null,
+          "description": null
+        },
+        {
+          "order": 6,
+          "phase": "Giai đoạn 2: Chuyên môn",
+          "title": "Kiểm thử & Đồ án",
+          "duration": null,
+          "description": null
+        }
+      ],
+      "capstone": null,
+      "privilegesTitle": "Đặc quyền học viên AI5",
+      "privileges": [
+        {
+          "title": "Tối đa 10 học viên/lớp.",
+          "details": []
+        },
+        {
+          "title": "AI-Driver: cùng AI, tự kiểm chứng trên thiết bị thật.",
+          "details": []
+        },
+        {
+          "title": "Theo dõi tiến trình, bài nộp và phản hồi trên AI5LMS.",
+          "details": []
+        },
+        {
+          "title": "Kit cơ bản STM32 + ESP32, sử dụng thiết bị lab.",
+          "details": []
+        },
+        {
+          "title": "Đồ án chạy trên phần cứng thật, có portfolio và video demo.",
+          "details": []
+        },
+        {
+          "title": "Cam kết giới thiệu việc làm khi đạt chuẩn tốt nghiệp và hoàn thiện hồ sơ.",
+          "details": []
+        },
+        {
+          "title": "Ghi hình 100% buổi học, học lại không giới hạn.",
+          "details": []
+        },
+        {
+          "title": "Update kiến thức cùng khóa sau, mở rộng kỹ năng và công nghệ mới.",
+          "details": []
+        }
+      ],
+      "benefitsTitle": "Điểm đặc biệt khóa học",
+      "benefits": [
+        {
+          "title": "Tự viết Firmware – tự vận hành thiết bị",
+          "description": null,
+          "items": [
+            "9 tháng thực hành từ lập trình C đến xây dựng, kết nối và kiểm thử thiết bị thông minh."
+          ]
+        },
+        {
+          "title": "Học trên kit, kiểm chứng trên phần cứng thật",
+          "description": null,
+          "items": [
+            "Thực hành với STM32, ESP32 và thiết bị lab.",
+            "Dùng AI hỗ trợ viết code, đọc tài liệu và phân tích lỗi."
+          ]
+        },
+        {
+          "title": "Đồ án gắn với tình huống thực tế",
+          "description": null,
+          "items": [
+            "Lựa chọn phát triển hệ thống giám sát môi trường.",
+            "Điều khiển thiết bị từ xa hoặc gateway thu thập dữ liệu."
+          ]
+        },
+        {
+          "title": "Có sản phẩm để demo, có năng lực để bảo vệ",
+          "description": null,
+          "items": [
+            "Bàn giao mã nguồn.",
+            "Sơ đồ kết nối.",
+            "Kết quả kiểm thử.",
+            "Video hoạt động."
+          ]
+        },
+        {
+          "title": "Định hướng nghề nghiệp",
+          "description": null,
+          "items": [
+            "Embedded Firmware Engineer.",
+            "IoT Firmware Engineer.",
+            "Embedded Test Engineer."
+          ]
+        },
+        {
+          "title": "Lớp tối đa 10 học viên",
+          "description": null,
+          "items": [
+            "Để bao gồm kit cơ bản.",
+            "Sử dụng thiết bị lab.",
+            "Chấm bài và đồ án tiêu chuẩn."
+          ]
+        }
+      ],
+      "outcomes": {
+        "roles": [
+          "Embedded Firmware Engineer",
+          "IoT Firmware Engineer",
+          "Embedded Test Engineer"
+        ],
+        "outputLevel": null,
+        "jobPlacementCommitment": "Dành cho học viên đạt chuẩn tốt nghiệp và hoàn thiện hồ sơ ứng tuyển."
+      },
+      "pricing": {
+        "originalFee": null,
+        "discountedFee": null,
+        "promoDeadline": null
+      },
+      "enrollment": {
+        "websiteUrl": "https://ai5.vn",
+        "websiteLabel": "ai5.vn",
+        "keyword": "EMBEDDED",
+        "instruction": "Nhắn tin từ khóa EMBEDDED.",
+        "schedule": null,
+        "conditions": null
+      }
+    }
+  ]
+}
