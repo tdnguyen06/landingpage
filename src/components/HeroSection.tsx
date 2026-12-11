@@ -1,11 +1,11 @@
 import {
-  ArrowDown,
-  ArrowUpRight,
+  ArrowRight,
   CheckCircle2,
   Clock,
   Cpu,
   Laptop,
   Layers,
+  Play,
   Smartphone,
   Sparkles,
   Users,
@@ -15,11 +15,8 @@ import type { ProgramData } from '../types/program';
 import { UnavailableBadge } from './UnavailableBadge';
 
 interface HeroSectionProps {
-  subtitle: string;
-  programs: ProgramData[];
-  activeProgramId: string;
-  onSelectProgram: (id: string) => void;
-  unavailableLabel: string;
+  program: ProgramData;
+  onOpenRegisterModal: () => void;
 }
 
 const PROGRAM_ICONS: Record<string, typeof Sparkles> = {
@@ -28,20 +25,14 @@ const PROGRAM_ICONS: Record<string, typeof Sparkles> = {
   'embedded-iot-engineer': Cpu,
 };
 
-export function HeroSection({
-  subtitle,
-  programs,
-  activeProgramId,
-  onSelectProgram,
-  unavailableLabel,
-}: HeroSectionProps) {
+export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) {
   const [hoveredStageIndex, setHoveredStageIndex] = useState<number | null>(null);
-  const activeProgram = programs.find((p) => p.id === activeProgramId) ?? programs[0];
-  const barCount = Math.min(Math.max(activeProgram.roadmap.length, 6), 8);
+  const ActiveIcon = PROGRAM_ICONS[program.id] ?? Layers;
+  const barCount = Math.min(Math.max(program.roadmap.length, 6), 8);
   const inspectedStage =
     hoveredStageIndex !== null
-      ? activeProgram.roadmap[hoveredStageIndex]
-      : activeProgram.roadmap[activeProgram.roadmap.length - 1];
+      ? program.roadmap[hoveredStageIndex]
+      : program.roadmap[program.roadmap.length - 1];
 
   return (
     <section
@@ -52,92 +43,81 @@ export function HeroSection({
         {/* Left Column */}
         <div className="lg:col-span-7">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-            <Sparkles className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
-            <span>3 Chương Trình Đào Tạo Chính Thức • AI5 &amp; MMO5A • Online</span>
+            <ActiveIcon className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
+            <span>
+              {program.brand} • Hình thức {program.learningFormat}
+            </span>
           </div>
 
-          <h1 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-[var(--text-primary)] sm:text-5xl">
-            Từ nền tảng vững chắc đến{' '}
-            <span className="text-amber-600 dark:text-amber-400">sản phẩm AI, Mobile &amp; IoT thật</span>
+          <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            {program.name}
+            <span className="mt-2 block text-2xl text-amber-600 dark:text-amber-400 sm:text-3xl">
+              {program.slogan}
+            </span>
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            {subtitle}
+            {program.description}
           </p>
 
           <ul className="mt-6 space-y-2.5 text-sm text-[var(--text-secondary)]">
-            {programs.map((program) => (
-              <li key={program.id} className="flex items-start gap-2.5">
+            {program.orientation.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                <span>
-                  <strong className="text-[var(--text-primary)]">
-                    {program.shortLabel} ({program.duration} • {program.learningFormat}):
-                  </strong>{' '}
-                  {program.slogan}
-                </span>
+                <span>{item}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href={`#${activeProgram.id}`}
-              className="btn-gold inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold"
+            <button
+              type="button"
+              onClick={onOpenRegisterModal}
+              className="btn-gold inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold"
             >
-              <span>Xem chi tiết {activeProgram.shortLabel}</span>
-              <ArrowDown className="h-4 w-4" />
-            </a>
+              <span>Giữ chỗ lớp khai giảng</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
             <a
-              href="#tong-quan"
+              href="#lo-trinh"
               className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-emerald-400"
             >
-              <span>Xem tổng quan 3 khóa học</span>
+              <Play className="h-4 w-4 text-emerald-500" />
+              <span>Xem lộ trình đào tạo</span>
             </a>
           </div>
 
-          {/* Interactive 3-Program Selector Box */}
-          <div className="surface-card mt-8 rounded-2xl p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-[var(--text-primary)]">
-                Chọn nhanh chương trình để xem trước lộ trình
-              </span>
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">
-                Thông tin độc lập • Chỉ học Online
-              </span>
+          {/* Key Program Metrics Box */}
+          <div className="surface-card mt-8 grid grid-cols-2 gap-3 rounded-2xl p-4 sm:grid-cols-4">
+            <div className="surface-elevated rounded-xl p-3">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Thời gian</div>
+              <div className="mt-1 font-mono-tech text-sm font-extrabold text-amber-600 dark:text-amber-300">
+                {program.duration}
+              </div>
             </div>
-            <div className="grid gap-2.5 sm:grid-cols-3">
-              {programs.map((prog) => {
-                const Icon = PROGRAM_ICONS[prog.id] ?? Layers;
-                const isSelected = prog.id === activeProgram.id;
-                return (
-                  <button
-                    key={prog.id}
-                    type="button"
-                    onClick={() => {
-                      onSelectProgram(prog.id);
-                      setHoveredStageIndex(null);
-                    }}
-                    className={`flex cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition ${
-                      isSelected
-                        ? 'border-amber-400/70 bg-amber-400/10 shadow-[0_0_20px_-6px_rgba(250,204,21,0.35)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 hover:border-emerald-400/45'
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                        <Icon className="h-3.5 w-3.5" />
-                        {prog.brandBadge}
-                      </span>
-                      <span className="font-mono-tech text-[11px] font-semibold text-amber-600 dark:text-amber-300">
-                        {prog.duration}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 text-xs font-bold text-[var(--text-primary)] line-clamp-1">
-                      {prog.shortLabel}
-                    </div>
-                  </button>
-                );
-              })}
+            <div className="surface-elevated rounded-xl p-3">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Quy mô lớp</div>
+              <div className="mt-1 text-xs font-bold text-[var(--text-primary)]">
+                {program.classSize}
+              </div>
+            </div>
+            <div className="surface-elevated rounded-xl p-3">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Hình thức</div>
+              <div className="mt-1 text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                {program.learningFormat}
+              </div>
+            </div>
+            <div className="surface-elevated rounded-xl p-3">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Học phí ưu đãi</div>
+              <div className="mt-1">
+                {program.pricing.discountedFee ? (
+                  <span className="text-xs font-extrabold text-amber-600 dark:text-amber-300">
+                    {program.pricing.discountedFee}
+                  </span>
+                ) : (
+                  <UnavailableBadge label={program.unavailableLabel} compact />
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -148,35 +128,28 @@ export function HeroSection({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-500">
-                  {(() => {
-                    const ActiveIcon = PROGRAM_ICONS[activeProgram.id] ?? Layers;
-                    return <ActiveIcon className="h-5 w-5" />;
-                  })()}
+                  <ActiveIcon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] truncate">
-                    {activeProgram.brand}
+                  <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    {program.brand}
                   </div>
                   <div className="text-base font-extrabold text-[var(--text-primary)]">
-                    {activeProgram.name}
+                    {program.name}
                   </div>
                 </div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
                 <Laptop className="h-3 w-3" />
-                {activeProgram.learningFormat}
+                {program.learningFormat}
               </span>
             </div>
-
-            <p className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-3.5 py-2.5 text-xs italic text-[var(--text-secondary)]">
-              “{activeProgram.slogan}”
-            </p>
 
             {/* Interactive Ascending Stage Bar Visual */}
             <div className="surface-elevated mt-4 rounded-2xl p-4">
               <div className="mb-3 flex items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-[var(--text-secondary)]">
-                  {activeProgram.roadmapTitle}
+                  {program.roadmapTitle}
                 </span>
                 <span className="font-semibold text-amber-600 dark:text-amber-300">
                   Di chuột vào cột để xem
@@ -185,7 +158,7 @@ export function HeroSection({
 
               <div className="flex h-28 items-end gap-2">
                 {Array.from({ length: barCount }).map((_, idx) => {
-                  const stage = activeProgram.roadmap[idx];
+                  const stage = program.roadmap[idx];
                   const heightPercent = Math.round(32 + ((idx + 1) / barCount) * 68);
                   const isTopTwo = idx >= barCount - 2;
                   const isActiveBar =
@@ -241,7 +214,7 @@ export function HeroSection({
 
             {/* 3 Highlight Tech Tiles */}
             <div className="mt-4 grid grid-cols-3 gap-2.5">
-              {activeProgram.techStack.slice(0, 3).map((tech, idx) => (
+              {program.techStack.slice(0, 3).map((tech, idx) => (
                 <div key={tech} className="surface-elevated rounded-xl p-2.5 text-center">
                   <div
                     className={`truncate text-xs font-bold ${
@@ -263,33 +236,34 @@ export function HeroSection({
                 <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
                   <Clock className="h-3.5 w-3.5 text-emerald-500" />
                   <span>
-                    Thời gian: <strong className="text-[var(--text-primary)]">{activeProgram.duration}</strong>
+                    Thời gian: <strong className="text-[var(--text-primary)]">{program.duration}</strong>
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
                   <Users className="h-3.5 w-3.5 text-emerald-500" />
-                  <span>{activeProgram.classSize}</span>
+                  <span>{program.classSize}</span>
                 </div>
               </div>
 
               <div className="text-right">
-                {activeProgram.pricing.discountedFee ? (
+                {program.pricing.discountedFee ? (
                   <div className="rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-emerald-950">
-                    {activeProgram.pricing.discountedFee}
+                    {program.pricing.discountedFee}
                   </div>
                 ) : (
-                  <UnavailableBadge label={`Học phí: ${unavailableLabel}`} compact />
+                  <UnavailableBadge label={`Học phí: ${program.unavailableLabel}`} compact />
                 )}
               </div>
             </div>
 
-            <a
-              href={`#${activeProgram.id}`}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 transition hover:bg-emerald-500/20"
+            <button
+              type="button"
+              onClick={onOpenRegisterModal}
+              className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-amber-400/45 bg-amber-400/10 py-2.5 text-xs font-bold text-amber-700 dark:text-amber-300 transition hover:bg-amber-400 hover:text-emerald-950"
             >
-              <span>Xem đầy đủ nội dung {activeProgram.shortLabel}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+              <span>Đăng ký giữ chỗ ({program.learningFormat})</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </div>

@@ -1,0 +1,190 @@
+{
+  "id": "ai-mobile-app-engineer-pro",
+  "shortLabel": "AI Mobile App Engineer Pro",
+  "brand": "MMO5A | Học viện khởi nghiệp sáng tạo từ công nghệ",
+  "brandBadge": "MMO5A",
+  "name": "AI MOBILE APP ENGINEER PRO",
+  "subtitle": "Học viện khởi nghiệp sáng tạo từ công nghệ",
+  "slogan": "Đào tạo theo định hướng sản phẩm thật – xây app thật – phát hành thật – có người dùng thật.",
+  "description": "Từ ý tưởng đến khi app lên Google Play hoặc App Store. Quy mô 8 giai đoạn – 40 buổi học chính (chưa tính đồ án cuối khóa).",
+  "announcementText": "MMO5A | AI MOBILE APP ENGINEER PRO • Ưu đãi 18.000.000 VNĐ (hết 15/07/2026) • Giới hạn 6 học viên • Online",
+  "unavailableLabel": "Chưa công bố",
+  "orientation": [
+    "Đào tạo theo định hướng sản phẩm thật – xây app thật – phát hành thật – có người dùng thật.",
+    "Từ ý tưởng đến khi app lên Google Play hoặc App Store.",
+    "Quy mô 8 giai đoạn – 40 buổi học chính, chưa tính đồ án cuối khóa."
+  ],
+  "messaging": [
+    "Học để xây app thật.",
+    "Phát hành thật.",
+    "Có người dùng thật.",
+    "Chứng minh năng lực thật."
+  ],
+  "duration": "5–6 tháng",
+  "learningFormat": "Online",
+  "totalSessions": "40 buổi học chính, chưa tính đồ án",
+  "classSize": "Giới hạn 6 học viên/lớp",
+  "techStack": [
+    "React Native",
+    "TypeScript",
+    "API",
+    "AI Automation",
+    "iOS / Android",
+    "Google Play / App Store"
+  ],
+  "roadmapTitle": "Lộ trình đào tạo 8 giai đoạn",
+  "roadmapTotalNote": "Tổng cộng: 40 buổi học chính.",
+  "roadmap": [
+    {
+      "order": 1,
+      "phase": null,
+      "title": "Tư duy Mobile Product và lộ trình nghề nghiệp",
+      "duration": "3 buổi",
+      "description": "Hiểu app thương mại, quy trình sản phẩm và tiêu chuẩn Fresher Mobile."
+    },
+    {
+      "order": 2,
+      "phase": null,
+      "title": "JavaScript, TypeScript & React Native Core",
+      "duration": "6 buổi",
+      "description": "Nền tảng code, component, hooks, debug và cấu trúc source code."
+    },
+    {
+      "order": 3,
+      "phase": null,
+      "title": "UI/UX Mobile App & Design System",
+      "duration": "6 buổi",
+      "description": "Xây giao diện đẹp, trải nghiệm tốt, navigation và design system."
+    },
+    {
+      "order": 4,
+      "phase": null,
+      "title": "API, Authentication & Data Flow",
+      "duration": "8 buổi",
+      "description": "Làm app có dữ liệu thật, đăng nhập, phân quyền, state và xử lý lỗi."
+    },
+    {
+      "order": 5,
+      "phase": null,
+      "title": "Mobile Features & Tích hợp thiết bị",
+      "duration": "5 buổi",
+      "description": "Camera, Notification, Deep link, QR, Maps/Location, Realtime, Offline."
+    },
+    {
+      "order": 6,
+      "phase": null,
+      "title": "AI Automation trong Mobile App",
+      "duration": "4 buổi",
+      "description": "Tích hợp AI: chatbot, gợi ý, phân tích dữ liệu, tự động hóa sản phẩm."
+    },
+    {
+      "order": 7,
+      "phase": null,
+      "title": "Tối ưu hiệu năng, bảo mật & kiểm thử",
+      "duration": "5 buổi",
+      "description": "Tối ưu tốc độ. Bảo mật dữ liệu. Test. Review code. Checklist release."
+    },
+    {
+      "order": 8,
+      "phase": null,
+      "title": "Build Release, Store Submission & Nghề nghiệp",
+      "duration": "3 buổi",
+      "description": "Build app. Hồ sơ Store. CV/Portfolio. Demo phỏng vấn."
+    }
+  ],
+  "capstone": {
+    "note": "Đồ án cuối khóa không tính trong 40 buổi học chính.",
+    "description": "Xây dựng một ứng dụng iOS/Android có định hướng phát hành, có người dùng thật để làm minh chứng năng lực nghề nghiệp."
+  },
+  "privilegesTitle": "Đặc quyền học viên",
+  "privileges": [
+    {
+      "title": "Lớp giới hạn 6 học viên",
+      "details": [
+        "Đào tạo sát sao.",
+        "Giảng viên theo sát từng học viên."
+      ]
+    },
+    {
+      "title": "Đào tạo sát sao, hỗ trợ 1:1",
+      "details": [
+        "Review code.",
+        "Xử lý lỗi.",
+        "Hoàn thiện sản phẩm.",
+        "Chuẩn bị CV/Portfolio và luyện demo."
+      ]
+    },
+    {
+      "title": "Học một lần – quay lại học không giới hạn",
+      "details": [
+        "Cập nhật công nghệ.",
+        "Cập nhật chính sách Store.",
+        "AI Automation.",
+        "Hoàn thiện sản phẩm."
+      ]
+    },
+    {
+      "title": "Đội ngũ giảng viên cao cấp",
+      "details": [
+        "Tối thiểu 10 năm kinh nghiệm.",
+        "Ít nhất 3 năm ở vị trí Lead, Tech Lead, PM."
+      ]
+    },
+    {
+      "title": "Sản phẩm thật có người dùng",
+      "details": [
+        "Đồ án hướng tới app có người dùng đầu tiên.",
+        "Có feedback và dữ liệu thực tế."
+      ]
+    },
+    {
+      "title": "Làm quen pháp lý & Store Policy",
+      "details": [
+        "Privacy Policy.",
+        "Terms of Service.",
+        "Quyền truy cập dữ liệu.",
+        "Mô tả app.",
+        "Checklist Google Play & App Store."
+      ]
+    },
+    {
+      "title": "AI Automation trong sản phẩm",
+      "details": [
+        "Tích hợp AI API an toàn.",
+        "Chatbot.",
+        "Gợi ý nội dung.",
+        "Báo cáo thông minh.",
+        "Tự động hóa vận hành."
+      ]
+    },
+    {
+      "title": "Chứng chỉ & cơ hội nghề nghiệp",
+      "details": [
+        "Hỗ trợ định hướng chứng chỉ quốc tế.",
+        "Kết nối cơ hội tại doanh nghiệp, startup công nghệ hoặc cơ quan nhà nước."
+      ]
+    }
+  ],
+  "benefitsTitle": null,
+  "benefits": [],
+  "outcomes": {
+    "roles": [
+      "Fresher Mobile App Developer"
+    ],
+    "outputLevel": "Tối thiểu tương đương năng lực Fresher Mobile App Developer",
+    "jobPlacementCommitment": null
+  },
+  "pricing": {
+    "originalFee": "24.000.000 VNĐ",
+    "discountedFee": "18.000.000 VNĐ",
+    "promoDeadline": "Áp dụng hết 15/07/2026"
+  },
+  "enrollment": {
+    "websiteUrl": "https://ai5.vn",
+    "websiteLabel": "ai5.vn",
+    "keyword": null,
+    "instruction": "Đăng ký trực tiếp tại https://ai5.vn",
+    "schedule": null,
+    "conditions": null
+  }
+}

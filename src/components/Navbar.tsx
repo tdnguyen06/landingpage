@@ -3,17 +3,15 @@ import { useState } from 'react';
 import type { ProgramData } from '../types/program';
 
 interface NavbarProps {
-  announcementText: string;
-  programs: ProgramData[];
+  program: ProgramData;
   activeSection: string;
   isDark: boolean;
   onToggleTheme: () => void;
-  onOpenRegisterModal: (programId?: string) => void;
+  onOpenRegisterModal: () => void;
 }
 
 export function Navbar({
-  announcementText,
-  programs,
+  program,
   activeSection,
   isDark,
   onToggleTheme,
@@ -22,16 +20,15 @@ export function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { id: 'tong-quan', label: 'Tổng quan' },
-    ...programs.map((program) => ({
-      id: program.id,
-      label: program.shortLabel,
-    })),
+    { id: 'lo-trinh', label: 'Lộ trình' },
+    { id: 'dac-quyen', label: 'Đặc quyền' },
+    ...(program.benefits.length > 0
+      ? [{ id: 'loi-ich', label: program.benefitsTitle ?? 'Lợi ích' }]
+      : program.messaging.length > 0
+        ? [{ id: 'loi-ich', label: 'Định hướng' }]
+        : []),
+    { id: 'thong-tin', label: 'Học phí & Đầu ra' },
   ];
-
-  function handleMobileNavClick() {
-    setMobileMenuOpen(false);
-  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
@@ -40,25 +37,23 @@ export function Navbar({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
           <div className="flex items-center gap-2 text-[var(--text-secondary)]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
-            <span className="font-medium line-clamp-1">{announcementText}</span>
+            <span className="font-medium line-clamp-1">{program.announcementText}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenRegisterModal()}
-              className="btn-gold inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-bold"
-            >
-              Giữ chỗ
-              <ArrowRight className="h-3 w-3" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenRegisterModal}
+            className="btn-gold inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-bold"
+          >
+            Giữ chỗ
+            <ArrowRight className="h-3 w-3" />
+          </button>
         </div>
       </div>
 
       {/* Main Nav */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href="#top" className="group flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/20 to-emerald-900/40 shadow-inner">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/20 to-emerald-900/40 shadow-inner">
             <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
               <circle cx="18" cy="18" r="14" stroke="#22c55e" strokeWidth="2" strokeDasharray="4 2" />
               <path
@@ -76,14 +71,14 @@ export function Navbar({
               />
             </svg>
           </div>
-          <div className="leading-tight">
+          <div className="min-w-0 leading-tight">
             <div className="flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[var(--text-primary)]">
-              <span>AI5</span>
-              <span className="text-emerald-500">×</span>
-              <span className="text-amber-500 dark:text-amber-400">MMO5A</span>
+              <span className="text-emerald-600 dark:text-emerald-400">{program.brandBadge}</span>
+              <span className="opacity-40">|</span>
+              <span className="truncate">{program.shortLabel}</span>
             </div>
-            <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
-              Đào tạo trực tuyến
+            <div className="truncate text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+              {program.subtitle ?? `Đào tạo ${program.learningFormat} • ${program.duration}`}
             </div>
           </div>
         </a>
@@ -129,12 +124,12 @@ export function Navbar({
 
           <button
             type="button"
-            onClick={() => onOpenRegisterModal()}
+            onClick={onOpenRegisterModal}
             className="hidden cursor-pointer items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-700 dark:text-amber-300 transition hover:bg-amber-400/20 sm:inline-flex"
           >
             <span>Giữ chỗ</span>
             <span className="rounded-md bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-950">
-              Online
+              {program.learningFormat}
             </span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
@@ -161,7 +156,7 @@ export function Navbar({
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={handleMobileNavClick}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                     isActive
                       ? 'border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
@@ -180,7 +175,7 @@ export function Navbar({
               }}
               className="btn-gold mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-sm font-extrabold"
             >
-              <span>Giữ chỗ lớp khai giảng (Online)</span>
+              <span>Giữ chỗ lớp khai giảng ({program.learningFormat})</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </nav>

@@ -52,6 +52,8 @@ export interface ProgramData {
   subtitle: string | null;
   slogan: string;
   description: string;
+  announcementText: string;
+  unavailableLabel: string;
   orientation: string[];
   messaging: string[];
   duration: string;
@@ -72,13 +74,7 @@ export interface ProgramData {
   enrollment: EnrollmentInfo;
 }
 
-export interface ProgramsCatalog {
-  meta: {
-    title: string;
-    subtitle: string;
-    unavailableLabel: string;
-    primaryWebsite: string;
-    announcementText: string;
-  };
-  programs: ProgramData[];
-}
+export type ProgramId =
+  | 'ai-engineer-360'
+  | 'ai-mobile-app-engineer-pro'
+  | 'embedded-iot-engineer';

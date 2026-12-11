@@ -1,0 +1,191 @@
+{
+  "id": "ai-engineer-360",
+  "shortLabel": "AI Engineer 360",
+  "brand": "AI5 | AI ENGINEER 360",
+  "brandBadge": "AI5",
+  "name": "AI ENGINEER 360",
+  "subtitle": null,
+  "slogan": "Dùng AI để xây dựng sản phẩm AI.",
+  "description": "Lộ trình 12 tháng từ nền tảng lập trình, hạ tầng và dữ liệu đến phát triển ứng dụng AI thực tế.",
+  "announcementText": "AI5 | AI ENGINEER 360 • Lộ trình 12 tháng • Lớp tối đa 6 học viên • Hình thức Online",
+  "unavailableLabel": "Chưa công bố",
+  "orientation": [
+    "Có thể bắt đầu từ số 0",
+    "Học đến đâu, xây sản phẩm đến đó",
+    "Hoàn thiện hồ sơ năng lực",
+    "Đầu ra hướng tới năng lực Fresher → Junior"
+  ],
+  "messaging": [],
+  "duration": "12 tháng",
+  "learningFormat": "Online",
+  "totalSessions": null,
+  "classSize": "Lớp tối đa 6 học viên, có hỗ trợ cá nhân",
+  "techStack": [
+    "Python & Git",
+    "Hạ tầng CNTT",
+    "Dữ liệu",
+    "Machine Learning",
+    "Deep Learning",
+    "LLM, RAG & Agent",
+    "Triển khai AI",
+    "AI5LMS"
+  ],
+  "roadmapTitle": "Lộ trình đào tạo 8 giai đoạn",
+  "roadmapTotalNote": null,
+  "roadmap": [
+    {
+      "order": 1,
+      "phase": null,
+      "title": "Nền tảng Python & Git",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 2,
+      "phase": null,
+      "title": "Hạ tầng CNTT",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 3,
+      "phase": null,
+      "title": "Dữ liệu",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 4,
+      "phase": null,
+      "title": "Machine Learning",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 5,
+      "phase": null,
+      "title": "Deep Learning",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 6,
+      "phase": null,
+      "title": "LLM, RAG & Agent",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 7,
+      "phase": null,
+      "title": "Triển khai AI",
+      "duration": null,
+      "description": null
+    },
+    {
+      "order": 8,
+      "phase": null,
+      "title": "Đồ án & Portfolio",
+      "duration": null,
+      "description": null
+    }
+  ],
+  "capstone": null,
+  "privilegesTitle": "Đặc quyền học viên AI5",
+  "privileges": [
+    {
+      "title": "Lớp tối đa 6 học viên, có hỗ trợ cá nhân.",
+      "details": []
+    },
+    {
+      "title": "Giảng viên/chuyên gia trên 8 năm kinh nghiệm trong AI & dữ liệu.",
+      "details": []
+    },
+    {
+      "title": "Đồng hành cùng chuyên gia từng và đang làm việc với IBM, SK, NVIDIA.",
+      "details": []
+    },
+    {
+      "title": "Tiếp cận tài liệu kỹ thuật chính thức từ NVIDIA.",
+      "details": []
+    },
+    {
+      "title": "Cập nhật công nghệ AI và bài toán thực tế từ doanh nghiệp, địa phương.",
+      "details": []
+    },
+    {
+      "title": "Giao lưu, trao đổi cùng chuyên gia quốc tế.",
+      "details": []
+    },
+    {
+      "title": "Hỗ trợ CV, portfolio và luyện phỏng vấn kỹ thuật.",
+      "details": []
+    },
+    {
+      "title": "Quản lý lớp chuyên nghiệp, đồng hành, theo dõi tiến độ, hỗ trợ giải đáp 24/7.",
+      "details": []
+    },
+    {
+      "title": "Có ghi hình 100% buổi học, học lại không giới hạn.",
+      "details": []
+    },
+    {
+      "title": "Update kiến thức cùng khóa sau, mở rộng kỹ năng và công nghệ mới.",
+      "details": []
+    }
+  ],
+  "benefitsTitle": "Những lợi ích chính",
+  "benefits": [
+    {
+      "title": "Có thể bắt đầu từ số 0",
+      "description": null,
+      "items": [
+        "Đánh giá đầu vào.",
+        "Hướng dẫn từng giai đoạn.",
+        "Theo sát tiến độ trên AI5LMS."
+      ]
+    },
+    {
+      "title": "Học đến đâu, xây sản phẩm đến đó",
+      "description": null,
+      "items": [
+        "Xử lý và gắn nhãn dữ liệu.",
+        "Huấn luyện mô hình.",
+        "Xây trợ lý tra cứu tài liệu.",
+        "Triển khai ứng dụng AI."
+      ]
+    },
+    {
+      "title": "Hoàn thiện hồ sơ năng lực",
+      "description": null,
+      "items": [
+        "Có mã nguồn.",
+        "Có sản phẩm demo.",
+        "Có báo cáo kiểm thử.",
+        "Có dự án được giảng viên đánh giá."
+      ]
+    }
+  ],
+  "outcomes": {
+    "roles": [
+      "AI Application Developer",
+      "Machine Learning Engineer",
+      "AI Automation Developer"
+    ],
+    "outputLevel": "Đầu ra hướng tới năng lực Fresher → Junior.",
+    "jobPlacementCommitment": null
+  },
+  "pricing": {
+    "originalFee": null,
+    "discountedFee": null,
+    "promoDeadline": null
+  },
+  "enrollment": {
+    "websiteUrl": "https://ai5.vn",
+    "websiteLabel": "ai5.vn",
+    "keyword": "AI360",
+    "instruction": "Nhắn tin với từ khóa AI360 để nhận lộ trình và ưu đãi tháng tri ân.",
+    "schedule": null,
+    "conditions": null
+  }
+}

@@ -5,7 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:ai360": "vite --mode ai360",
+    "dev:mobile": "vite --mode mobile",
+    "dev:embedded": "vite --mode embedded",
     "build": "tsc -b && vite build",
+    "build:ai360": "tsc -b && vite build --mode ai360 --outDir dist/ai-engineer-360",
+    "build:mobile": "tsc -b && vite build --mode mobile --outDir dist/ai-mobile-app-engineer-pro",
+    "build:embedded": "tsc -b && vite build --mode embedded --outDir dist/embedded-iot-engineer",
+    "build:all": "npm run build:ai360 && npm run build:mobile && npm run build:embedded",
     "lint": "oxlint",
     "preview": "vite preview"
   },
