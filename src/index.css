@@ -3,32 +3,186 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  :root {
+  /* =========================================================
+     THEME 1: EMERALD & GOLD (AI ENGINEER 360)
+     ========================================================= */
+  :root,
+  :root[data-theme="emerald"] {
     --bg-page: #f3faf5;
     --bg-surface: #ffffff;
     --bg-elevated: #eaf7ef;
     --bg-subtle: #dcfce7;
     --border-subtle: rgba(21, 128, 61, 0.18);
-    --border-strong: rgba(21, 128, 61, 0.34);
+    --border-strong: rgba(21, 128, 61, 0.36);
     --text-primary: #062814;
     --text-secondary: #2d5540;
     --text-muted: #527963;
-    --accent-emerald: #16a34a;
-    --accent-gold: #ca8a04;
+
+    --brand-accent: #16a34a;
+    --brand-accent-soft: rgba(22, 163, 74, 0.12);
+    --brand-accent-border: rgba(22, 163, 74, 0.32);
+    --brand-highlight: #ca8a04;
+    --brand-highlight-soft: rgba(234, 179, 8, 0.14);
+    --brand-highlight-border: rgba(234, 179, 8, 0.42);
+
+    --cta-from: #fde047;
+    --cta-mid: #facc15;
+    --cta-to: #f59e0b;
+    --cta-text: #052e16;
+    --cta-shadow: rgba(250, 204, 21, 0.42);
+
+    --bar-base-from: #15803d;
+    --bar-base-to: #4ade80;
+    --bar-top-from: #f59e0b;
+    --bar-top-to: #fde047;
+
+    --glow-primary: rgba(34, 197, 94, 0.14);
+    --glow-secondary: rgba(250, 204, 21, 0.1);
+    --grid-line: rgba(34, 197, 94, 0.055);
   }
 
-  .dark {
+  .dark,
+  .dark[data-theme="emerald"] {
     --bg-page: #04110a;
     --bg-surface: #091f13;
     --bg-elevated: #0d2b1b;
     --bg-subtle: #113823;
     --border-subtle: rgba(52, 211, 153, 0.18);
-    --border-strong: rgba(74, 222, 128, 0.35);
+    --border-strong: rgba(74, 222, 128, 0.38);
     --text-primary: #f0fdf4;
     --text-secondary: #b7e4c7;
     --text-muted: #7da890;
-    --accent-emerald: #22c55e;
-    --accent-gold: #facc15;
+
+    --brand-accent: #4ade80;
+    --brand-accent-soft: rgba(34, 197, 94, 0.14);
+    --brand-accent-border: rgba(74, 222, 128, 0.35);
+    --brand-highlight: #facc15;
+    --brand-highlight-soft: rgba(250, 204, 21, 0.12);
+    --brand-highlight-border: rgba(250, 204, 21, 0.42);
+
+    --glow-primary: rgba(34, 197, 94, 0.16);
+    --glow-secondary: rgba(250, 204, 21, 0.09);
+    --grid-line: rgba(34, 197, 94, 0.055);
+  }
+
+  /* =========================================================
+     THEME 2: INDIGO, ELECTRIC CYAN & AMBER (AI MOBILE APP PRO)
+     ========================================================= */
+  :root[data-theme="indigo"] {
+    --bg-page: #f3f6ff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #e9efff;
+    --bg-subtle: #dbe6ff;
+    --border-subtle: rgba(79, 70, 229, 0.18);
+    --border-strong: rgba(79, 70, 229, 0.38);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --brand-accent: #4f46e5;
+    --brand-accent-soft: rgba(79, 70, 229, 0.12);
+    --brand-accent-border: rgba(79, 70, 229, 0.34);
+    --brand-highlight: #0284c7;
+    --brand-highlight-soft: rgba(14, 165, 233, 0.14);
+    --brand-highlight-border: rgba(14, 165, 233, 0.42);
+
+    --cta-from: #38bdf8;
+    --cta-mid: #0ea5e9;
+    --cta-to: #6366f1;
+    --cta-text: #ffffff;
+    --cta-shadow: rgba(56, 189, 248, 0.42);
+
+    --bar-base-from: #4338ca;
+    --bar-base-to: #818cf8;
+    --bar-top-from: #0ea5e9;
+    --bar-top-to: #38bdf8;
+
+    --glow-primary: rgba(99, 102, 241, 0.14);
+    --glow-secondary: rgba(14, 165, 233, 0.12);
+    --grid-line: rgba(99, 102, 241, 0.06);
+  }
+
+  .dark[data-theme="indigo"] {
+    --bg-page: #060a18;
+    --bg-surface: #0c1328;
+    --bg-elevated: #121c3a;
+    --bg-subtle: #1a274d;
+    --border-subtle: rgba(129, 140, 248, 0.2);
+    --border-strong: rgba(56, 189, 248, 0.4);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8b9dc3;
+
+    --brand-accent: #818cf8;
+    --brand-accent-soft: rgba(129, 140, 248, 0.16);
+    --brand-accent-border: rgba(129, 140, 248, 0.38);
+    --brand-highlight: #38bdf8;
+    --brand-highlight-soft: rgba(56, 189, 248, 0.14);
+    --brand-highlight-border: rgba(56, 189, 248, 0.45);
+
+    --glow-primary: rgba(99, 102, 241, 0.18);
+    --glow-secondary: rgba(56, 189, 248, 0.12);
+    --grid-line: rgba(129, 140, 248, 0.065);
+  }
+
+  /* =========================================================
+     THEME 3: CIRCUIT TEAL & COPPER ORANGE (EMBEDDED & IoT)
+     ========================================================= */
+  :root[data-theme="teal"] {
+    --bg-page: #f2fbfb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #e6f7f6;
+    --bg-subtle: #ccf0ee;
+    --border-subtle: rgba(13, 148, 136, 0.18);
+    --border-strong: rgba(13, 148, 136, 0.38);
+    --text-primary: #072227;
+    --text-secondary: #28525a;
+    --text-muted: #537c84;
+
+    --brand-accent: #0d9488;
+    --brand-accent-soft: rgba(13, 148, 136, 0.12);
+    --brand-accent-border: rgba(13, 148, 136, 0.34);
+    --brand-highlight: #ea580c;
+    --brand-highlight-soft: rgba(249, 115, 22, 0.14);
+    --brand-highlight-border: rgba(249, 115, 22, 0.42);
+
+    --cta-from: #fb923c;
+    --cta-mid: #f97316;
+    --cta-to: #ea580c;
+    --cta-text: #ffffff;
+    --cta-shadow: rgba(249, 115, 22, 0.42);
+
+    --bar-base-from: #0f766e;
+    --bar-base-to: #2dd4bf;
+    --bar-top-from: #ea580c;
+    --bar-top-to: #fb923c;
+
+    --glow-primary: rgba(20, 184, 166, 0.14);
+    --glow-secondary: rgba(249, 115, 22, 0.1);
+    --grid-line: rgba(20, 184, 166, 0.06);
+  }
+
+  .dark[data-theme="teal"] {
+    --bg-page: #061215;
+    --bg-surface: #0b1f24;
+    --bg-elevated: #102c33;
+    --bg-subtle: #163a44;
+    --border-subtle: rgba(45, 212, 191, 0.18);
+    --border-strong: rgba(45, 212, 191, 0.38);
+    --text-primary: #ecfeff;
+    --text-secondary: #b6dfe4;
+    --text-muted: #7baab3;
+
+    --brand-accent: #2dd4bf;
+    --brand-accent-soft: rgba(45, 212, 191, 0.14);
+    --brand-accent-border: rgba(45, 212, 191, 0.36);
+    --brand-highlight: #fb923c;
+    --brand-highlight-soft: rgba(251, 146, 60, 0.14);
+    --brand-highlight-border: rgba(251, 146, 60, 0.45);
+
+    --glow-primary: rgba(20, 184, 166, 0.16);
+    --glow-secondary: rgba(249, 115, 22, 0.11);
+    --grid-line: rgba(45, 212, 191, 0.06);
   }
 
   html {
@@ -47,7 +201,7 @@
   button:focus-visible,
   input:focus-visible,
   select:focus-visible {
-    outline: 2px solid #facc15;
+    outline: 2px solid var(--brand-highlight);
     outline-offset: 2px;
   }
 }
@@ -66,38 +220,61 @@
   border: 1px solid var(--border-subtle);
 }
 
-.hero-glow-dark {
+.hero-glow {
   background-image:
-    radial-gradient(ellipse 65% 45% at 22% 15%, rgba(34, 197, 94, 0.14), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 78% 25%, rgba(250, 204, 21, 0.08), transparent 70%);
+    radial-gradient(ellipse 65% 45% at 22% 15%, var(--glow-primary), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 78% 25%, var(--glow-secondary), transparent 70%);
 }
 
-.hero-glow-light {
-  background-image:
-    radial-gradient(ellipse 65% 45% at 22% 15%, rgba(34, 197, 94, 0.12), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 78% 25%, rgba(234, 179, 8, 0.1), transparent 70%);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #f59e0b 100%);
-  color: #052e16;
-  box-shadow: 0 8px 24px -6px rgba(250, 204, 21, 0.42);
+.btn-cta {
+  background: linear-gradient(135deg, var(--cta-from) 0%, var(--cta-mid) 55%, var(--cta-to) 100%);
+  color: var(--cta-text);
+  box-shadow: 0 8px 24px -6px var(--cta-shadow);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-.btn-gold:hover {
+.btn-cta:hover {
   transform: translateY(-1px);
-  filter: brightness(1.04);
-  box-shadow: 0 12px 28px -6px rgba(250, 204, 21, 0.55);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 28px -6px var(--cta-shadow);
 }
 
-.btn-gold:active {
+.btn-cta:active {
   transform: translateY(0);
+}
+
+.pill-accent {
+  background-color: var(--brand-accent-soft);
+  border: 1px solid var(--brand-accent-border);
+  color: var(--brand-accent);
+}
+
+.pill-highlight {
+  background-color: var(--brand-highlight-soft);
+  border: 1px solid var(--brand-highlight-border);
+  color: var(--brand-highlight);
+}
+
+.text-accent {
+  color: var(--brand-accent);
+}
+
+.text-highlight {
+  color: var(--brand-highlight);
+}
+
+.bar-base {
+  background: linear-gradient(to top, var(--bar-base-from), var(--bar-base-to));
+}
+
+.bar-top {
+  background: linear-gradient(to top, var(--bar-top-from), var(--bar-top-to));
+  box-shadow: 0 0 16px var(--cta-shadow);
 }
 
 .grid-pattern {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(34, 197, 94, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 197, 94, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
 }

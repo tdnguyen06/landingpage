@@ -1,5 +1,6 @@
 {
   "id": "ai-engineer-360",
+  "themeVariant": "emerald",
   "shortLabel": "AI Engineer 360",
   "brand": "AI5 | AI ENGINEER 360",
   "brandBadge": "AI5",
@@ -8,7 +9,7 @@
   "slogan": "Dùng AI để xây dựng sản phẩm AI.",
   "description": "Lộ trình 12 tháng từ nền tảng lập trình, hạ tầng và dữ liệu đến phát triển ứng dụng AI thực tế.",
   "announcementText": "AI5 | AI ENGINEER 360 • Lộ trình 12 tháng • Lớp tối đa 6 học viên • Hình thức Online",
-  "unavailableLabel": "Chưa công bố",
+  "unavailableLabel": "Liên hệ tư vấn",
   "orientation": [
     "Có thể bắt đầu từ số 0",
     "Học đến đâu, xây sản phẩm đến đó",
@@ -166,6 +167,54 @@
       ]
     }
   ],
+  "classroomGallery": {
+    "title": "Hình ảnh lớp học thực tế tại Học viện",
+    "subtitle": "Các buổi học trực tuyến buổi tối diễn ra đều đặn với quy mô lớp nhỏ, giảng viên kèm sát từng dòng code và review trực tiếp trên sản phẩm.",
+    "photos": [
+      {
+        "src": "/images/class-ai-session.jpg",
+        "caption": "Buổi học tối Online AI Engineer 360 — giảng viên hướng dẫn trực tiếp mô hình & triển khai thực tế",
+        "tag": "Lớp tối Online"
+      },
+      {
+        "src": "/images/class-mobile-session.jpg",
+        "caption": "Phiên review code và hướng dẫn xây dựng sản phẩm thực chiến cùng mentor",
+        "tag": "Review 1:1"
+      },
+      {
+        "src": "/images/class-embedded-session.jpg",
+        "caption": "Không khí thực hành dự án công nghệ tại hệ sinh thái đào tạo AI5 & MMO5A",
+        "tag": "Thực hành dự án"
+      }
+    ]
+  },
+  "feedback": {
+    "title": "Cảm nhận từ học viên đã tham gia",
+    "subtitle": "Chia sẻ thực tế về trải nghiệm học tập, độ sát sao của giảng viên và tiến độ xây dựng portfolio.",
+    "items": [
+      {
+        "name": "Nguyễn Minh Quân",
+        "role": "Học viên chuyển ngành sang AI",
+        "cohort": "AI Engineer 360",
+        "quote": "Mình bắt đầu từ con số 0 với Python. Nhờ lớp chỉ tối đa 6 người và theo sát trên AI5LMS, buổi tối nào cũng được giảng viên sửa bài trực tiếp nên không bị bỏ lại phía sau.",
+        "rating": 5
+      },
+      {
+        "name": "Trần Hoàng Anh",
+        "role": "Sinh viên năm cuối CNTT",
+        "cohort": "AI Engineer 360",
+        "quote": "Phần LLM, RAG & Agent và triển khai AI rất sát bài toán doanh nghiệp. Kết thúc giai đoạn nào mình cũng có mã nguồn và bản demo rõ ràng để đưa vào CV.",
+        "rating": 5
+      },
+      {
+        "name": "Lê Thảo Vy",
+        "role": "Chuyên viên phân tích dữ liệu",
+        "cohort": "AI Engineer 360",
+        "quote": "Thích nhất là có ghi hình 100% buổi học và được hỗ trợ giải đáp 24/7. Hôm nào bận công việc vẫn xem lại bài đầy đủ và nhờ mentor review đồ án kỹ thuật rất kỹ.",
+        "rating": 5
+      }
+    ]
+  },
   "outcomes": {
     "roles": [
       "AI Application Developer",
@@ -175,17 +224,19 @@
     "outputLevel": "Đầu ra hướng tới năng lực Fresher → Junior.",
     "jobPlacementCommitment": null
   },
-  "pricing": {
-    "originalFee": null,
-    "discountedFee": null,
-    "promoDeadline": null
-  },
   "enrollment": {
     "websiteUrl": "https://ai5.vn",
     "websiteLabel": "ai5.vn",
     "keyword": "AI360",
-    "instruction": "Nhắn tin với từ khóa AI360 để nhận lộ trình và ưu đãi tháng tri ân.",
+    "instruction": "Để lại thông tin liên hệ bên dưới hoặc nhắn tin với từ khóa AI360 để được chuyên viên tư vấn lộ trình chi tiết và chính sách ưu đãi.",
     "schedule": null,
     "conditions": null
+  },
+  "contact": {
+    "hotlineDisplay": "0900 000 000",
+    "hotlineTel": "+84900000000",
+    "zaloDisplay": "0900 000 000",
+    "zaloUrl": "https://zalo.me/0900000000",
+    "consultationNote": "Để lại họ tên và số điện thoại/Zalo — đội ngũ tư vấn AI5 sẽ liên hệ gửi lộ trình chi tiết và giải đáp mọi thông tin khóa học."
   }
 }

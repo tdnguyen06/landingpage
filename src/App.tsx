@@ -23,8 +23,13 @@ export function App() {
 
   useEffect(() => {
     if (!program) return;
+    document.documentElement.dataset.theme = program.themeVariant;
+  }, [program]);
 
-    const sectionIds = ['lo-trinh', 'dac-quyen', 'loi-ich', 'thong-tin'];
+  useEffect(() => {
+    if (!program) return;
+
+    const sectionIds = ['lo-trinh', 'dac-quyen', 'hinh-anh', 'feedback', 'dang-ky'];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +39,7 @@ export function App() {
           }
         }
       },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0.05 },
+      { rootMargin: '-28% 0px -55% 0px', threshold: 0.05 },
     );
 
     for (const id of sectionIds) {
@@ -57,7 +62,7 @@ export function App() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg-page)] p-6">
         <div className="surface-card max-w-md rounded-2xl p-6 text-center">
-          <h1 className="text-lg font-extrabold text-amber-500">Không thể tải dữ liệu chương trình</h1>
+          <h1 className="text-highlight text-lg font-extrabold">Không thể tải dữ liệu chương trình</h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">
             {error ?? `Tệp cấu hình /data/${programId}.json chưa có dữ liệu hợp lệ.`}
           </p>

@@ -1,3 +1,5 @@
+export type ThemeVariant = 'emerald' | 'indigo' | 'teal';
+
 export interface RoadmapStage {
   order: number;
   phase?: string | null;
@@ -22,12 +24,6 @@ export interface CapstoneProject {
   description: string;
 }
 
-export interface PricingInfo {
-  originalFee: string | null;
-  discountedFee: string | null;
-  promoDeadline: string | null;
-}
-
 export interface CareerOutcomes {
   roles: string[];
   outputLevel: string | null;
@@ -43,8 +39,43 @@ export interface EnrollmentInfo {
   conditions: string | null;
 }
 
+export interface ClassroomPhoto {
+  src: string;
+  caption: string;
+  tag: string;
+}
+
+export interface ClassroomGallery {
+  title: string;
+  subtitle: string;
+  photos: ClassroomPhoto[];
+}
+
+export interface FeedbackItem {
+  name: string;
+  role: string;
+  cohort: string;
+  quote: string;
+  rating: number;
+}
+
+export interface FeedbackSectionData {
+  title: string;
+  subtitle: string;
+  items: FeedbackItem[];
+}
+
+export interface ContactChannels {
+  hotlineDisplay: string;
+  hotlineTel: string;
+  zaloDisplay: string;
+  zaloUrl: string;
+  consultationNote: string;
+}
+
 export interface ProgramData {
   id: string;
+  themeVariant: ThemeVariant;
   shortLabel: string;
   brand: string;
   brandBadge: string;
@@ -69,9 +100,11 @@ export interface ProgramData {
   privileges: PrivilegeItem[];
   benefitsTitle: string | null;
   benefits: BenefitGroup[];
+  classroomGallery: ClassroomGallery;
+  feedback: FeedbackSectionData;
   outcomes: CareerOutcomes;
-  pricing: PricingInfo;
   enrollment: EnrollmentInfo;
+  contact: ContactChannels;
 }
 
 export type ProgramId =

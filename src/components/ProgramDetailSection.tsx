@@ -1,7 +1,8 @@
 import {
+  ArrowRight,
   Award,
   Briefcase,
-  Calendar,
+  Camera,
   Check,
   CheckCircle2,
   Copy,
@@ -9,14 +10,16 @@ import {
   FolderGit2,
   GraduationCap,
   Handshake,
-  MessageSquare,
+  Laptop,
+  MessageCircle,
+  MessageSquareQuote,
+  Phone,
   Rocket,
   ShieldCheck,
   Star,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import type { ProgramData, RoadmapStage } from '../types/program';
-import { UnavailableBadge } from './UnavailableBadge';
 
 interface ProgramDetailSectionProps {
   program: ProgramData;
@@ -41,18 +44,54 @@ function groupStagesByPhase(stages: RoadmapStage[]) {
   return groups;
 }
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
+}
+
 export function ProgramDetailSection({
   program,
-  onOpenRegisterModal,
 }: ProgramDetailSectionProps) {
   const [copiedKeyword, setCopiedKeyword] = useState(false);
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [note, setNote] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submittedLead, setSubmittedLead] = useState<{
+    fullName: string;
+    phone: string;
+    note: string;
+  } | null>(null);
+
   const stageGroups = groupStagesByPhase(program.roadmap);
-  const unavailableLabel = program.unavailableLabel;
 
   function handleCopyKeyword(keyword: string) {
     navigator.clipboard?.writeText(keyword);
     setCopiedKeyword(true);
     setTimeout(() => setCopiedKeyword(false), 1800);
+  }
+
+  function handleInlineSubmit(e: FormEvent) {
+    e.preventDefault();
+    const trimmedName = fullName.trim();
+    const normalizedPhone = phone.replace(/[\s.-]/g, '');
+
+    if (trimmedName.length < 2) {
+      setFormError('Vui lòng nhập họ và tên đầy đủ.');
+      return;
+    }
+    if (!/^0\d{9}$/.test(normalizedPhone)) {
+      setFormError('Vui lòng nhập số điện thoại / Zalo hợp lệ (10 chữ số, bắt đầu bằng số 0).');
+      return;
+    }
+
+    setFormError(null);
+    setSubmittedLead({
+      fullName: trimmedName,
+      phone: normalizedPhone,
+      note: note.trim(),
+    });
   }
 
   return (
@@ -67,7 +106,7 @@ export function ProgramDetailSection({
             {program.techStack.map((item) => (
               <span
                 key={item}
-                className="font-mono-tech rounded-xl border border-emerald-500/25 bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]"
+                className="font-mono-tech rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]"
               >
                 {item}
               </span>
@@ -84,7 +123,7 @@ export function ProgramDetailSection({
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
+              <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
                 <GraduationCap className="h-3.5 w-3.5" />
                 Giáo trình chuẩn hóa
               </span>
@@ -92,12 +131,12 @@ export function ProgramDetailSection({
                 {program.roadmapTitle}
               </h2>
               {program.totalSessions && (
-                <p className="mt-2 text-sm font-semibold text-amber-600 dark:text-amber-300">
+                <p className="text-highlight mt-2 text-sm font-semibold">
                   {program.totalSessions}
                 </p>
               )}
             </div>
-            <span className="font-mono-tech rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="pill-accent font-mono-tech rounded-full px-4 py-1.5 text-xs font-bold">
               {program.roadmap.length} giai đoạn / học phần • {program.duration}
             </span>
           </div>
@@ -106,7 +145,7 @@ export function ProgramDetailSection({
             {stageGroups.map((group, gIdx) => (
               <div key={group.phase ?? gIdx}>
                 {group.phase && (
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  <div className="pill-highlight mb-4 inline-flex items-center gap-2 rounded-xl px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider">
                     {group.phase}
                   </div>
                 )}
@@ -115,9 +154,9 @@ export function ProgramDetailSection({
                   {group.items.map((stage) => (
                     <div
                       key={stage.order}
-                      className="surface-card flex items-start gap-4 rounded-2xl p-5 transition hover:border-emerald-400/45"
+                      className="surface-card flex items-start gap-4 rounded-2xl p-5 transition hover:border-[var(--border-strong)]"
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 font-mono-tech text-sm font-extrabold text-white shadow">
+                      <div className="bar-base flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-tech text-sm font-extrabold text-white shadow">
                         {stage.order}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -126,7 +165,7 @@ export function ProgramDetailSection({
                             {stage.title}
                           </h3>
                           {stage.duration && (
-                            <span className="font-mono-tech shrink-0 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+                            <span className="pill-highlight font-mono-tech shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold">
                               {stage.duration}
                             </span>
                           )}
@@ -145,14 +184,14 @@ export function ProgramDetailSection({
           </div>
 
           {program.roadmapTotalNote && (
-            <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 sm:text-sm">
+            <div className="pill-accent mt-6 rounded-xl px-4 py-3 text-xs font-bold sm:text-sm">
               {program.roadmapTotalNote}
             </div>
           )}
 
           {program.capstone && (
-            <div className="mt-6 rounded-3xl border border-amber-400/40 bg-amber-400/10 p-6">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+            <div className="pill-highlight mt-6 rounded-3xl p-6">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
                 <Star className="h-4 w-4 fill-current" />
                 <span>Đồ án cuối khóa</span>
               </div>
@@ -174,7 +213,7 @@ export function ProgramDetailSection({
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+            <span className="pill-highlight inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
               <Award className="h-3.5 w-3.5" />
               Quyền lợi chính thức
             </span>
@@ -190,10 +229,10 @@ export function ProgramDetailSection({
             {program.privileges.map((priv, pIdx) => (
               <div
                 key={pIdx}
-                className="surface-card rounded-2xl p-5 transition hover:border-amber-400/40"
+                className="surface-card rounded-2xl p-5 transition hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-start gap-3">
-                  <Star className="mt-0.5 h-5 w-5 shrink-0 fill-amber-400 text-amber-400" />
+                  <Star className="text-highlight mt-0.5 h-5 w-5 shrink-0 fill-current" />
                   <div className="min-w-0 flex-1">
                     <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
                       {priv.title}
@@ -202,7 +241,7 @@ export function ProgramDetailSection({
                       <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)] sm:text-sm">
                         {priv.details.map((detail) => (
                           <li key={detail} className="flex items-start gap-2">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                            <Check className="text-accent mt-0.5 h-4 w-4 shrink-0" />
                             <span>{detail}</span>
                           </li>
                         ))}
@@ -226,7 +265,7 @@ export function ProgramDetailSection({
             {program.benefits.length > 0 && program.benefitsTitle ? (
               <>
                 <div className="mb-10 max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
+                  <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Giá trị cốt lõi
                   </span>
@@ -238,13 +277,13 @@ export function ProgramDetailSection({
                 <div className="grid gap-5 md:grid-cols-3">
                   {program.benefits.map((group) => (
                     <div key={group.title} className="surface-card rounded-3xl p-6">
-                      <h3 className="text-base font-extrabold text-amber-600 dark:text-amber-300">
+                      <h3 className="text-highlight text-base font-extrabold">
                         {group.title}
                       </h3>
                       <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                         {group.items.map((item) => (
                           <li key={item} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                            <CheckCircle2 className="text-accent mt-0.5 h-4 w-4 shrink-0" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -256,7 +295,7 @@ export function ProgramDetailSection({
             ) : (
               <>
                 <div className="mb-10 max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  <span className="pill-highlight inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
                     <Rocket className="h-3.5 w-3.5" />
                     Thông điệp đào tạo
                   </span>
@@ -268,7 +307,7 @@ export function ProgramDetailSection({
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {program.messaging.map((msg, idx) => (
                     <div key={msg} className="surface-card rounded-2xl p-6">
-                      <div className="font-mono-tech text-xs font-extrabold text-emerald-500">
+                      <div className="text-accent font-mono-tech text-xs font-extrabold">
                         0{idx + 1}
                       </div>
                       <p className="mt-2 text-base font-extrabold text-[var(--text-primary)]">
@@ -283,123 +322,131 @@ export function ProgramDetailSection({
         </section>
       )}
 
-      {/* Section 4: Course Info, Tuition, Career Outcomes & Official Enrollment */}
+      {/* Section 4: Real Classroom Gallery */}
       <section
-        id="thong-tin"
+        id="hinh-anh"
         className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-10 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
-              <Calendar className="h-3.5 w-3.5" />
-              Thông tin tuyển sinh
+            <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+              <Camera className="h-3.5 w-3.5" />
+              Không khí học tập buổi tối
             </span>
             <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Học phí, Đầu ra &amp; Đăng ký chính thức
+              {program.classroomGallery.title}
             </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {program.classroomGallery.subtitle}
+            </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            {/* Card 1: Course Info & Tuition */}
-            <div className="surface-card rounded-3xl p-6">
-              <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                <Calendar className="h-4 w-4 text-emerald-500" />
-                <span>Thông tin khóa học &amp; Học phí</span>
-              </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {program.classroomGallery.photos.map((photo, idx) => (
+              <figure
+                key={idx}
+                className="surface-card group overflow-hidden rounded-3xl transition hover:-translate-y-1 hover:border-[var(--border-strong)]"
+              >
+                <div className="relative aspect-video overflow-hidden bg-[var(--bg-elevated)]">
+                  <img
+                    src={photo.src}
+                    alt={photo.caption}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="pill-highlight absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md">
+                    {photo.tag}
+                  </span>
+                </div>
+                <figcaption className="p-4 text-xs leading-relaxed font-medium text-[var(--text-secondary)] sm:text-sm">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <dl className="mt-4 space-y-3 text-xs sm:text-sm">
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Quy mô lớp</dt>
-                  <dd className="text-right font-semibold text-[var(--text-primary)]">
-                    {program.classSize}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Hình thức học</dt>
-                  <dd className="text-right font-bold text-emerald-600 dark:text-emerald-300">
-                    {program.learningFormat}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Thời gian đào tạo</dt>
-                  <dd className="text-right font-semibold text-[var(--text-primary)]">
-                    {program.duration}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Tổng số buổi học</dt>
-                  <dd className="text-right">
-                    {program.totalSessions ? (
-                      <span className="font-semibold text-[var(--text-primary)]">
-                        {program.totalSessions}
-                      </span>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Học phí gốc</dt>
-                  <dd className="text-right">
-                    {program.pricing.originalFee ? (
-                      <span className="font-semibold line-through text-[var(--text-muted)]">
-                        {program.pricing.originalFee}
-                      </span>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Học phí ưu đãi</dt>
-                  <dd className="text-right">
-                    {program.pricing.discountedFee ? (
-                      <span className="font-extrabold text-amber-600 dark:text-amber-300">
-                        {program.pricing.discountedFee}
-                      </span>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <dt className="text-[var(--text-muted)]">Thời hạn ưu đãi</dt>
-                  <dd className="text-right">
-                    {program.pricing.promoDeadline ? (
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-300">
-                        {program.pricing.promoDeadline}
-                      </span>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[var(--text-muted)]">Lịch khai giảng</dt>
-                  <dd className="text-right">
-                    {program.enrollment.schedule ? (
-                      <span className="font-semibold text-[var(--text-primary)]">
-                        {program.enrollment.schedule}
-                      </span>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
-                  </dd>
-                </div>
-              </dl>
+      {/* Section 5: Student Feedback */}
+      <section
+        id="feedback"
+        className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-10 max-w-2xl">
+            <span className="pill-highlight inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+              <MessageSquareQuote className="h-3.5 w-3.5" />
+              Đánh giá thực tế
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              {program.feedback.title}
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {program.feedback.subtitle}
+            </p>
+          </div>
 
-              {!program.pricing.discountedFee && (
-                <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
-                  Học phí và lịch khai giảng chưa được công bố công khai; nhấn giữ chỗ hoặc nhắn từ khóa để nhận thông tin chính thức.
-                </p>
-              )}
-            </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {program.feedback.items.map((item) => (
+              <article
+                key={item.name}
+                className="surface-card flex flex-col justify-between rounded-3xl p-6 transition hover:border-[var(--border-strong)]"
+              >
+                <div>
+                  <div className="flex items-center gap-1 text-amber-400" aria-label={`${item.rating} trên 5 sao`}>
+                    {Array.from({ length: item.rating }).map((_, sIdx) => (
+                      <Star key={sIdx} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    “{item.quote}”
+                  </p>
+                </div>
 
-            {/* Card 2: Career Outcomes */}
-            <div className="surface-card flex flex-col justify-between rounded-3xl p-6">
-              <div>
+                <div className="mt-6 flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
+                  <div className="pill-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold">
+                    {getInitials(item.name)}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-bold text-[var(--text-primary)]">
+                      {item.name}
+                    </div>
+                    <div className="truncate text-xs text-[var(--text-muted)]">
+                      {item.role} • {item.cohort}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Career Outcomes + Inline Consultation Lead Form (No prices displayed) */}
+      <section
+        id="dang-ky"
+        className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-10 max-w-2xl">
+            <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+              <Briefcase className="h-3.5 w-3.5" />
+              Tư vấn lộ trình &amp; Đăng ký
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              Đầu ra nghề nghiệp &amp; Đăng ký nhận tư vấn
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {program.contact.consultationNote}
+            </p>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-12">
+            {/* Left Column: Outcomes, Key Facts & Quick Call / Zalo */}
+            <div className="space-y-6 lg:col-span-6">
+              <div className="surface-card rounded-3xl p-6">
                 <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Briefcase className="h-4 w-4 text-emerald-500" />
+                  <Briefcase className="text-accent h-4 w-4" />
                   <span>Định hướng nghề nghiệp &amp; Đầu ra</span>
                 </div>
 
@@ -411,7 +458,7 @@ export function ProgramDetailSection({
                     {program.outcomes.roles.map((role) => (
                       <span
                         key={role}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300"
+                        className="pill-accent inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold"
                       >
                         <FolderGit2 className="h-3.5 w-3.5" />
                         {role}
@@ -420,103 +467,233 @@ export function ProgramDetailSection({
                   </div>
                 </div>
 
-                <div className="mt-5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Năng lực đầu ra
+                {program.outcomes.outputLevel && (
+                  <div className="mt-4">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Năng lực đầu ra
+                    </div>
+                    <p className="text-highlight mt-1 text-sm font-bold">
+                      {program.outcomes.outputLevel}
+                    </p>
                   </div>
-                  <div className="mt-1.5">
-                    {program.outcomes.outputLevel ? (
-                      <p className="text-sm font-bold text-amber-600 dark:text-amber-300">
-                        {program.outcomes.outputLevel}
-                      </p>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
-                  </div>
-                </div>
-              </div>
+                )}
 
-              <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">
-                  <Handshake className="h-4 w-4 text-amber-500" />
-                  <span>Cam kết giới thiệu việc làm</span>
-                </div>
-                <div className="mt-1.5">
-                  {program.outcomes.jobPlacementCommitment ? (
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                {program.outcomes.jobPlacementCommitment && (
+                  <div className="surface-elevated mt-4 rounded-2xl p-4">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">
+                      <Handshake className="text-highlight h-4 w-4" />
+                      <span>Cam kết giới thiệu việc làm</span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {program.outcomes.jobPlacementCommitment}
                     </p>
-                  ) : (
-                    <UnavailableBadge label={unavailableLabel} compact />
-                  )}
+                  </div>
+                )}
+
+                <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs">
+                  <div className="surface-elevated rounded-xl p-3">
+                    <dt className="text-[var(--text-muted)]">Quy mô lớp</dt>
+                    <dd className="mt-1 font-bold text-[var(--text-primary)]">{program.classSize}</dd>
+                  </div>
+                  <div className="surface-elevated rounded-xl p-3">
+                    <dt className="text-[var(--text-muted)]">Hình thức &amp; Thời gian</dt>
+                    <dd className="text-accent mt-1 font-bold">
+                      {program.learningFormat} • {program.duration}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Quick Call & Quick Zalo Connect Card */}
+              <div className="surface-card rounded-3xl p-6">
+                <div className="text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
+                  Kết nối nhanh với tư vấn viên
                 </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  Cần giải đáp nhanh về lộ trình, lịch học buổi tối hoặc ưu đãi hiện hành? Gọi trực tiếp hoặc nhắn Zalo ngay.
+                </p>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <a
+                    href={`tel:${program.contact.hotlineTel}`}
+                    className="flex items-center justify-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3.5 text-sm font-extrabold text-emerald-600 transition hover:bg-emerald-500 hover:text-white dark:text-emerald-300 dark:hover:text-emerald-950"
+                  >
+                    <Phone className="h-4 w-4" />
+                    <span>Gọi {program.contact.hotlineDisplay}</span>
+                  </a>
+
+                  <a
+                    href={program.contact.zaloUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#0068FF] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#0068FF]/25 transition hover:brightness-110"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Zalo: {program.contact.zaloDisplay}</span>
+                  </a>
+                </div>
+
+                {program.enrollment.keyword && (
+                  <div className="surface-elevated mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs">
+                    <span className="text-[var(--text-muted)]">Từ khóa nhắn tư vấn nhanh:</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyKeyword(program.enrollment.keyword!)}
+                      className="pill-highlight inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono-tech font-bold"
+                    >
+                      <span>{program.enrollment.keyword}</span>
+                      {copiedKeyword ? (
+                        <Check className="h-3.5 w-3.5" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Card 3: Official Enrollment Info */}
-            <div className="surface-card flex flex-col justify-between rounded-3xl border-amber-400/35 p-6">
-              <div>
-                <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                  <MessageSquare className="h-4 w-4 text-amber-500" />
-                  <span>Thông tin đăng ký chính thức</span>
-                </div>
+            {/* Right Column: Inline Consultation Form */}
+            <div className="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-6">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xl font-extrabold text-[var(--text-primary)]">
+                  Để lại thông tin nhận tư vấn
+                </h3>
+                <span className="pill-accent inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold">
+                  <Laptop className="h-3.5 w-3.5" />
+                  {program.learningFormat}
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                Chuyên viên sẽ liên hệ trực tiếp qua điện thoại hoặc Zalo để gửi lộ trình chi tiết, lịch khai giảng và chính sách học phí mới nhất.
+              </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {program.enrollment.instruction}
-                </p>
-
-                <div className="mt-4 space-y-2.5">
-                  <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs">
-                    <span className="text-[var(--text-muted)]">Từ khóa tư vấn</span>
-                    {program.enrollment.keyword ? (
-                      <button
-                        type="button"
-                        onClick={() => handleCopyKeyword(program.enrollment.keyword!)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-amber-400/15 px-2.5 py-1 font-mono-tech font-bold text-amber-700 dark:text-amber-300 transition hover:bg-amber-400/25"
-                      >
-                        <span>{program.enrollment.keyword}</span>
-                        {copiedKeyword ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-500" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" />
-                        )}
-                      </button>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
+              {!submittedLead ? (
+                <form onSubmit={handleInlineSubmit} className="mt-6 space-y-4" noValidate>
+                  <div>
+                    <label
+                      htmlFor="inline-full-name"
+                      className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                    >
+                      Họ và tên <span className="text-highlight">*</span>
+                    </label>
+                    <input
+                      id="inline-full-name"
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Ví dụ: Nguyễn Văn An"
+                      className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                    />
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs">
-                    <span className="text-[var(--text-muted)]">Điều kiện đầu vào</span>
-                    {program.enrollment.conditions ? (
-                      <span className="font-semibold text-[var(--text-primary)]">
-                        {program.enrollment.conditions}
-                      </span>
-                    ) : (
-                      <UnavailableBadge label={unavailableLabel} compact />
-                    )}
+                  <div>
+                    <label
+                      htmlFor="inline-phone"
+                      className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                    >
+                      Số điện thoại / Zalo <span className="text-highlight">*</span>
+                    </label>
+                    <input
+                      id="inline-phone"
+                      type="tel"
+                      inputMode="numeric"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="09xxxxxxxx (10 chữ số)"
+                      className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                    />
                   </div>
-                </div>
-              </div>
 
-              <div className="mt-5 flex flex-col gap-2.5">
-                <button
-                  type="button"
-                  onClick={onOpenRegisterModal}
-                  className="btn-gold cursor-pointer rounded-xl px-4 py-3 text-sm font-extrabold"
-                >
-                  Giữ chỗ lớp khai giảng ({program.learningFormat})
-                </button>
-                <a
-                  href={program.enrollment.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-2.5 text-xs font-bold text-[var(--text-primary)] transition hover:border-emerald-400"
-                >
-                  <span>Truy cập {program.enrollment.websiteLabel}</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
+                  <div>
+                    <label
+                      htmlFor="inline-note"
+                      className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                    >
+                      Nhu cầu / Câu hỏi thêm (tùy chọn)
+                    </label>
+                    <textarea
+                      id="inline-note"
+                      rows={3}
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder="Ví dụ: Mình đang bắt đầu từ số 0, muốn nhận lộ trình chi tiết và lịch học buổi tối..."
+                      className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="pill-accent flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-bold">
+                    <span>Hình thức học: {program.learningFormat} (Trực tuyến 100%)</span>
+                    <Check className="h-4 w-4" />
+                  </div>
+
+                  {formError && (
+                    <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-400">
+                      {formError}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="btn-cta flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-extrabold"
+                  >
+                    <span>Gửi thông tin để được tư vấn</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+
+                  <p className="text-center text-[11px] text-[var(--text-muted)]">
+                    Thông tin của bạn được bảo mật. Không spam, chỉ tư vấn đúng nhu cầu học.
+                  </p>
+                </form>
+              ) : (
+                <div className="mt-6 space-y-4">
+                  <div className="pill-accent rounded-2xl p-5">
+                    <div className="flex items-center gap-2 text-sm font-extrabold">
+                      <CheckCircle2 className="h-5 w-5" />
+                      <span>Đã ghi nhận thông tin tư vấn</span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      Cảm ơn <strong className="text-[var(--text-primary)]">{submittedLead.fullName}</strong> ({submittedLead.phone}). Tư vấn viên sẽ liên hệ cung cấp đầy đủ lộ trình và thông tin khóa <strong className="text-[var(--text-primary)]">{program.name}</strong> cho bạn.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    <a
+                      href={program.contact.zaloUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-[#0068FF] py-3 text-xs font-extrabold text-white"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Nhắn Zalo ngay</span>
+                    </a>
+                    <a
+                      href={program.enrollment.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-3 text-xs font-bold text-[var(--text-primary)]"
+                    >
+                      <span>Mở {program.enrollment.websiteLabel}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmittedLead(null);
+                      setFullName('');
+                      setPhone('');
+                      setNote('');
+                    }}
+                    className="w-full cursor-pointer text-center text-xs font-semibold text-[var(--text-muted)] underline"
+                  >
+                    Gửi thông tin khác
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

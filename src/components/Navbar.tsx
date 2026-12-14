@@ -1,4 +1,4 @@
-import { ArrowRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowRight, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ProgramData } from '../types/program';
 
@@ -22,58 +22,55 @@ export function Navbar({
   const navItems = [
     { id: 'lo-trinh', label: 'Lộ trình' },
     { id: 'dac-quyen', label: 'Đặc quyền' },
-    ...(program.benefits.length > 0
-      ? [{ id: 'loi-ich', label: program.benefitsTitle ?? 'Lợi ích' }]
-      : program.messaging.length > 0
-        ? [{ id: 'loi-ich', label: 'Định hướng' }]
-        : []),
-    { id: 'thong-tin', label: 'Học phí & Đầu ra' },
+    { id: 'hinh-anh', label: 'Lớp học' },
+    { id: 'feedback', label: 'Feedback' },
+    { id: 'dang-ky', label: 'Tư vấn' },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
       {/* Top Announcement Bar */}
-      <div className="border-b border-[var(--border-subtle)] bg-emerald-50/90 dark:bg-[#030d07]">
+      <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
           <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
-            <span className="font-medium line-clamp-1">{program.announcementText}</span>
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{
+                backgroundColor: 'var(--brand-highlight)',
+                boxShadow: '0 0 8px var(--cta-shadow)',
+              }}
+            />
+            <span className="line-clamp-1 font-medium">{program.announcementText}</span>
           </div>
-          <button
-            type="button"
-            onClick={onOpenRegisterModal}
-            className="btn-gold inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-bold"
-          >
-            Giữ chỗ
-            <ArrowRight className="h-3 w-3" />
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href={`tel:${program.contact.hotlineTel}`}
+              className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition hover:border-[var(--border-strong)] sm:inline-flex"
+            >
+              <Phone className="text-accent h-3 w-3" />
+              <span>{program.contact.hotlineDisplay}</span>
+            </a>
+            <button
+              type="button"
+              onClick={onOpenRegisterModal}
+              className="btn-cta inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-bold"
+            >
+              Nhận tư vấn
+              <ArrowRight className="h-3 w-3" />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Main Nav */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href="#top" className="group flex items-center gap-2.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/20 to-emerald-900/40 shadow-inner">
-            <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
-              <circle cx="18" cy="18" r="14" stroke="#22c55e" strokeWidth="2" strokeDasharray="4 2" />
-              <path
-                d="M11 23L16 11L21 23M13 19.5H19"
-                stroke="#facc15"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M23.5 13V23M23.5 13H26.5"
-                stroke="#4ade80"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+          <div className="pill-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-inner">
+            <span className="font-mono-tech text-xs font-extrabold">{program.brandBadge}</span>
           </div>
           <div className="min-w-0 leading-tight">
             <div className="flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[var(--text-primary)]">
-              <span className="text-emerald-600 dark:text-emerald-400">{program.brandBadge}</span>
+              <span className="text-accent">{program.brandBadge}</span>
               <span className="opacity-40">|</span>
               <span className="truncate">{program.shortLabel}</span>
             </div>
@@ -92,8 +89,8 @@ export function Navbar({
                 href={`#${item.id}`}
                 className={`rounded-lg px-3 py-1.5 transition ${
                   isActive
-                    ? 'bg-emerald-500/15 font-bold text-emerald-700 dark:text-emerald-300'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-emerald-600 dark:hover:text-emerald-400'
+                    ? 'pill-accent font-bold'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {item.label}
@@ -106,17 +103,17 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-emerald-400/50"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--border-strong)]"
             aria-label={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
           >
             {isDark ? (
               <>
-                <Sun className="h-3.5 w-3.5 text-amber-400" />
+                <Sun className="text-highlight h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Sáng</span>
               </>
             ) : (
               <>
-                <Moon className="h-3.5 w-3.5 text-emerald-700" />
+                <Moon className="text-accent h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Tối</span>
               </>
             )}
@@ -125,12 +122,9 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenRegisterModal}
-            className="hidden cursor-pointer items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-700 dark:text-amber-300 transition hover:bg-amber-400/20 sm:inline-flex"
+            className="pill-highlight hidden cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition hover:brightness-110 sm:inline-flex"
           >
-            <span>Giữ chỗ</span>
-            <span className="rounded-md bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-950">
-              {program.learningFormat}
-            </span>
+            <span>Đăng ký tư vấn</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
 
@@ -159,7 +153,7 @@ export function Navbar({
                   onClick={() => setMobileMenuOpen(false)}
                   className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                     isActive
-                      ? 'border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      ? 'pill-accent'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
@@ -167,15 +161,32 @@ export function Navbar({
                 </a>
               );
             })}
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <a
+                href={`tel:${program.contact.hotlineTel}`}
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-2.5 text-xs font-bold text-[var(--text-primary)]"
+              >
+                <Phone className="text-accent h-3.5 w-3.5" />
+                <span>Gọi nhanh</span>
+              </a>
+              <a
+                href={program.contact.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#0068FF] py-2.5 text-xs font-bold text-white"
+              >
+                <span>Zalo nhanh</span>
+              </a>
+            </div>
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenRegisterModal();
               }}
-              className="btn-gold mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-sm font-extrabold"
+              className="btn-cta mt-1.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-sm font-extrabold"
             >
-              <span>Giữ chỗ lớp khai giảng ({program.learningFormat})</span>
+              <span>Đăng ký nhận tư vấn ({program.learningFormat})</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </nav>

@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import type { ProgramData } from '../types/program';
-import { UnavailableBadge } from './UnavailableBadge';
 
 interface HeroSectionProps {
   program: ProgramData;
@@ -37,13 +36,13 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] dark:hero-glow-dark hero-glow-light grid-pattern"
+      className="hero-glow grid-pattern relative overflow-hidden border-b border-[var(--border-subtle)]"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-20">
         {/* Left Column */}
         <div className="lg:col-span-7">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-            <ActiveIcon className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
+          <div className="pill-highlight mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider">
+            <ActiveIcon className="h-3.5 w-3.5" />
             <span>
               {program.brand} • Hình thức {program.learningFormat}
             </span>
@@ -51,7 +50,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
 
           <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {program.name}
-            <span className="mt-2 block text-2xl text-amber-600 dark:text-amber-400 sm:text-3xl">
+            <span className="text-highlight mt-2 block text-2xl sm:text-3xl">
               {program.slogan}
             </span>
           </h1>
@@ -63,7 +62,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
           <ul className="mt-6 space-y-2.5 text-sm text-[var(--text-secondary)]">
             {program.orientation.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <CheckCircle2 className="text-accent mt-0.5 h-4 w-4 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
@@ -73,25 +72,25 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
             <button
               type="button"
               onClick={onOpenRegisterModal}
-              className="btn-gold inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold"
+              className="btn-cta inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold"
             >
-              <span>Giữ chỗ lớp khai giảng</span>
+              <span>Đăng ký nhận tư vấn lộ trình</span>
               <ArrowRight className="h-4 w-4" />
             </button>
             <a
               href="#lo-trinh"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-emerald-400"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:brightness-110"
             >
-              <Play className="h-4 w-4 text-emerald-500" />
+              <Play className="text-accent h-4 w-4" />
               <span>Xem lộ trình đào tạo</span>
             </a>
           </div>
 
-          {/* Key Program Metrics Box */}
+          {/* Key Program Metrics Box (No tuition/prices displayed) */}
           <div className="surface-card mt-8 grid grid-cols-2 gap-3 rounded-2xl p-4 sm:grid-cols-4">
             <div className="surface-elevated rounded-xl p-3">
               <div className="text-[11px] font-medium text-[var(--text-muted)]">Thời gian</div>
-              <div className="mt-1 font-mono-tech text-sm font-extrabold text-amber-600 dark:text-amber-300">
+              <div className="text-highlight font-mono-tech mt-1 text-sm font-extrabold">
                 {program.duration}
               </div>
             </div>
@@ -103,20 +102,14 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
             </div>
             <div className="surface-elevated rounded-xl p-3">
               <div className="text-[11px] font-medium text-[var(--text-muted)]">Hình thức</div>
-              <div className="mt-1 text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+              <div className="text-accent mt-1 text-sm font-extrabold">
                 {program.learningFormat}
               </div>
             </div>
             <div className="surface-elevated rounded-xl p-3">
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">Học phí ưu đãi</div>
-              <div className="mt-1">
-                {program.pricing.discountedFee ? (
-                  <span className="text-xs font-extrabold text-amber-600 dark:text-amber-300">
-                    {program.pricing.discountedFee}
-                  </span>
-                ) : (
-                  <UnavailableBadge label={program.unavailableLabel} compact />
-                )}
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Tư vấn chi tiết</div>
+              <div className="text-highlight mt-1 text-xs font-extrabold">
+                Hỗ trợ 1:1 trực tiếp
               </div>
             </div>
           </div>
@@ -124,10 +117,10 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
 
         {/* Right Column — Interactive Program Blueprint Card */}
         <div className="lg:col-span-5">
-          <div className="surface-card relative rounded-3xl p-5 shadow-[0_24px_60px_-15px_rgba(16,185,129,0.22)] sm:p-6">
+          <div className="surface-card relative rounded-3xl p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-500">
+                <div className="pill-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                   <ActiveIcon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -139,7 +132,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
                   </div>
                 </div>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
+              <span className="pill-accent inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold">
                 <Laptop className="h-3 w-3" />
                 {program.learningFormat}
               </span>
@@ -151,9 +144,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
                 <span className="font-medium text-[var(--text-secondary)]">
                   {program.roadmapTitle}
                 </span>
-                <span className="font-semibold text-amber-600 dark:text-amber-300">
-                  Di chuột vào cột để xem
-                </span>
+                <span className="text-highlight font-semibold">Di chuột vào cột để xem</span>
               </div>
 
               <div className="flex h-28 items-end gap-2">
@@ -176,14 +167,12 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
                       <div
                         style={{ height: `${heightPercent}%` }}
                         className={`w-full rounded-t-lg transition-all duration-200 ${
-                          isTopTwo
-                            ? 'bg-gradient-to-t from-amber-500 to-yellow-300 shadow-[0_0_16px_rgba(250,204,21,0.35)]'
-                            : 'bg-gradient-to-t from-emerald-700 to-emerald-400'
-                        } ${isActiveBar ? 'ring-2 ring-amber-300 ring-offset-1 ring-offset-transparent brightness-110' : 'opacity-85 hover:opacity-100'}`}
+                          isTopTwo ? 'bar-top' : 'bar-base'
+                        } ${isActiveBar ? 'brightness-110 ring-2 ring-white/50' : 'opacity-85 hover:opacity-100'}`}
                       />
                       <span
                         className={`mt-1.5 font-mono-tech text-[10px] font-bold ${
-                          isActiveBar ? 'text-amber-500 dark:text-amber-300' : 'text-[var(--text-muted)]'
+                          isActiveBar ? 'text-highlight' : 'text-[var(--text-muted)]'
                         }`}
                       >
                         {stage?.order ?? idx + 1}
@@ -196,7 +185,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
               {inspectedStage && (
                 <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs">
                   <div className="min-w-0">
-                    <span className="font-mono-tech font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-accent font-mono-tech font-bold">
                       #{inspectedStage.order}
                     </span>{' '}
                     <span className="font-semibold text-[var(--text-primary)]">
@@ -204,7 +193,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
                     </span>
                   </div>
                   {inspectedStage.duration && (
-                    <span className="font-mono-tech shrink-0 rounded-md bg-amber-400/15 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                    <span className="pill-highlight font-mono-tech shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold">
                       {inspectedStage.duration}
                     </span>
                   )}
@@ -218,9 +207,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
                 <div key={tech} className="surface-elevated rounded-xl p-2.5 text-center">
                   <div
                     className={`truncate text-xs font-bold ${
-                      idx === 0
-                        ? 'text-amber-600 dark:text-amber-300'
-                        : 'text-emerald-600 dark:text-emerald-400'
+                      idx === 0 ? 'text-highlight' : 'text-accent'
                     }`}
                   >
                     {tech}
@@ -234,36 +221,29 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
             <div className="surface-elevated mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5">
               <div className="space-y-1 text-xs">
                 <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                  <Clock className="h-3.5 w-3.5 text-emerald-500" />
+                  <Clock className="text-accent h-3.5 w-3.5" />
                   <span>
                     Thời gian: <strong className="text-[var(--text-primary)]">{program.duration}</strong>
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-                  <Users className="h-3.5 w-3.5 text-emerald-500" />
+                  <Users className="text-accent h-3.5 w-3.5" />
                   <span>{program.classSize}</span>
                 </div>
               </div>
 
-              <div className="text-right">
-                {program.pricing.discountedFee ? (
-                  <div className="rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-emerald-950">
-                    {program.pricing.discountedFee}
-                  </div>
-                ) : (
-                  <UnavailableBadge label={`Học phí: ${program.unavailableLabel}`} compact />
-                )}
-              </div>
+              <span className="pill-highlight rounded-xl px-3 py-1.5 text-xs font-extrabold">
+                Tư vấn 1:1
+              </span>
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenRegisterModal}
-              className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-amber-400/45 bg-amber-400/10 py-2.5 text-xs font-bold text-amber-700 dark:text-amber-300 transition hover:bg-amber-400 hover:text-emerald-950"
+            <a
+              href="#dang-ky"
+              className="btn-cta mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold"
             >
-              <span>Đăng ký giữ chỗ ({program.learningFormat})</span>
+              <span>Để lại thông tin nhận tư vấn chi tiết</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

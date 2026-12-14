@@ -1,5 +1,6 @@
 {
   "id": "ai-mobile-app-engineer-pro",
+  "themeVariant": "indigo",
   "shortLabel": "AI Mobile App Engineer Pro",
   "brand": "MMO5A | Học viện khởi nghiệp sáng tạo từ công nghệ",
   "brandBadge": "MMO5A",
@@ -7,8 +8,8 @@
   "subtitle": "Học viện khởi nghiệp sáng tạo từ công nghệ",
   "slogan": "Đào tạo theo định hướng sản phẩm thật – xây app thật – phát hành thật – có người dùng thật.",
   "description": "Từ ý tưởng đến khi app lên Google Play hoặc App Store. Quy mô 8 giai đoạn – 40 buổi học chính (chưa tính đồ án cuối khóa).",
-  "announcementText": "MMO5A | AI MOBILE APP ENGINEER PRO • Ưu đãi 18.000.000 VNĐ (hết 15/07/2026) • Giới hạn 6 học viên • Online",
-  "unavailableLabel": "Chưa công bố",
+  "announcementText": "MMO5A | AI MOBILE APP ENGINEER PRO • 8 giai đoạn – 40 buổi học chính • Giới hạn 6 học viên/lớp • Online",
+  "unavailableLabel": "Liên hệ tư vấn",
   "orientation": [
     "Đào tạo theo định hướng sản phẩm thật – xây app thật – phát hành thật – có người dùng thật.",
     "Từ ý tưởng đến khi app lên Google Play hoặc App Store.",
@@ -167,6 +168,54 @@
   ],
   "benefitsTitle": null,
   "benefits": [],
+  "classroomGallery": {
+    "title": "Hình ảnh lớp học & Mentoring thực tế",
+    "subtitle": "Học trực tuyến tương tác cao mỗi buổi tối cùng Tech Lead trên 10 năm kinh nghiệm — review code 1:1 và test app trực tiếp trên thiết bị iOS/Android.",
+    "photos": [
+      {
+        "src": "/images/class-mobile-session.jpg",
+        "caption": "Thực hành xây dựng giao diện React Native & kiểm thử trực tiếp trên iOS/Android",
+        "tag": "Xây App Thật"
+      },
+      {
+        "src": "/images/class-ai-session.jpg",
+        "caption": "Buổi học tối Online sĩ số tối đa 6 học viên — tích hợp AI Automation vào sản phẩm",
+        "tag": "Lớp tối Online"
+      },
+      {
+        "src": "/images/class-embedded-session.jpg",
+        "caption": "Không khí thực chiến tại các lớp công nghệ thuộc hệ sinh thái MMO5A & AI5",
+        "tag": "Thực chiến 1:1"
+      }
+    ]
+  },
+  "feedback": {
+    "title": "Học viên nói gì về khóa học",
+    "subtitle": "Trải nghiệm thực tế từ những học viên đã tự tay hoàn thiện ứng dụng và chuẩn bị hồ sơ phát hành lên Store.",
+    "items": [
+      {
+        "name": "Phạm Đức Thắng",
+        "role": "Fresher Mobile Developer",
+        "cohort": "AI Mobile App Engineer Pro",
+        "quote": "Điểm mình ấn tượng nhất là không chỉ học code React Native cho vui mà được hướng dẫn luôn Store Policy, Privacy Policy và checklist phát hành lên Google Play/App Store.",
+        "rating": 5
+      },
+      {
+        "name": "Vũ Ngọc Linh",
+        "role": "Founder sản phẩm công nghệ",
+        "cohort": "AI Mobile App Engineer Pro",
+        "quote": "Lớp chỉ 6 người nên buổi nào cũng được Tech Lead review trực tiếp source code và xử lý lỗi ngay tại lớp. Mình đã đưa được bản MVP tích hợp AI chatbot vào vận hành.",
+        "rating": 5
+      },
+      {
+        "name": "Đỗ Quang Huy",
+        "role": "Lập trình viên Web chuyển sang Mobile",
+        "cohort": "AI Mobile App Engineer Pro",
+        "quote": "Lộ trình 40 buổi đi rất chắc từ TypeScript, Design System đến tích hợp thiết bị và tối ưu hiệu năng. Được quay lại học cập nhật chính sách Store không giới hạn cực kỳ đáng giá.",
+        "rating": 5
+      }
+    ]
+  },
   "outcomes": {
     "roles": [
       "Fresher Mobile App Developer"
@@ -174,17 +223,19 @@
     "outputLevel": "Tối thiểu tương đương năng lực Fresher Mobile App Developer",
     "jobPlacementCommitment": null
   },
-  "pricing": {
-    "originalFee": "24.000.000 VNĐ",
-    "discountedFee": "18.000.000 VNĐ",
-    "promoDeadline": "Áp dụng hết 15/07/2026"
-  },
   "enrollment": {
     "websiteUrl": "https://ai5.vn",
     "websiteLabel": "ai5.vn",
     "keyword": null,
-    "instruction": "Đăng ký trực tiếp tại https://ai5.vn",
+    "instruction": "Để lại thông tin liên hệ ngay bên dưới để được chuyên viên tư vấn lộ trình, lịch khai giảng và chính sách khóa học chi tiết.",
     "schedule": null,
     "conditions": null
+  },
+  "contact": {
+    "hotlineDisplay": "0900 000 000",
+    "hotlineTel": "+84900000000",
+    "zaloDisplay": "0900 000 000",
+    "zaloUrl": "https://zalo.me/0900000000",
+    "consultationNote": "Để lại họ tên và số điện thoại/Zalo — đội ngũ MMO5A sẽ liên hệ tư vấn trực tiếp về lộ trình, lịch học và thông tin đăng ký."
   }
 }
