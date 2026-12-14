@@ -4,23 +4,24 @@
 
 @layer base {
   /* =========================================================
-     THEME 1: EMERALD & GOLD (AI ENGINEER 360)
+     THEME 1: DEEP FOREST EMERALD & VIVID GOLD (AI ENGINEER 360)
+     Default: Dark Mode
      ========================================================= */
   :root,
   :root[data-theme="emerald"] {
-    --bg-page: #f3faf5;
+    --bg-page: #f2fbf5;
     --bg-surface: #ffffff;
-    --bg-elevated: #eaf7ef;
-    --bg-subtle: #dcfce7;
+    --bg-elevated: #e6f6ec;
+    --bg-subtle: #d1fae5;
     --border-subtle: rgba(21, 128, 61, 0.18);
-    --border-strong: rgba(21, 128, 61, 0.36);
+    --border-strong: rgba(21, 128, 61, 0.38);
     --text-primary: #062814;
     --text-secondary: #2d5540;
     --text-muted: #527963;
 
     --brand-accent: #16a34a;
     --brand-accent-soft: rgba(22, 163, 74, 0.12);
-    --brand-accent-border: rgba(22, 163, 74, 0.32);
+    --brand-accent-border: rgba(22, 163, 74, 0.34);
     --brand-highlight: #ca8a04;
     --brand-highlight-soft: rgba(234, 179, 8, 0.14);
     --brand-highlight-border: rgba(234, 179, 8, 0.42);
@@ -36,153 +37,155 @@
     --bar-top-from: #f59e0b;
     --bar-top-to: #fde047;
 
-    --glow-primary: rgba(34, 197, 94, 0.14);
+    --glow-primary: rgba(34, 197, 94, 0.15);
     --glow-secondary: rgba(250, 204, 21, 0.1);
-    --grid-line: rgba(34, 197, 94, 0.055);
+    --grid-line: rgba(34, 197, 94, 0.06);
   }
 
   .dark,
   .dark[data-theme="emerald"] {
     --bg-page: #04110a;
-    --bg-surface: #091f13;
-    --bg-elevated: #0d2b1b;
-    --bg-subtle: #113823;
-    --border-subtle: rgba(52, 211, 153, 0.18);
-    --border-strong: rgba(74, 222, 128, 0.38);
+    --bg-surface: #092014;
+    --bg-elevated: #0e2e1d;
+    --bg-subtle: #143d27;
+    --border-subtle: rgba(52, 211, 153, 0.2);
+    --border-strong: rgba(74, 222, 128, 0.42);
     --text-primary: #f0fdf4;
     --text-secondary: #b7e4c7;
     --text-muted: #7da890;
 
     --brand-accent: #4ade80;
     --brand-accent-soft: rgba(34, 197, 94, 0.14);
-    --brand-accent-border: rgba(74, 222, 128, 0.35);
+    --brand-accent-border: rgba(74, 222, 128, 0.38);
     --brand-highlight: #facc15;
-    --brand-highlight-soft: rgba(250, 204, 21, 0.12);
-    --brand-highlight-border: rgba(250, 204, 21, 0.42);
+    --brand-highlight-soft: rgba(250, 204, 21, 0.14);
+    --brand-highlight-border: rgba(250, 204, 21, 0.45);
 
-    --glow-primary: rgba(34, 197, 94, 0.16);
-    --glow-secondary: rgba(250, 204, 21, 0.09);
-    --grid-line: rgba(34, 197, 94, 0.055);
+    --glow-primary: rgba(34, 197, 94, 0.18);
+    --glow-secondary: rgba(250, 204, 21, 0.1);
+    --grid-line: rgba(34, 197, 94, 0.06);
   }
 
   /* =========================================================
-     THEME 2: INDIGO, ELECTRIC CYAN & AMBER (AI MOBILE APP PRO)
+     THEME 2: ROYAL INDIGO & CORAL-ROSE (AI MOBILE APP PRO)
+     Default: Crisp Bright Light Mode (Apple / Startup Aesthetic)
      ========================================================= */
   :root[data-theme="indigo"] {
-    --bg-page: #f3f6ff;
+    --bg-page: #f6f7ff;
     --bg-surface: #ffffff;
-    --bg-elevated: #e9efff;
-    --bg-subtle: #dbe6ff;
-    --border-subtle: rgba(79, 70, 229, 0.18);
-    --border-strong: rgba(79, 70, 229, 0.38);
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
+    --bg-elevated: #eef0ff;
+    --bg-subtle: #e0e4ff;
+    --border-subtle: rgba(79, 70, 229, 0.15);
+    --border-strong: rgba(79, 70, 229, 0.36);
+    --text-primary: #111432;
+    --text-secondary: #3c4268;
+    --text-muted: #686f99;
 
     --brand-accent: #4f46e5;
-    --brand-accent-soft: rgba(79, 70, 229, 0.12);
-    --brand-accent-border: rgba(79, 70, 229, 0.34);
-    --brand-highlight: #0284c7;
-    --brand-highlight-soft: rgba(14, 165, 233, 0.14);
-    --brand-highlight-border: rgba(14, 165, 233, 0.42);
+    --brand-accent-soft: rgba(79, 70, 229, 0.1);
+    --brand-accent-border: rgba(79, 70, 229, 0.3);
+    --brand-highlight: #e11d48;
+    --brand-highlight-soft: rgba(225, 29, 72, 0.1);
+    --brand-highlight-border: rgba(225, 29, 72, 0.32);
 
-    --cta-from: #38bdf8;
-    --cta-mid: #0ea5e9;
-    --cta-to: #6366f1;
+    --cta-from: #4f46e5;
+    --cta-mid: #7c3aed;
+    --cta-to: #ec4899;
     --cta-text: #ffffff;
-    --cta-shadow: rgba(56, 189, 248, 0.42);
+    --cta-shadow: rgba(124, 58, 237, 0.38);
 
     --bar-base-from: #4338ca;
     --bar-base-to: #818cf8;
-    --bar-top-from: #0ea5e9;
-    --bar-top-to: #38bdf8;
+    --bar-top-from: #e11d48;
+    --bar-top-to: #fb7185;
 
     --glow-primary: rgba(99, 102, 241, 0.14);
-    --glow-secondary: rgba(14, 165, 233, 0.12);
-    --grid-line: rgba(99, 102, 241, 0.06);
+    --glow-secondary: rgba(236, 72, 153, 0.12);
+    --grid-line: rgba(79, 70, 229, 0.045);
   }
 
   .dark[data-theme="indigo"] {
-    --bg-page: #060a18;
-    --bg-surface: #0c1328;
-    --bg-elevated: #121c3a;
-    --bg-subtle: #1a274d;
-    --border-subtle: rgba(129, 140, 248, 0.2);
-    --border-strong: rgba(56, 189, 248, 0.4);
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --text-muted: #8b9dc3;
+    --bg-page: #0c0a1f;
+    --bg-surface: #151233;
+    --bg-elevated: #1e1a46;
+    --bg-subtle: #28235c;
+    --border-subtle: rgba(165, 180, 252, 0.2);
+    --border-strong: rgba(244, 114, 182, 0.45);
+    --text-primary: #f5f6ff;
+    --text-secondary: #cbd2f5;
+    --text-muted: #929bc9;
 
-    --brand-accent: #818cf8;
+    --brand-accent: #a5b4fc;
     --brand-accent-soft: rgba(129, 140, 248, 0.16);
-    --brand-accent-border: rgba(129, 140, 248, 0.38);
-    --brand-highlight: #38bdf8;
-    --brand-highlight-soft: rgba(56, 189, 248, 0.14);
-    --brand-highlight-border: rgba(56, 189, 248, 0.45);
+    --brand-accent-border: rgba(165, 180, 252, 0.38);
+    --brand-highlight: #fb7185;
+    --brand-highlight-soft: rgba(251, 113, 133, 0.16);
+    --brand-highlight-border: rgba(251, 113, 133, 0.42);
 
-    --glow-primary: rgba(99, 102, 241, 0.18);
-    --glow-secondary: rgba(56, 189, 248, 0.12);
-    --grid-line: rgba(129, 140, 248, 0.065);
+    --glow-primary: rgba(124, 58, 237, 0.22);
+    --glow-secondary: rgba(236, 72, 153, 0.14);
+    --grid-line: rgba(165, 180, 252, 0.06);
   }
 
   /* =========================================================
-     THEME 3: CIRCUIT TEAL & COPPER ORANGE (EMBEDDED & IoT)
+     THEME 3: INDUSTRIAL CARBON-SLATE & COPPER ORANGE (EMBEDDED & IoT)
+     Default: Dark Industrial Hardware Mode
      ========================================================= */
   :root[data-theme="teal"] {
-    --bg-page: #f2fbfb;
+    --bg-page: #f7f6f2;
     --bg-surface: #ffffff;
-    --bg-elevated: #e6f7f6;
-    --bg-subtle: #ccf0ee;
-    --border-subtle: rgba(13, 148, 136, 0.18);
-    --border-strong: rgba(13, 148, 136, 0.38);
-    --text-primary: #072227;
-    --text-secondary: #28525a;
-    --text-muted: #537c84;
+    --bg-elevated: #efede6;
+    --bg-subtle: #e5e1d5;
+    --border-subtle: rgba(180, 83, 9, 0.18);
+    --border-strong: rgba(234, 88, 12, 0.38);
+    --text-primary: #18181b;
+    --text-secondary: #3f3f46;
+    --text-muted: #71717a;
 
-    --brand-accent: #0d9488;
-    --brand-accent-soft: rgba(13, 148, 136, 0.12);
-    --brand-accent-border: rgba(13, 148, 136, 0.34);
+    --brand-accent: #0891b2;
+    --brand-accent-soft: rgba(8, 145, 178, 0.12);
+    --brand-accent-border: rgba(8, 145, 178, 0.34);
     --brand-highlight: #ea580c;
-    --brand-highlight-soft: rgba(249, 115, 22, 0.14);
-    --brand-highlight-border: rgba(249, 115, 22, 0.42);
+    --brand-highlight-soft: rgba(234, 88, 12, 0.12);
+    --brand-highlight-border: rgba(234, 88, 12, 0.38);
 
     --cta-from: #fb923c;
     --cta-mid: #f97316;
-    --cta-to: #ea580c;
+    --cta-to: #dc2626;
     --cta-text: #ffffff;
     --cta-shadow: rgba(249, 115, 22, 0.42);
 
-    --bar-base-from: #0f766e;
-    --bar-base-to: #2dd4bf;
+    --bar-base-from: #0e7490;
+    --bar-base-to: #22d3ee;
     --bar-top-from: #ea580c;
     --bar-top-to: #fb923c;
 
-    --glow-primary: rgba(20, 184, 166, 0.14);
-    --glow-secondary: rgba(249, 115, 22, 0.1);
-    --grid-line: rgba(20, 184, 166, 0.06);
+    --glow-primary: rgba(249, 115, 22, 0.12);
+    --glow-secondary: rgba(6, 182, 212, 0.1);
+    --grid-line: rgba(24, 24, 27, 0.05);
   }
 
   .dark[data-theme="teal"] {
-    --bg-page: #061215;
-    --bg-surface: #0b1f24;
-    --bg-elevated: #102c33;
-    --bg-subtle: #163a44;
-    --border-subtle: rgba(45, 212, 191, 0.18);
-    --border-strong: rgba(45, 212, 191, 0.38);
-    --text-primary: #ecfeff;
-    --text-secondary: #b6dfe4;
-    --text-muted: #7baab3;
+    --bg-page: #141519;
+    --bg-surface: #1c1e24;
+    --bg-elevated: #242730;
+    --bg-subtle: #2e323e;
+    --border-subtle: rgba(251, 146, 60, 0.2);
+    --border-strong: rgba(251, 146, 60, 0.45);
+    --text-primary: #fafaf9;
+    --text-secondary: #d4d4d8;
+    --text-muted: #9ca3af;
 
-    --brand-accent: #2dd4bf;
-    --brand-accent-soft: rgba(45, 212, 191, 0.14);
-    --brand-accent-border: rgba(45, 212, 191, 0.36);
+    --brand-accent: #22d3ee;
+    --brand-accent-soft: rgba(34, 211, 238, 0.14);
+    --brand-accent-border: rgba(34, 211, 238, 0.36);
     --brand-highlight: #fb923c;
-    --brand-highlight-soft: rgba(251, 146, 60, 0.14);
-    --brand-highlight-border: rgba(251, 146, 60, 0.45);
+    --brand-highlight-soft: rgba(251, 146, 60, 0.15);
+    --brand-highlight-border: rgba(251, 146, 60, 0.46);
 
-    --glow-primary: rgba(20, 184, 166, 0.16);
-    --glow-secondary: rgba(249, 115, 22, 0.11);
-    --grid-line: rgba(45, 212, 191, 0.06);
+    --glow-primary: rgba(249, 115, 22, 0.16);
+    --glow-secondary: rgba(34, 211, 238, 0.12);
+    --grid-line: rgba(251, 146, 60, 0.06);
   }
 
   html {
@@ -200,7 +203,8 @@
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
-  select:focus-visible {
+  select:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--brand-highlight);
     outline-offset: 2px;
   }
@@ -277,4 +281,9 @@
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+.dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(var(--grid-line) 1.5px, transparent 1.5px);
 }

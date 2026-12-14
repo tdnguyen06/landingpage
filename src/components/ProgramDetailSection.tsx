@@ -65,6 +65,9 @@ export function ProgramDetailSection({
   } | null>(null);
 
   const stageGroups = groupStagesByPhase(program.roadmap);
+  const isMobile = program.themeVariant === 'indigo';
+  const isEmbedded = program.themeVariant === 'teal';
+  const cardRadius = isEmbedded ? 'rounded-xl' : 'rounded-3xl';
 
   function handleCopyKeyword(keyword: string) {
     navigator.clipboard?.writeText(keyword);
@@ -115,7 +118,7 @@ export function ProgramDetailSection({
         </div>
       </section>
 
-      {/* Section 1: Roadmap */}
+      {/* Section 1: Roadmap — 3 Distinct Layouts per Course */}
       <section
         id="lo-trinh"
         className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
@@ -141,47 +144,95 @@ export function ProgramDetailSection({
             </span>
           </div>
 
-          <div className="space-y-8">
-            {stageGroups.map((group, gIdx) => (
-              <div key={group.phase ?? gIdx}>
-                {group.phase && (
-                  <div className="pill-highlight mb-4 inline-flex items-center gap-2 rounded-xl px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider">
-                    {group.phase}
+          {/* Layout A (Mobile App Pro): Vertical Connected Timeline */}
+          {isMobile ? (
+            <div className="relative mx-auto max-w-4xl space-y-4 before:absolute before:top-4 before:bottom-4 before:left-5 before:w-0.5 before:bg-gradient-to-b before:from-indigo-500 before:via-violet-500 before:to-pink-500 sm:before:left-6">
+              {program.roadmap.map((stage) => (
+                <div key={stage.order} className="relative pl-14 sm:pl-16">
+                  <div className="btn-cta absolute top-4 left-1 flex h-9 w-9 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold sm:left-2">
+                    0{stage.order}
                   </div>
-                )}
-
-                <div className="grid gap-4 md:grid-cols-2">
-                  {group.items.map((stage) => (
-                    <div
-                      key={stage.order}
-                      className="surface-card flex items-start gap-4 rounded-2xl p-5 transition hover:border-[var(--border-strong)]"
-                    >
-                      <div className="bar-base flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-tech text-sm font-extrabold text-white shadow">
-                        {stage.order}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
+                  <div className="surface-card rounded-2xl p-5 shadow-sm transition hover:border-[var(--border-strong)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-base font-extrabold text-[var(--text-primary)]">
+                        Giai đoạn {stage.order}: {stage.title}
+                      </h3>
+                      {stage.duration && (
+                        <span className="pill-highlight font-mono-tech shrink-0 rounded-full px-3 py-1 text-xs font-bold">
+                          {stage.duration}
+                        </span>
+                      )}
+                    </div>
+                    {stage.description && (
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {stage.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : isEmbedded ? (
+            /* Layout B (Embedded & IoT): Side-by-Side 2-Phase Architecture Columns */
+            <div className="grid gap-6 lg:grid-cols-2">
+              {stageGroups.map((group, gIdx) => (
+                <div key={group.phase ?? gIdx} className="surface-card rounded-xl p-6">
+                  <div className="mb-5 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                    <span className="pill-highlight rounded-lg px-3.5 py-1.5 font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+                      {group.phase ?? `Giai đoạn ${gIdx + 1}`}
+                    </span>
+                    <span className="font-mono-tech text-xs font-bold text-[var(--text-muted)]">
+                      {group.items.length} học phần
+                    </span>
+                  </div>
+                  <div className="space-y-3.5">
+                    {group.items.map((stage) => (
+                      <div
+                        key={stage.order}
+                        className="surface-elevated flex items-start gap-3.5 rounded-xl p-4 transition hover:border-[var(--border-strong)]"
+                      >
+                        <div className="bar-top flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono-tech text-xs font-extrabold text-white">
+                          0{stage.order}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-sm font-extrabold text-[var(--text-primary)] sm:text-base">
                             {stage.title}
                           </h3>
-                          {stage.duration && (
-                            <span className="pill-highlight font-mono-tech shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold">
-                              {stage.duration}
-                            </span>
+                          {stage.description && (
+                            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                              {stage.description}
+                            </p>
                           )}
                         </div>
-                        {stage.description && (
-                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                            {stage.description}
-                          </p>
-                        )}
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            /* Layout C (AI Engineer 360): 4x2 Stepped Milestone Cards */
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {program.roadmap.map((stage) => (
+                <div
+                  key={stage.order}
+                  className="surface-card group flex flex-col justify-between rounded-3xl p-5 transition hover:-translate-y-1 hover:border-[var(--border-strong)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="bar-base flex h-10 w-10 items-center justify-center rounded-2xl font-mono-tech text-sm font-extrabold text-white shadow">
+                      0{stage.order}
+                    </span>
+                    <span className="font-mono-tech text-[11px] font-bold text-[var(--text-muted)]">
+                      GIAI ĐOẠN {stage.order}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-base font-extrabold text-[var(--text-primary)]">
+                    {stage.title}
+                  </h3>
+                </div>
+              ))}
+            </div>
+          )}
 
           {program.roadmapTotalNote && (
             <div className="pill-accent mt-6 rounded-xl px-4 py-3 text-xs font-bold sm:text-sm">
@@ -206,7 +257,7 @@ export function ProgramDetailSection({
         </div>
       </section>
 
-      {/* Section 2: Student Privileges */}
+      {/* Section 2: Student Privileges — Distinct Layouts per Course */}
       <section
         id="dac-quyen"
         className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
@@ -225,33 +276,90 @@ export function ProgramDetailSection({
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            {program.privileges.map((priv, pIdx) => (
-              <div
-                key={pIdx}
-                className="surface-card rounded-2xl p-5 transition hover:border-[var(--border-strong)]"
-              >
-                <div className="flex items-start gap-3">
-                  <Star className="text-highlight mt-0.5 h-5 w-5 shrink-0 fill-current" />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
-                      {priv.title}
-                    </h3>
-                    {priv.details.length > 0 && (
-                      <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)] sm:text-sm">
-                        {priv.details.map((detail) => (
-                          <li key={detail} className="flex items-start gap-2">
-                            <Check className="text-accent mt-0.5 h-4 w-4 shrink-0" />
-                            <span>{detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+          {isMobile ? (
+            /* Mobile App Pro: 3-column numbered Bento Grid */
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {program.privileges.map((priv, pIdx) => (
+                <div
+                  key={pIdx}
+                  className="surface-card flex flex-col rounded-3xl p-5 shadow-sm transition hover:-translate-y-1 hover:border-[var(--border-strong)]"
+                >
+                  <div className="text-highlight font-mono-tech text-xs font-extrabold">
+                    0{pIdx + 1}
+                  </div>
+                  <h3 className="mt-2 text-sm font-extrabold text-[var(--text-primary)]">
+                    {priv.title}
+                  </h3>
+                  {priv.details.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                      {priv.details.map((detail) => (
+                        <li key={detail} className="flex items-start gap-1.5">
+                          <Check className="text-accent mt-0.5 h-3.5 w-3.5 shrink-0" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : isEmbedded ? (
+            /* Embedded & IoT: Technical Spec Sheet Cards */
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {program.privileges.map((priv, pIdx) => (
+                <div
+                  key={pIdx}
+                  className="surface-card rounded-xl p-5 transition hover:border-[var(--border-strong)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="pill-accent rounded-md px-2 py-0.5 font-mono-tech text-[10px] font-extrabold">
+                      SPEC 0{pIdx + 1}
+                    </span>
+                    <Star className="text-highlight h-4 w-4 fill-current" />
+                  </div>
+                  <p className="mt-3 text-sm font-bold leading-snug text-[var(--text-primary)]">
+                    {priv.title}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            /* AI Engineer 360: Featured Summary Left + Checklist Right */
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="surface-card flex flex-col justify-between rounded-3xl p-6 lg:col-span-4">
+                <div>
+                  <span className="pill-accent inline-flex rounded-full px-3 py-1 text-xs font-bold">
+                    AI5 Exclusive
+                  </span>
+                  <h3 className="mt-4 text-xl font-extrabold text-[var(--text-primary)]">
+                    Đồng hành sát sao suốt 12 tháng đào tạo
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    Lớp nhỏ tối đa 6 học viên, hỗ trợ giải đáp 24/7, ghi hình 100% buổi học và cập nhật kiến thức cùng khóa sau không giới hạn.
+                  </p>
+                </div>
+                <div className="surface-elevated mt-6 rounded-2xl p-4 text-xs">
+                  <div className="text-highlight font-extrabold">Chuyên gia IBM, SK, NVIDIA</div>
+                  <div className="mt-1 text-[var(--text-secondary)]">
+                    Trên 8 năm kinh nghiệm AI &amp; dữ liệu, tiếp cận tài liệu kỹ thuật chính thức từ NVIDIA.
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+              <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-8">
+                {program.privileges.map((priv, pIdx) => (
+                  <div
+                    key={pIdx}
+                    className="surface-card flex items-start gap-3 rounded-2xl p-4 transition hover:border-[var(--border-strong)]"
+                  >
+                    <Star className="text-highlight mt-0.5 h-4 w-4 shrink-0 fill-current" />
+                    <span className="text-sm font-semibold text-[var(--text-primary)]">
+                      {priv.title}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -276,10 +384,8 @@ export function ProgramDetailSection({
 
                 <div className="grid gap-5 md:grid-cols-3">
                   {program.benefits.map((group) => (
-                    <div key={group.title} className="surface-card rounded-3xl p-6">
-                      <h3 className="text-highlight text-base font-extrabold">
-                        {group.title}
-                      </h3>
+                    <div key={group.title} className={`surface-card p-6 ${cardRadius}`}>
+                      <h3 className="text-highlight text-base font-extrabold">{group.title}</h3>
                       <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                         {group.items.map((item) => (
                           <li key={item} className="flex items-start gap-2">
@@ -306,7 +412,7 @@ export function ProgramDetailSection({
 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {program.messaging.map((msg, idx) => (
-                    <div key={msg} className="surface-card rounded-2xl p-6">
+                    <div key={msg} className="surface-card rounded-2xl p-6 shadow-sm">
                       <div className="text-accent font-mono-tech text-xs font-extrabold">
                         0{idx + 1}
                       </div>
@@ -345,7 +451,7 @@ export function ProgramDetailSection({
             {program.classroomGallery.photos.map((photo, idx) => (
               <figure
                 key={idx}
-                className="surface-card group overflow-hidden rounded-3xl transition hover:-translate-y-1 hover:border-[var(--border-strong)]"
+                className={`surface-card group overflow-hidden transition hover:-translate-y-1 hover:border-[var(--border-strong)] ${cardRadius}`}
               >
                 <div className="relative aspect-video overflow-hidden bg-[var(--bg-elevated)]">
                   <img
@@ -390,10 +496,13 @@ export function ProgramDetailSection({
             {program.feedback.items.map((item) => (
               <article
                 key={item.name}
-                className="surface-card flex flex-col justify-between rounded-3xl p-6 transition hover:border-[var(--border-strong)]"
+                className={`surface-card flex flex-col justify-between p-6 transition hover:border-[var(--border-strong)] ${cardRadius}`}
               >
                 <div>
-                  <div className="flex items-center gap-1 text-amber-400" aria-label={`${item.rating} trên 5 sao`}>
+                  <div
+                    className="flex items-center gap-1 text-amber-400"
+                    aria-label={`${item.rating} trên 5 sao`}
+                  >
                     {Array.from({ length: item.rating }).map((_, sIdx) => (
                       <Star key={sIdx} className="h-4 w-4 fill-current" />
                     ))}
@@ -444,7 +553,7 @@ export function ProgramDetailSection({
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left Column: Outcomes, Key Facts & Quick Call / Zalo */}
             <div className="space-y-6 lg:col-span-6">
-              <div className="surface-card rounded-3xl p-6">
+              <div className={`surface-card p-6 ${cardRadius}`}>
                 <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
                   <Briefcase className="text-accent h-4 w-4" />
                   <span>Định hướng nghề nghiệp &amp; Đầu ra</span>
@@ -505,7 +614,7 @@ export function ProgramDetailSection({
               </div>
 
               {/* Quick Call & Quick Zalo Connect Card */}
-              <div className="surface-card rounded-3xl p-6">
+              <div className={`surface-card p-6 ${cardRadius}`}>
                 <div className="text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
                   Kết nối nhanh với tư vấn viên
                 </div>
@@ -516,7 +625,7 @@ export function ProgramDetailSection({
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <a
                     href={`tel:${program.contact.hotlineTel}`}
-                    className="flex items-center justify-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3.5 text-sm font-extrabold text-emerald-600 transition hover:bg-emerald-500 hover:text-white dark:text-emerald-300 dark:hover:text-emerald-950"
+                    className="flex items-center justify-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3.5 text-sm font-extrabold text-emerald-700 transition hover:bg-emerald-600 hover:text-white dark:text-emerald-300 dark:hover:text-emerald-950"
                   >
                     <Phone className="h-4 w-4" />
                     <span>Gọi {program.contact.hotlineDisplay}</span>
@@ -554,7 +663,7 @@ export function ProgramDetailSection({
             </div>
 
             {/* Right Column: Inline Consultation Form */}
-            <div className="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-6">
+            <div className={`surface-card p-6 sm:p-8 lg:col-span-6 ${cardRadius}`}>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-xl font-extrabold text-[var(--text-primary)]">
                   Để lại thông tin nhận tư vấn
@@ -565,7 +674,7 @@ export function ProgramDetailSection({
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                Chuyên viên sẽ liên hệ trực tiếp qua điện thoại hoặc Zalo để gửi lộ trình chi tiết, lịch khai giảng và chính sách học phí mới nhất.
+                Chuyên viên sẽ liên hệ trực tiếp qua điện thoại hoặc Zalo để gửi lộ trình chi tiết, lịch khai giảng và chính sách khóa học mới nhất.
               </p>
 
               {!submittedLead ? (

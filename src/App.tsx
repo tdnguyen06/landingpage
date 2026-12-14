@@ -8,7 +8,7 @@ import { useProgram } from './hooks/useProgram';
 
 export function App() {
   const { program, programId, loading, error } = useProgram();
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => programId !== 'ai-mobile-app-engineer-pro');
   const [activeSection, setActiveSection] = useState('lo-trinh');
   const [modalOpen, setModalOpen] = useState(false);
 

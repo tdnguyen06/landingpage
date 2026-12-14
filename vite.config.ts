@@ -10,12 +10,19 @@ const ALLOWED_PROGRAMS = new Set([
   'embedded-iot-engineer',
 ])
 
+const PROGRAM_HTML_CONFIG: Record<string, { theme: string; htmlClass: string }> = {
+  'ai-engineer-360': { theme: 'emerald', htmlClass: 'dark' },
+  'ai-mobile-app-engineer-pro': { theme: 'indigo', htmlClass: '' },
+  'embedded-iot-engineer': { theme: 'teal', htmlClass: 'dark' },
+}
+
 function programHtmlMetadataPlugin(programId: string): Plugin {
   return {
     name: 'program-html-metadata',
     transformIndexHtml(html) {
       const safeId = ALLOWED_PROGRAMS.has(programId) ? programId : 'ai-engineer-360'
       const jsonPath = path.resolve(process.cwd(), 'public', 'data', `${safeId}.json`)
+      const htmlCfg = PROGRAM_HTML_CONFIG[safeId] ?? PROGRAM_HTML_CONFIG['ai-engineer-360']
       let title = 'AI5 & MMO5A — Chương Trình Đào Tạo Chính Thức'
       let description = 'Chương trình đào tạo kỹ sư công nghệ thực chiến (Online).'
 
@@ -38,6 +45,8 @@ function programHtmlMetadataPlugin(programId: string): Plugin {
       }
 
       return html
+        .replace(/__APP_HTML_CLASS__/g, htmlCfg.htmlClass)
+        .replace(/__APP_THEME__/g, htmlCfg.theme)
         .replace(/__APP_TITLE__/g, title)
         .replace(/__APP_DESCRIPTION__/g, description)
     },
