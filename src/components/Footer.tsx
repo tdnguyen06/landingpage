@@ -27,9 +27,6 @@ export function Footer({ program, onOpenRegisterModal }: FooterProps) {
             <a href="#dac-quyen" className="text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">
               Đặc quyền
             </a>
-            <a href="#hinh-anh" className="text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">
-              Lớp học
-            </a>
             <a href="#feedback" className="text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">
               Feedback
             </a>

@@ -29,7 +29,7 @@ export function App() {
   useEffect(() => {
     if (!program) return;
 
-    const sectionIds = ['lo-trinh', 'dac-quyen', 'hinh-anh', 'feedback', 'dang-ky'];
+    const sectionIds = ['lo-trinh', 'dac-quyen', 'feedback', 'dang-ky'];
 
     const observer = new IntersectionObserver(
       (entries) => {

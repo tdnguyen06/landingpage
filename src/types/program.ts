@@ -39,18 +39,6 @@ export interface EnrollmentInfo {
   conditions: string | null;
 }
 
-export interface ClassroomPhoto {
-  src: string;
-  caption: string;
-  tag: string;
-}
-
-export interface ClassroomGallery {
-  title: string;
-  subtitle: string;
-  photos: ClassroomPhoto[];
-}
-
 export interface FeedbackItem {
   name: string;
   role: string;
@@ -100,7 +88,6 @@ export interface ProgramData {
   privileges: PrivilegeItem[];
   benefitsTitle: string | null;
   benefits: BenefitGroup[];
-  classroomGallery: ClassroomGallery;
   feedback: FeedbackSectionData;
   outcomes: CareerOutcomes;
   enrollment: EnrollmentInfo;

@@ -167,27 +167,6 @@
       ]
     }
   ],
-  "classroomGallery": {
-    "title": "Hình ảnh thực hành phần cứng & Lớp học tối",
-    "subtitle": "Thực hành trực tiếp trên kit STM32 + ESP32, kết hợp AI-Driver để đọc datasheet, phân tích lỗi và kiểm chứng ngay trên thiết bị thật.",
-    "photos": [
-      {
-        "src": "/images/class-embedded-session.jpg",
-        "caption": "Thực hành nạp Firmware, đo kiểm tín hiệu trực tiếp trên kit STM32 & ESP32",
-        "tag": "Phần cứng thật"
-      },
-      {
-        "src": "/images/class-ai-session.jpg",
-        "caption": "Buổi học tối Online cùng giảng viên — ứng dụng AI hỗ trợ đọc tài liệu & debug Firmware",
-        "tag": "Lớp tối Online"
-      },
-      {
-        "src": "/images/class-mobile-session.jpg",
-        "caption": "Mentor đồng hành kiểm tra bài nộp, sơ đồ kết nối và video demo đồ án cuối khóa",
-        "tag": "Chấm đồ án 1:1"
-      }
-    ]
-  },
   "feedback": {
     "title": "Phản hồi từ học viên Hệ nhúng & IoT",
     "subtitle": "Chia sẻ về quá trình tự viết Driver, làm chủ FreeRTOS và hoàn thiện sản phẩm chạy trên phần cứng thật.",

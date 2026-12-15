@@ -167,27 +167,6 @@
       ]
     }
   ],
-  "classroomGallery": {
-    "title": "Hình ảnh lớp học thực tế tại Học viện",
-    "subtitle": "Các buổi học trực tuyến buổi tối diễn ra đều đặn với quy mô lớp nhỏ, giảng viên kèm sát từng dòng code và review trực tiếp trên sản phẩm.",
-    "photos": [
-      {
-        "src": "/images/class-ai-session.jpg",
-        "caption": "Buổi học tối Online AI Engineer 360 — giảng viên hướng dẫn trực tiếp mô hình & triển khai thực tế",
-        "tag": "Lớp tối Online"
-      },
-      {
-        "src": "/images/class-mobile-session.jpg",
-        "caption": "Phiên review code và hướng dẫn xây dựng sản phẩm thực chiến cùng mentor",
-        "tag": "Review 1:1"
-      },
-      {
-        "src": "/images/class-embedded-session.jpg",
-        "caption": "Không khí thực hành dự án công nghệ tại hệ sinh thái đào tạo AI5 & MMO5A",
-        "tag": "Thực hành dự án"
-      }
-    ]
-  },
   "feedback": {
     "title": "Cảm nhận từ học viên đã tham gia",
     "subtitle": "Chia sẻ thực tế về trải nghiệm học tập, độ sát sao của giảng viên và tiến độ xây dựng portfolio.",

@@ -2,7 +2,6 @@ import {
   ArrowRight,
   Award,
   Briefcase,
-  Camera,
   Check,
   CheckCircle2,
   Copy,
@@ -427,51 +426,6 @@ export function ProgramDetailSection({
           </div>
         </section>
       )}
-
-      {/* Section 4: Real Classroom Gallery */}
-      <section
-        id="hinh-anh"
-        className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl">
-            <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
-              <Camera className="h-3.5 w-3.5" />
-              Không khí học tập buổi tối
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              {program.classroomGallery.title}
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-              {program.classroomGallery.subtitle}
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {program.classroomGallery.photos.map((photo, idx) => (
-              <figure
-                key={idx}
-                className={`surface-card group overflow-hidden transition hover:-translate-y-1 hover:border-[var(--border-strong)] ${cardRadius}`}
-              >
-                <div className="relative aspect-video overflow-hidden bg-[var(--bg-elevated)]">
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <span className="pill-highlight absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-bold backdrop-blur-md">
-                    {photo.tag}
-                  </span>
-                </div>
-                <figcaption className="p-4 text-xs leading-relaxed font-medium text-[var(--text-secondary)] sm:text-sm">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Section 5: Student Feedback */}
       <section

@@ -22,7 +22,6 @@ export function Navbar({
   const navItems = [
     { id: 'lo-trinh', label: 'Lộ trình' },
     { id: 'dac-quyen', label: 'Đặc quyền' },
-    { id: 'hinh-anh', label: 'Lớp học' },
     { id: 'feedback', label: 'Feedback' },
     { id: 'dang-ky', label: 'Tư vấn' },
   ];

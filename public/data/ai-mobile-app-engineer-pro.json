@@ -168,27 +168,6 @@
   ],
   "benefitsTitle": null,
   "benefits": [],
-  "classroomGallery": {
-    "title": "Hình ảnh lớp học & Mentoring thực tế",
-    "subtitle": "Học trực tuyến tương tác cao mỗi buổi tối cùng Tech Lead trên 10 năm kinh nghiệm — review code 1:1 và test app trực tiếp trên thiết bị iOS/Android.",
-    "photos": [
-      {
-        "src": "/images/class-mobile-session.jpg",
-        "caption": "Thực hành xây dựng giao diện React Native & kiểm thử trực tiếp trên iOS/Android",
-        "tag": "Xây App Thật"
-      },
-      {
-        "src": "/images/class-ai-session.jpg",
-        "caption": "Buổi học tối Online sĩ số tối đa 6 học viên — tích hợp AI Automation vào sản phẩm",
-        "tag": "Lớp tối Online"
-      },
-      {
-        "src": "/images/class-embedded-session.jpg",
-        "caption": "Không khí thực chiến tại các lớp công nghệ thuộc hệ sinh thái MMO5A & AI5",
-        "tag": "Thực chiến 1:1"
-      }
-    ]
-  },
   "feedback": {
     "title": "Học viên nói gì về khóa học",
     "subtitle": "Trải nghiệm thực tế từ những học viên đã tự tay hoàn thiện ứng dụng và chuẩn bị hồ sơ phát hành lên Store.",
