@@ -351,9 +351,9 @@ export function EmbeddedIotPage({
                     <button
                       type="button"
                       onClick={() => setLightboxImage({ src: item.screenshot!, alt: item.name })}
-                      className="relative flex h-[380px] w-full cursor-zoom-in items-start justify-center overflow-hidden bg-[#e2e8f0]"
+                      className="relative flex aspect-[9/7.6] w-full cursor-zoom-in items-center justify-center overflow-hidden bg-[var(--bg-elevated)]"
                     >
-                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-contain object-top" />
+                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-cover object-top" />
                       <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white opacity-0 transition group-hover:opacity-100">
                         <ZoomIn className="h-3.5 w-3.5" /> Zoom
                       </span>
