@@ -23,7 +23,10 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
 
   if (items.length === 0) return null;
 
-  const halfTrack = items.length < 4 ? [...items, ...items] : items;
+  let halfTrack = [...items];
+  while (halfTrack.length < 6) {
+    halfTrack = [...halfTrack, ...items];
+  }
   const marqueeItems = [...halfTrack, ...halfTrack];
 
   return (

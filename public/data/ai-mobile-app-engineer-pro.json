@@ -181,20 +181,12 @@
         "screenshot": "/images/feedback/mobile-real-1.jpg"
       },
       {
-        "name": "Vũ Ngọc Linh",
-        "role": "Làm kinh doanh, tự xây app dự án riêng",
+        "name": "Vũ Ngọc Nam",
+        "role": "Học viên AI Mobile App Engineer Pro",
         "cohort": "AI Mobile App Engineer Pro",
-        "quote": "Tích hợp AI vào app và chuẩn bị hồ sơ đưa lên Google Play/App Store.",
+        "quote": "Đi thẳng vào tư duy sản phẩm, kiến trúc ứng dụng và luồng kết nối backend thực tế.",
         "rating": 5,
-        "screenshot": "/images/feedback/mobile-2.png"
-      },
-      {
-        "name": "Nguyễn Khánh Chi",
-        "role": "Sinh viên năm cuối CNTT",
-        "cohort": "AI Mobile App Engineer Pro",
-        "quote": "Tự tối ưu app trên cả iOS/Android và tự tin demo phỏng vấn.",
-        "rating": 5,
-        "screenshot": "/images/feedback/mobile-3.png"
+        "screenshot": "/images/feedback/mobile-real-2.jpg"
       }
     ]
   },

@@ -172,28 +172,20 @@
     "subtitle": "Chia sẻ thực tế của học viên về quá trình làm chủ STM32, FreeRTOS, ESP32 và hoàn thiện đồ án phần cứng.",
     "items": [
       {
-        "name": "Hoàng Gia Bảo",
-        "role": "Kỹ sư Điện – Điện tử",
+        "name": "Bùi Phương Nam",
+        "role": "Học viên Embedded & IoT Engineer",
         "cohort": "Embedded & IoT Engineer",
-        "quote": "Rèn lại C chuẩn, tự viết driver STM32 và làm FreeRTOS trên kit thật.",
+        "quote": "Học đúng chất làm hệ thống thật từ lập trình vi điều khiển, giao thức truyền nhận tới luồng dữ liệu backend.",
         "rating": 5,
-        "screenshot": "/images/feedback/embedded-1.png"
+        "screenshot": "/images/feedback/embedded-real-1.jpg"
       },
       {
-        "name": "Nguyễn Tuấn Kiệt",
-        "role": "Sinh viên Tự động hóa",
+        "name": "Thế Đại",
+        "role": "Học viên Embedded & IoT Engineer",
         "cohort": "Embedded & IoT Engineer",
-        "quote": "Kết hợp AI tra cứu datasheet và hoàn thiện gateway giám sát môi trường.",
+        "quote": "Rèn lại C chuẩn, tự viết driver STM32 và làm FreeRTOS với ESP32 trên kit thật.",
         "rating": 5,
-        "screenshot": "/images/feedback/embedded-2.png"
-      },
-      {
-        "name": "Trần Văn Hải",
-        "role": "Học viên tốt nghiệp khóa 9 tháng",
-        "cohort": "Embedded & IoT Engineer",
-        "quote": "Hoàn thiện sản phẩm chạy thật và được kết nối phỏng vấn mảng Firmware.",
-        "rating": 5,
-        "screenshot": "/images/feedback/embedded-3.png"
+        "screenshot": "/images/feedback/embedded-real-2.jpg"
       }
     ]
   },
