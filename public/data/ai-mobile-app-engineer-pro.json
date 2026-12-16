@@ -169,29 +169,32 @@
   "benefitsTitle": null,
   "benefits": [],
   "feedback": {
-    "title": "Học viên nói gì về khóa học",
-    "subtitle": "Trải nghiệm thực tế từ những học viên đã tự tay hoàn thiện ứng dụng và chuẩn bị hồ sơ phát hành lên Store.",
+    "title": "Feedback từ học viên AI Mobile App Engineer Pro",
+    "subtitle": "Chia sẻ thực tế từ học viên sau khi hoàn thiện ứng dụng iOS/Android và quy trình phát hành Store.",
     "items": [
       {
         "name": "Phạm Đức Thắng",
         "role": "Fresher Mobile Developer",
         "cohort": "AI Mobile App Engineer Pro",
-        "quote": "Điểm mình ấn tượng nhất là không chỉ học code React Native cho vui mà được hướng dẫn luôn Store Policy, Privacy Policy và checklist phát hành lên Google Play/App Store.",
-        "rating": 5
+        "quote": "Review code 1:1 từ React Native, API đến Store Policy thực tế.",
+        "rating": 5,
+        "screenshot": "/images/feedback/mobile-1.png"
       },
       {
         "name": "Vũ Ngọc Linh",
-        "role": "Founder sản phẩm công nghệ",
+        "role": "Làm kinh doanh, tự xây app dự án riêng",
         "cohort": "AI Mobile App Engineer Pro",
-        "quote": "Lớp chỉ 6 người nên buổi nào cũng được Tech Lead review trực tiếp source code và xử lý lỗi ngay tại lớp. Mình đã đưa được bản MVP tích hợp AI chatbot vào vận hành.",
-        "rating": 5
+        "quote": "Tích hợp AI vào app và chuẩn bị hồ sơ đưa lên Google Play/App Store.",
+        "rating": 5,
+        "screenshot": "/images/feedback/mobile-2.png"
       },
       {
-        "name": "Đỗ Quang Huy",
-        "role": "Lập trình viên Web chuyển sang Mobile",
+        "name": "Nguyễn Khánh Chi",
+        "role": "Sinh viên năm cuối CNTT",
         "cohort": "AI Mobile App Engineer Pro",
-        "quote": "Lộ trình 40 buổi đi rất chắc từ TypeScript, Design System đến tích hợp thiết bị và tối ưu hiệu năng. Được quay lại học cập nhật chính sách Store không giới hạn cực kỳ đáng giá.",
-        "rating": 5
+        "quote": "Tự tối ưu app trên cả iOS/Android và tự tin demo phỏng vấn.",
+        "rating": 5,
+        "screenshot": "/images/feedback/mobile-3.png"
       }
     ]
   },

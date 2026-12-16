@@ -45,6 +45,7 @@ export interface FeedbackItem {
   cohort: string;
   quote: string;
   rating: number;
+  screenshot?: string;
 }
 
 export interface FeedbackSectionData {

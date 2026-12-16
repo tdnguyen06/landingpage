@@ -16,6 +16,8 @@ import {
   Rocket,
   ShieldCheck,
   Star,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import type { ProgramData, RoadmapStage } from '../types/program';
@@ -53,6 +55,7 @@ export function ProgramDetailSection({
   program,
 }: ProgramDetailSectionProps) {
   const [copiedKeyword, setCopiedKeyword] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
@@ -447,41 +450,113 @@ export function ProgramDetailSection({
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {program.feedback.items.map((item) => (
-              <article
-                key={item.name}
-                className={`surface-card flex flex-col justify-between p-6 transition hover:border-[var(--border-strong)] ${cardRadius}`}
-              >
-                <div>
-                  <div
-                    className="flex items-center gap-1 text-amber-400"
-                    aria-label={`${item.rating} trên 5 sao`}
+            {program.feedback.items.map((item) =>
+              item.screenshot ? (
+                <article
+                  key={item.name}
+                  className={`surface-card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-[var(--border-strong)] ${cardRadius}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxImage({
+                        src: item.screenshot!,
+                        alt: `Feedback Zalo của ${item.name}`,
+                      })
+                    }
+                    className="relative block w-full cursor-zoom-in overflow-hidden bg-[#e3e8ef] text-left"
+                    aria-label={`Phóng to feedback của ${item.name}`}
                   >
-                    {Array.from({ length: item.rating }).map((_, sIdx) => (
-                      <Star key={sIdx} className="h-4 w-4 fill-current" />
-                    ))}
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    “{item.quote}”
-                  </p>
-                </div>
+                    <img
+                      src={item.screenshot}
+                      alt={`Feedback của ${item.name} — ${item.cohort}`}
+                      loading="lazy"
+                      className="w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
+                      <ZoomIn className="h-3.5 w-3.5" />
+                      Xem rõ
+                    </span>
+                  </button>
 
-                <div className="mt-6 flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
-                  <div className="pill-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold">
-                    {getInitials(item.name)}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-bold text-[var(--text-primary)]">
-                      {item.name}
+                  <div className="flex items-center gap-3 border-t border-[var(--border-subtle)] p-4">
+                    <div className="pill-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold">
+                      {getInitials(item.name)}
                     </div>
-                    <div className="truncate text-xs text-[var(--text-muted)]">
-                      {item.role} • {item.cohort}
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-bold text-[var(--text-primary)]">
+                        {item.name}
+                      </div>
+                      <div className="truncate text-xs text-[var(--text-muted)]">
+                        {item.role} • {item.cohort}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ) : (
+                <article
+                  key={item.name}
+                  className={`surface-card flex flex-col justify-between p-6 transition hover:border-[var(--border-strong)] ${cardRadius}`}
+                >
+                  <div>
+                    <div
+                      className="flex items-center gap-1 text-amber-400"
+                      aria-label={`${item.rating} trên 5 sao`}
+                    >
+                      {Array.from({ length: item.rating }).map((_, sIdx) => (
+                        <Star key={sIdx} className="h-4 w-4 fill-current" />
+                      ))}
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      “{item.quote}”
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
+                    <div className="pill-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold">
+                      {getInitials(item.name)}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-bold text-[var(--text-primary)]">
+                        {item.name}
+                      </div>
+                      <div className="truncate text-xs text-[var(--text-muted)]">
+                        {item.role} • {item.cohort}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ),
+            )}
           </div>
+
+          {lightboxImage && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+              role="dialog"
+              aria-modal="true"
+              onClick={() => setLightboxImage(null)}
+            >
+              <div
+                className="relative max-h-[90vh] max-w-xl overflow-hidden rounded-3xl shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxImage(null)}
+                  className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
+                  aria-label="Đóng xem ảnh"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+                <img
+                  src={lightboxImage.src}
+                  alt={lightboxImage.alt}
+                  className="max-h-[88vh] w-auto rounded-3xl object-contain"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

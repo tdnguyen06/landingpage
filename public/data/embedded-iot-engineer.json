@@ -168,29 +168,32 @@
     }
   ],
   "feedback": {
-    "title": "Phản hồi từ học viên Hệ nhúng & IoT",
-    "subtitle": "Chia sẻ về quá trình tự viết Driver, làm chủ FreeRTOS và hoàn thiện sản phẩm chạy trên phần cứng thật.",
+    "title": "Feedback từ học viên Embedded & IoT Engineer",
+    "subtitle": "Chia sẻ thực tế của học viên về quá trình làm chủ STM32, FreeRTOS, ESP32 và hoàn thiện đồ án phần cứng.",
     "items": [
       {
         "name": "Hoàng Gia Bảo",
         "role": "Kỹ sư Điện – Điện tử",
         "cohort": "Embedded & IoT Engineer",
-        "quote": "Trước đây mình rất ngại đọc datasheet dày hàng trăm trang, nhưng nhờ cách học AI-Driver kết hợp kiểm chứng trực tiếp trên kit STM32, mình tự viết được Driver và hiểu bản chất thanh ghi rõ ràng.",
-        "rating": 5
+        "quote": "Rèn lại C chuẩn, tự viết driver STM32 và làm FreeRTOS trên kit thật.",
+        "rating": 5,
+        "screenshot": "/images/feedback/embedded-1.png"
       },
       {
         "name": "Nguyễn Tuấn Kiệt",
         "role": "Sinh viên Tự động hóa",
         "cohort": "Embedded & IoT Engineer",
-        "quote": "Đồ án cuối khóa làm gateway giám sát môi trường bằng ESP32 có đủ mã nguồn, sơ đồ kết nối và video demo chạy thật. Đi phỏng vấn vị trí Embedded Firmware rất tự tin bảo vệ sản phẩm.",
-        "rating": 5
+        "quote": "Kết hợp AI tra cứu datasheet và hoàn thiện gateway giám sát môi trường.",
+        "rating": 5,
+        "screenshot": "/images/feedback/embedded-2.png"
       },
       {
-        "name": "Bùi Văn Nam",
-        "role": "Embedded Test Engineer",
+        "name": "Trần Văn Hải",
+        "role": "Học viên tốt nghiệp khóa 9 tháng",
         "cohort": "Embedded & IoT Engineer",
-        "quote": "Lớp tối đa 10 người nên thầy chấm bài trên AI5LMS rất kỹ, từ cách tổ chức code C đến FreeRTOS. Có video ghi hình 100% buổi học nên ôn lại trước khi đi làm cực kỳ tiện.",
-        "rating": 5
+        "quote": "Hoàn thiện sản phẩm chạy thật và được kết nối phỏng vấn mảng Firmware.",
+        "rating": 5,
+        "screenshot": "/images/feedback/embedded-3.png"
       }
     ]
   },

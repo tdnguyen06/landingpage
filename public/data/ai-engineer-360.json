@@ -168,29 +168,32 @@
     }
   ],
   "feedback": {
-    "title": "Cảm nhận từ học viên đã tham gia",
-    "subtitle": "Chia sẻ thực tế về trải nghiệm học tập, độ sát sao của giảng viên và tiến độ xây dựng portfolio.",
+    "title": "Feedback từ học viên AI Engineer 360",
+    "subtitle": "Chia sẻ thực tế của học viên về trải nghiệm học tập, điểm thích và góp ý cải thiện sau khóa học.",
     "items": [
       {
         "name": "Nguyễn Minh Quân",
         "role": "Học viên chuyển ngành sang AI",
         "cohort": "AI Engineer 360",
-        "quote": "Mình bắt đầu từ con số 0 với Python. Nhờ lớp chỉ tối đa 6 người và theo sát trên AI5LMS, buổi tối nào cũng được giảng viên sửa bài trực tiếp nên không bị bỏ lại phía sau.",
-        "rating": 5
+        "quote": "Bắt đầu từ số 0, hoàn thiện bản demo RAG và tự tin đi phỏng vấn.",
+        "rating": 5,
+        "screenshot": "/images/feedback/ai360-1.png"
       },
       {
         "name": "Trần Hoàng Anh",
         "role": "Sinh viên năm cuối CNTT",
         "cohort": "AI Engineer 360",
-        "quote": "Phần LLM, RAG & Agent và triển khai AI rất sát bài toán doanh nghiệp. Kết thúc giai đoạn nào mình cũng có mã nguồn và bản demo rõ ràng để đưa vào CV.",
-        "rating": 5
+        "quote": "Khớp lại kiến thức từ nền tảng đến LLM và triển khai thực tế.",
+        "rating": 5,
+        "screenshot": "/images/feedback/ai360-2.png"
       },
       {
         "name": "Lê Thảo Vy",
-        "role": "Chuyên viên phân tích dữ liệu",
+        "role": "Học viên đi làm, học buổi tối",
         "cohort": "AI Engineer 360",
-        "quote": "Thích nhất là có ghi hình 100% buổi học và được hỗ trợ giải đáp 24/7. Hôm nào bận công việc vẫn xem lại bài đầy đủ và nhờ mentor review đồ án kỹ thuật rất kỹ.",
-        "rating": 5
+        "quote": "Theo trọn 12 tháng nhờ video ghi hình và mentor hỗ trợ sát sao.",
+        "rating": 5,
+        "screenshot": "/images/feedback/ai360-3.png"
       }
     ]
   },
