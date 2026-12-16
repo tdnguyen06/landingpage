@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { Navbar } from './components/Navbar';
-import { ProgramDetailSection } from './components/ProgramDetailSection';
 import { RegisterModal } from './components/RegisterModal';
 import { useProgram } from './hooks/useProgram';
+import { AiEngineerPage } from './pages/AiEngineerPage';
+import { EmbeddedIotPage } from './pages/EmbeddedIotPage';
+import { MobileAppPage } from './pages/MobileAppPage';
 
 export function App() {
   const { program, programId, loading, error } = useProgram();
   const [isDark, setIsDark] = useState(() => programId !== 'ai-mobile-app-engineer-pro');
-  const [activeSection, setActiveSection] = useState('lo-trinh');
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
@@ -24,30 +22,6 @@ export function App() {
   useEffect(() => {
     if (!program) return;
     document.documentElement.dataset.theme = program.themeVariant;
-  }, [program]);
-
-  useEffect(() => {
-    if (!program) return;
-
-    const sectionIds = ['lo-trinh', 'dac-quyen', 'feedback', 'dang-ky'];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-28% 0px -55% 0px', threshold: 0.05 },
-    );
-
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-
-    return () => observer.disconnect();
   }, [program]);
 
   if (loading) {
@@ -71,32 +45,22 @@ export function App() {
     );
   }
 
+  const pageProps = {
+    program,
+    isDark,
+    onToggleTheme: () => setIsDark((prev) => !prev),
+    onOpenRegisterModal: () => setModalOpen(true),
+  };
+
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
-      <Navbar
-        program={program}
-        activeSection={activeSection}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        onOpenRegisterModal={() => setModalOpen(true)}
-      />
-
-      <main>
-        <HeroSection
-          program={program}
-          onOpenRegisterModal={() => setModalOpen(true)}
-        />
-
-        <ProgramDetailSection
-          program={program}
-          onOpenRegisterModal={() => setModalOpen(true)}
-        />
-      </main>
-
-      <Footer
-        program={program}
-        onOpenRegisterModal={() => setModalOpen(true)}
-      />
+    <>
+      {programId === 'ai-mobile-app-engineer-pro' ? (
+        <MobileAppPage {...pageProps} />
+      ) : programId === 'embedded-iot-engineer' ? (
+        <EmbeddedIotPage {...pageProps} />
+      ) : (
+        <AiEngineerPage {...pageProps} />
+      )}
 
       {modalOpen && (
         <RegisterModal
@@ -104,7 +68,7 @@ export function App() {
           onClose={() => setModalOpen(false)}
         />
       )}
-    </div>
+    </>
   );
 }
 
