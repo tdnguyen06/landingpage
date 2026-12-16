@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
@@ -58,6 +59,6 @@ export default defineConfig(({ mode }) => {
   const programId = env.VITE_PROGRAM_ID || process.env.VITE_PROGRAM_ID || 'ai-engineer-360'
 
   return {
-    plugins: [react(), tailwindcss(), programHtmlMetadataPlugin(programId)],
+    plugins: [react(), tailwindcss(), programHtmlMetadataPlugin(programId), cloudflare()],
   }
 })
