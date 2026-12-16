@@ -188,12 +188,12 @@
         "screenshot": "/images/feedback/ai360-real-2.jpg"
       },
       {
-        "name": "Nguyễn Minh Quân",
-        "role": "Học viên chuyển ngành sang AI",
+        "name": "Vũ Ngọc Nam",
+        "role": "Developer ứng dụng AI",
         "cohort": "AI Engineer 360",
-        "quote": "Bắt đầu từ số 0, hoàn thiện bản demo RAG và tự tin đi phỏng vấn.",
+        "quote": "Nắm rõ bức tranh tổng thể về AI và cách phân tích trade-off sát thực tế trong dự án.",
         "rating": 5,
-        "screenshot": "/images/feedback/ai360-1.png"
+        "screenshot": "/images/feedback/ai360-real-3.jpg"
       }
     ]
   },
