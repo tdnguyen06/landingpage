@@ -125,12 +125,12 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
               type="button"
               onClick={() => setLightbox(item)}
               aria-label={`Xem ảnh phản hồi của ${item.name}`}
-              className={`surface-card group flex w-[200px] shrink-0 cursor-pointer flex-col overflow-hidden p-2.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] sm:w-[240px] ${
+              className={`surface-card group flex w-[240px] shrink-0 cursor-pointer flex-col overflow-hidden p-2.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] sm:w-[280px] ${
                 isSharp ? 'rounded-sm' : 'rounded-2xl'
               }`}
             >
               <div
-                className={`relative aspect-[9/12] w-full overflow-hidden border border-[var(--border-subtle)] bg-[#e2e9f1] ${
+                className={`relative aspect-[4/4.2] w-full overflow-hidden border border-[var(--border-subtle)] bg-[#e2e9f1] ${
                   isSharp ? 'rounded-sm' : 'rounded-xl'
                 }`}
               >
@@ -139,7 +139,7 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
                     src={item.screenshot}
                     alt={`Phản hồi Zalo của học viên ${item.name}`}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    className="h-full w-full object-contain object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 )}
                 <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white opacity-90 ring-1 ring-white/25 transition-transform group-hover:scale-110">
