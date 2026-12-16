@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Quote, X, ZoomIn } from 'lucide-react';
+import { X, ZoomIn } from 'lucide-react';
 import type { FeedbackItem } from '../types/program';
 
 interface FeedbackShowcaseProps {
@@ -8,18 +8,9 @@ interface FeedbackShowcaseProps {
 }
 
 export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcaseProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
   const [lightbox, setLightbox] = useState<FeedbackItem | null>(null);
 
   const isSharp = variant === 'industrial';
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % items.length);
-  };
 
   useEffect(() => {
     if (!lightbox) return;
@@ -32,92 +23,13 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
 
   if (items.length === 0) return null;
 
-  const activeItem = items[activeIndex] ?? items[0];
-  // Duplicate items enough times so the two halves fill wide desktop viewports cleanly for seamless -50% looping
   const halfTrack = items.length < 4 ? [...items, ...items] : items;
   const marqueeItems = [...halfTrack, ...halfTrack];
 
   return (
-    <div className="mt-10">
-      {/* 1. Interactive Testimonial Quote Carousel Card */}
-      <div
-        className={`surface-card relative overflow-hidden p-6 shadow-sm sm:p-9 ${
-          isSharp ? 'rounded-sm' : 'rounded-3xl'
-        }`}
-      >
-        <Quote
-          className="h-9 w-9 text-highlight opacity-40"
-          aria-hidden="true"
-        />
-
-        <div className="mt-4">
-          <p className="text-base leading-relaxed text-[var(--text-primary)] sm:text-lg">
-            “{activeItem.quote}”
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5">
-            <div>
-              <p className="text-base font-bold text-[var(--text-primary)]">
-                {activeItem.name}
-              </p>
-              <p className="text-xs text-[var(--text-muted)]">
-                {activeItem.role}
-              </p>
-            </div>
-            <span
-              className={`pill-accent px-3 py-1 text-xs font-semibold ${
-                isSharp ? 'rounded-sm font-mono-tech uppercase' : 'rounded-full'
-              }`}
-            >
-              {activeItem.cohort}
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-6 flex items-center justify-between">
-          <div className="flex gap-2">
-            {items.map((item, idx) => (
-              <button
-                key={item.name}
-                type="button"
-                aria-label={`Xem nhận xét ${idx + 1}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`h-2.5 cursor-pointer rounded-full transition-all ${
-                  idx === activeIndex
-                    ? 'w-7 bg-[var(--brand-highlight)]'
-                    : 'w-2.5 bg-[var(--border-strong)] opacity-50 hover:opacity-80'
-                }`}
-              />
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Nhận xét trước"
-              className={`surface-elevated flex h-10 w-10 cursor-pointer items-center justify-center text-[var(--text-primary)] transition-colors hover:border-[var(--brand-highlight-border)] hover:text-highlight ${
-                isSharp ? 'rounded-sm' : 'rounded-xl'
-              }`}
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Nhận xét tiếp theo"
-              className={`surface-elevated flex h-10 w-10 cursor-pointer items-center justify-center text-[var(--text-primary)] transition-colors hover:border-[var(--brand-highlight-border)] hover:text-highlight ${
-                isSharp ? 'rounded-sm' : 'rounded-xl'
-              }`}
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Smooth Infinite Marquee Gallery of Zalo Feedback Screenshots */}
-      <div className="marquee-wrapper relative mt-8 overflow-hidden py-2">
+    <div className="mt-8">
+      {/* Smooth Infinite Marquee Gallery of Zalo Feedback Screenshots */}
+      <div className="marquee-wrapper relative overflow-hidden py-2">
         <div className={`marquee-track items-stretch gap-4 ${lightbox ? 'is-paused' : ''}`}>
           {marqueeItems.map((item, idx) => (
             <button
@@ -157,7 +69,7 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
         </div>
       </div>
 
-      {/* 3. Lightbox Modal */}
+      {/* Lightbox Modal */}
       {lightbox && lightbox.screenshot && (
         <div
           role="dialog"
