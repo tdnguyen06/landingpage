@@ -384,20 +384,20 @@ export function AiEngineerPage({
 
             <div className="grid gap-6 md:grid-cols-3">
               {program.feedback.items.map((item) => (
-                <article key={item.name} className="surface-card group overflow-hidden rounded-3xl transition hover:-translate-y-1">
+                <article key={item.name} className="surface-card group flex flex-col overflow-hidden rounded-3xl transition hover:-translate-y-1">
                   {item.screenshot && (
                     <button
                       type="button"
                       onClick={() => setLightboxImage({ src: item.screenshot!, alt: `Feedback của ${item.name}` })}
-                      className="relative block w-full cursor-zoom-in overflow-hidden bg-[#e3e8ef]"
+                      className="relative flex h-[380px] w-full cursor-zoom-in items-start justify-center overflow-hidden bg-[#e2e8f0]"
                     >
-                      <img src={item.screenshot} alt={item.name} loading="lazy" className="w-full object-cover" />
+                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-contain object-top" />
                       <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
                         <ZoomIn className="h-3.5 w-3.5" /> Xem rõ
                       </span>
                     </button>
                   )}
-                  <div className="flex items-center gap-3 border-t border-[var(--border-subtle)] p-4">
+                  <div className="mt-auto flex items-center gap-3 border-t border-[var(--border-subtle)] p-4">
                     <div className="pill-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold">
                       {getInitials(item.name)}
                     </div>

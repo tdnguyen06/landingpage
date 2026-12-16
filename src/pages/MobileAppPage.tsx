@@ -50,7 +50,6 @@ export function MobileAppPage({
   const [submitted, setSubmitted] = useState<{ fullName: string; phone: string } | null>(null);
 
   const activePhoneStage = program.roadmap[phoneStageIdx] ?? program.roadmap[0];
-  const [firstFeedback, ...otherFeedbacks] = program.feedback.items;
 
   function toggleStage(order: number) {
     setOpenStages((prev) =>
@@ -352,60 +351,27 @@ export function MobileAppPage({
               <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{program.feedback.title}</h2>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-12">
-              {firstFeedback && (
-                <article className="surface-card group overflow-hidden rounded-[2rem] shadow-md lg:col-span-6">
-                  {firstFeedback.screenshot && (
+            <div className="grid gap-6 md:grid-cols-3">
+              {program.feedback.items.map((item) => (
+                <article key={item.name} className="surface-card group flex flex-col overflow-hidden rounded-[2rem] shadow-md transition hover:-translate-y-1">
+                  {item.screenshot && (
                     <button
                       type="button"
-                      onClick={() => setLightboxImage({ src: firstFeedback.screenshot!, alt: firstFeedback.name })}
-                      className="relative block w-full cursor-zoom-in bg-[#e3e8ef]"
+                      onClick={() => setLightboxImage({ src: item.screenshot!, alt: item.name })}
+                      className="relative flex h-[380px] w-full cursor-zoom-in items-start justify-center overflow-hidden bg-[#e2e8f0]"
                     >
-                      <img src={firstFeedback.screenshot} alt={firstFeedback.name} loading="lazy" className="w-full object-cover" />
-                      <span className="absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-full bg-black/65 px-3 py-1 text-xs font-bold text-white opacity-0 transition group-hover:opacity-100">
-                        <ZoomIn className="h-3.5 w-3.5" /> Phóng to
+                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-contain object-top" />
+                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
+                        <ZoomIn className="h-3.5 w-3.5" /> Xem rõ
                       </span>
                     </button>
                   )}
-                  <div className="p-5">
-                    <div className="text-base font-extrabold">{firstFeedback.name}</div>
-                    <div className="text-xs text-[var(--text-muted)]">{firstFeedback.role}</div>
+                  <div className="mt-auto border-t border-[var(--border-subtle)] p-4">
+                    <div className="truncate text-sm font-extrabold">{item.name}</div>
+                    <div className="truncate text-xs text-[var(--text-muted)]">{item.role}</div>
                   </div>
                 </article>
-              )}
-
-              <div className="grid gap-6 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-1">
-                {otherFeedbacks.map((item) => (
-                  <article key={item.name} className="surface-card group grid overflow-hidden rounded-[2rem] shadow-md sm:grid-cols-12">
-                    {item.screenshot && (
-                      <button
-                        type="button"
-                        onClick={() => setLightboxImage({ src: item.screenshot!, alt: item.name })}
-                        className="relative block cursor-zoom-in bg-[#e3e8ef] sm:col-span-6"
-                      >
-                        <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-cover" />
-                      </button>
-                    )}
-                    <div className="flex flex-col justify-center p-5 sm:col-span-6">
-                      <span className="pill-highlight w-fit rounded-full px-2.5 py-0.5 text-[10px] font-bold">
-                        Zalo Feedback
-                      </span>
-                      <div className="mt-2 text-base font-extrabold">{item.name}</div>
-                      <div className="text-xs text-[var(--text-muted)]">{item.role}</div>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">“{item.quote}”</p>
-                      {item.screenshot && (
-                        <button
-                          type="button"
-                          onClick={() => setLightboxImage({ src: item.screenshot!, alt: item.name })}
-                          className="text-accent mt-3 w-fit cursor-pointer text-xs font-bold underline"
-                        >
-                          Xem ảnh tin nhắn gốc →
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
         </section>

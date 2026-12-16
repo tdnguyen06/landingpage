@@ -342,7 +342,7 @@ export function EmbeddedIotPage({
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {program.feedback.items.map((item, idx) => (
-                <article key={item.name} className="surface-card group overflow-hidden rounded-lg">
+                <article key={item.name} className="surface-card group flex flex-col overflow-hidden rounded-lg">
                   <div className="font-mono-tech flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-[11px] font-bold">
                     <span className="text-highlight">LOG_0{idx + 1}</span>
                     <span className="text-[var(--text-muted)]">{item.name}</span>
@@ -351,15 +351,15 @@ export function EmbeddedIotPage({
                     <button
                       type="button"
                       onClick={() => setLightboxImage({ src: item.screenshot!, alt: item.name })}
-                      className="relative block w-full cursor-zoom-in bg-[#e3e8ef]"
+                      className="relative flex h-[380px] w-full cursor-zoom-in items-start justify-center overflow-hidden bg-[#e2e8f0]"
                     >
-                      <img src={item.screenshot} alt={item.name} loading="lazy" className="w-full object-cover" />
+                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-contain object-top" />
                       <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white opacity-0 transition group-hover:opacity-100">
                         <ZoomIn className="h-3.5 w-3.5" /> Zoom
                       </span>
                     </button>
                   )}
-                  <div className="p-3.5 text-xs text-[var(--text-muted)]">{item.role}</div>
+                  <div className="mt-auto border-t border-[var(--border-subtle)] p-3.5 text-xs text-[var(--text-muted)]">{item.role}</div>
                 </article>
               ))}
             </div>
