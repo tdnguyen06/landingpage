@@ -118,19 +118,19 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
 
       {/* 2. Smooth Infinite Marquee Gallery of Zalo Feedback Screenshots */}
       <div className="marquee-wrapper relative mt-8 overflow-hidden py-2">
-        <div className={`marquee-track gap-4 ${lightbox ? 'is-paused' : ''}`}>
+        <div className={`marquee-track items-stretch gap-4 ${lightbox ? 'is-paused' : ''}`}>
           {marqueeItems.map((item, idx) => (
             <button
               key={`${item.name}-${idx}`}
               type="button"
               onClick={() => setLightbox(item)}
               aria-label={`Xem ảnh phản hồi của ${item.name}`}
-              className={`surface-card group flex w-[240px] shrink-0 cursor-pointer flex-col overflow-hidden p-2.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] sm:w-[280px] ${
+              className={`surface-card group flex shrink-0 cursor-pointer flex-col overflow-hidden p-2 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] ${
                 isSharp ? 'rounded-sm' : 'rounded-2xl'
               }`}
             >
               <div
-                className={`relative aspect-[4/4.2] w-full overflow-hidden border border-[var(--border-subtle)] bg-[#e2e9f1] ${
+                className={`relative overflow-hidden border border-[var(--border-subtle)] ${
                   isSharp ? 'rounded-sm' : 'rounded-xl'
                 }`}
               >
@@ -139,7 +139,7 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
                     src={item.screenshot}
                     alt={`Phản hồi Zalo của học viên ${item.name}`}
                     loading="lazy"
-                    className="h-full w-full object-contain object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="block h-[250px] w-auto max-w-none transition-transform duration-300 group-hover:scale-[1.03] sm:h-[280px]"
                   />
                 )}
                 <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white opacity-90 ring-1 ring-white/25 transition-transform group-hover:scale-110">
@@ -147,12 +147,9 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
                 </span>
               </div>
 
-              <div className="mt-2.5 px-1 pb-1">
+              <div className="mt-2 px-1 pb-0.5 text-center">
                 <p className="text-xs font-bold text-[var(--text-primary)] sm:text-sm">
                   {item.name}
-                </p>
-                <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[var(--text-muted)]">
-                  {item.quote}
                 </p>
               </div>
             </button>
@@ -193,7 +190,7 @@ export function FeedbackShowcase({ items, variant = 'emerald' }: FeedbackShowcas
             />
 
             <p className="mt-2.5 text-center text-xs font-semibold text-accent">
-              {lightbox.name} — {lightbox.quote}
+              {lightbox.name}
             </p>
           </div>
         </div>
