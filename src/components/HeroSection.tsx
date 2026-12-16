@@ -342,8 +342,8 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
       }`}
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-20">
-        {/* Left Column */}
-        <div className="lg:col-span-7">
+        {/* Left Column (moves to right on desktop for Embedded & IoT for distinct silhouette) */}
+        <div className={`lg:col-span-7 ${isEmbedded ? 'lg:order-2' : 'lg:order-1'}`}>
           <div
             className={`pill-highlight mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider ${
               isEmbedded ? 'rounded-lg font-mono-tech' : 'rounded-full'
@@ -429,7 +429,7 @@ export function HeroSection({ program, onOpenRegisterModal }: HeroSectionProps) 
         </div>
 
         {/* Right Column — Bespoke Visual per Program */}
-        <div className="lg:col-span-5">
+        <div className={`lg:col-span-5 ${isEmbedded ? 'lg:order-1' : 'lg:order-2'}`}>
           {isMobile ? (
             <MobileHeroVisual program={program} />
           ) : isEmbedded ? (

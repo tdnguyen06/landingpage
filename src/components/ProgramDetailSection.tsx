@@ -16,6 +16,7 @@ import {
   Rocket,
   ShieldCheck,
   Star,
+  Terminal,
   X,
   ZoomIn,
 } from 'lucide-react';
@@ -51,19 +52,52 @@ function getInitials(name: string): string {
   return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
 }
 
-export function ProgramDetailSection({
-  program,
-}: ProgramDetailSectionProps) {
+const AI_LEVEL_OPTIONS = [
+  'Bắt đầu từ số 0',
+  'Đã biết lập trình cơ bản',
+  'Đang đi làm CNTT / Dữ liệu',
+];
+
+const MOBILE_GOAL_OPTIONS = [
+  'Xin việc Fresher Mobile App Developer',
+  'Tự xây app thật cho dự án / startup',
+  'Dev Web chuyển sang React Native',
+];
+
+const MOBILE_PLATFORM_OPTIONS = ['iOS (App Store)', 'Android (Google Play)', 'Cả iOS & Android'];
+
+const EMBEDDED_BG_OPTIONS = [
+  'Sinh viên Điện – Điện tử / Tự động hóa',
+  'Đang đi làm kỹ thuật',
+  'Chuyển từ phần mềm sang nhúng',
+];
+
+const EMBEDDED_PROJECT_OPTIONS = [
+  'Hệ thống giám sát môi trường',
+  'Điều khiển thiết bị từ xa',
+  'Gateway thu thập dữ liệu IoT',
+];
+
+export function ProgramDetailSection({ program }: ProgramDetailSectionProps) {
   const [copiedKeyword, setCopiedKeyword] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+
+  // Form states tailored per course
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
+  const [aiLevel, setAiLevel] = useState(AI_LEVEL_OPTIONS[0]);
+  const [aiRole, setAiRole] = useState(program.outcomes.roles[0] ?? 'AI Application Developer');
+  const [mobileGoal, setMobileGoal] = useState(MOBILE_GOAL_OPTIONS[0]);
+  const [mobilePlatform, setMobilePlatform] = useState(MOBILE_PLATFORM_OPTIONS[2]);
+  const [embeddedBg, setEmbeddedBg] = useState(EMBEDDED_BG_OPTIONS[0]);
+  const [embeddedProject, setEmbeddedProject] = useState(EMBEDDED_PROJECT_OPTIONS[0]);
+
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedLead, setSubmittedLead] = useState<{
     fullName: string;
     phone: string;
-    note: string;
+    summary: string;
   } | null>(null);
 
   const stageGroups = groupStagesByPhase(program.roadmap);
@@ -91,12 +125,72 @@ export function ProgramDetailSection({
       return;
     }
 
+    const summary = isMobile
+      ? `${mobileGoal} • ${mobilePlatform}`
+      : isEmbedded
+        ? `${embeddedBg} • ${embeddedProject}`
+        : `${aiLevel} • ${aiRole}`;
+
     setFormError(null);
     setSubmittedLead({
       fullName: trimmedName,
       phone: normalizedPhone,
-      note: note.trim(),
+      summary,
     });
+  }
+
+  function renderSuccessCard() {
+    if (!submittedLead) return null;
+    return (
+      <div className="mt-6 space-y-4">
+        <div className="pill-accent rounded-2xl p-5">
+          <div className="flex items-center gap-2 text-sm font-extrabold">
+            <CheckCircle2 className="h-5 w-5" />
+            <span>Đã ghi nhận thông tin tư vấn</span>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Cảm ơn <strong className="text-[var(--text-primary)]">{submittedLead.fullName}</strong> (
+            {submittedLead.phone}). Tư vấn viên sẽ liên hệ tư vấn khóa{' '}
+            <strong className="text-[var(--text-primary)]">{program.name}</strong> theo nhu cầu:{' '}
+            <strong className="text-[var(--text-primary)]">{submittedLead.summary}</strong>.
+          </p>
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          <a
+            href={program.contact.zaloUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#0068FF] py-3 text-xs font-extrabold text-white"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Nhắn Zalo ngay</span>
+          </a>
+          <a
+            href={program.enrollment.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-3 text-xs font-bold text-[var(--text-primary)]"
+          >
+            <span>Mở {program.enrollment.websiteLabel}</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSubmittedLead(null);
+            setFullName('');
+            setPhone('');
+            setNote('');
+          }}
+          className="w-full cursor-pointer text-center text-xs font-semibold text-[var(--text-muted)] underline"
+        >
+          Gửi thông tin khác
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -146,7 +240,6 @@ export function ProgramDetailSection({
             </span>
           </div>
 
-          {/* Layout A (Mobile App Pro): Vertical Connected Timeline */}
           {isMobile ? (
             <div className="relative mx-auto max-w-4xl space-y-4 before:absolute before:top-4 before:bottom-4 before:left-5 before:w-0.5 before:bg-gradient-to-b before:from-indigo-500 before:via-violet-500 before:to-pink-500 sm:before:left-6">
               {program.roadmap.map((stage) => (
@@ -175,7 +268,6 @@ export function ProgramDetailSection({
               ))}
             </div>
           ) : isEmbedded ? (
-            /* Layout B (Embedded & IoT): Side-by-Side 2-Phase Architecture Columns */
             <div className="grid gap-6 lg:grid-cols-2">
               {stageGroups.map((group, gIdx) => (
                 <div key={group.phase ?? gIdx} className="surface-card rounded-xl p-6">
@@ -213,7 +305,6 @@ export function ProgramDetailSection({
               ))}
             </div>
           ) : (
-            /* Layout C (AI Engineer 360): 4x2 Stepped Milestone Cards */
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {program.roadmap.map((stage) => (
                 <div
@@ -279,7 +370,6 @@ export function ProgramDetailSection({
           </div>
 
           {isMobile ? (
-            /* Mobile App Pro: 3-column numbered Bento Grid */
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {program.privileges.map((priv, pIdx) => (
                 <div
@@ -306,7 +396,6 @@ export function ProgramDetailSection({
               ))}
             </div>
           ) : isEmbedded ? (
-            /* Embedded & IoT: Technical Spec Sheet Cards */
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {program.privileges.map((priv, pIdx) => (
                 <div
@@ -326,7 +415,6 @@ export function ProgramDetailSection({
               ))}
             </div>
           ) : (
-            /* AI Engineer 360: Featured Summary Left + Checklist Right */
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="surface-card flex flex-col justify-between rounded-3xl p-6 lg:col-span-4">
                 <div>
@@ -430,7 +518,7 @@ export function ProgramDetailSection({
         </section>
       )}
 
-      {/* Section 5: Student Feedback */}
+      {/* Section 4: Student Feedback (Zalo Screenshots + Lightbox) */}
       <section
         id="feedback"
         className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
@@ -560,280 +648,604 @@ export function ProgramDetailSection({
         </div>
       </section>
 
-      {/* Section 6: Career Outcomes + Inline Consultation Lead Form (No prices displayed) */}
+      {/* Section 5: 3 COMPLETELY DIFFERENT Registration Forms & Layouts per Course */}
       <section
         id="dang-ky"
         className="scroll-mt-28 border-b border-[var(--border-subtle)] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl">
-            <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
-              <Briefcase className="h-3.5 w-3.5" />
-              Tư vấn lộ trình &amp; Đăng ký
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Đầu ra nghề nghiệp &amp; Đăng ký nhận tư vấn
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-              {program.contact.consultationNote}
-            </p>
-          </div>
+          {/* ===== FORM VARIANT 2 (MOBILE APP PRO): Centered Startup Card with Top Outcomes Bar ===== */}
+          {isMobile ? (
+            <div className="mx-auto max-w-4xl">
+              <div className="text-center">
+                <span className="pill-highlight inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
+                  <Rocket className="h-3.5 w-3.5" />
+                  Nhận lộ trình 40 buổi &amp; Tư vấn 1:1
+                </span>
+                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                  Sẵn sàng đưa ứng dụng thật lên Store?
+                </h2>
+                <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[var(--text-secondary)]">
+                  {program.contact.consultationNote}
+                </p>
+              </div>
 
-          <div className="grid gap-8 lg:grid-cols-12">
-            {/* Left Column: Outcomes, Key Facts & Quick Call / Zalo */}
-            <div className="space-y-6 lg:col-span-6">
-              <div className={`surface-card p-6 ${cardRadius}`}>
-                <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Briefcase className="text-accent h-4 w-4" />
-                  <span>Định hướng nghề nghiệp &amp; Đầu ra</span>
+              {/* Compact Outcomes + Quick Connect Strip */}
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                <div className="surface-card rounded-2xl p-4 text-center shadow-sm">
+                  <div className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
+                    Đầu ra mục tiêu
+                  </div>
+                  <div className="text-accent mt-1 text-sm font-extrabold">
+                    {program.outcomes.roles[0]}
+                  </div>
+                </div>
+                <a
+                  href={`tel:${program.contact.hotlineTel}`}
+                  className="surface-card flex flex-col items-center justify-center rounded-2xl p-4 text-center shadow-sm transition hover:border-emerald-500"
+                >
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase text-emerald-600">
+                    <Phone className="h-3.5 w-3.5" />
+                    Gọi nhanh tư vấn
+                  </div>
+                  <div className="mt-1 font-mono-tech text-sm font-extrabold text-[var(--text-primary)]">
+                    {program.contact.hotlineDisplay}
+                  </div>
+                </a>
+                <a
+                  href={program.contact.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center justify-center rounded-2xl bg-[#0068FF] p-4 text-center text-white shadow-md transition hover:brightness-110"
+                >
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase opacity-90">
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Kết nối Zalo nhanh
+                  </div>
+                  <div className="mt-1 font-mono-tech text-sm font-extrabold">
+                    {program.contact.zaloDisplay}
+                  </div>
+                </a>
+              </div>
+
+              {/* Centered Startup 2-Column Input Form */}
+              <div className="surface-card mt-6 rounded-[2rem] border-2 border-[var(--border-strong)] p-6 shadow-xl sm:p-10">
+                {!submittedLead ? (
+                  <form onSubmit={handleInlineSubmit} className="space-y-5" noValidate>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="mobile-name"
+                          className="block text-xs font-bold text-[var(--text-secondary)]"
+                        >
+                          Họ và tên <span className="text-highlight">*</span>
+                        </label>
+                        <input
+                          id="mobile-name"
+                          type="text"
+                          required
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          placeholder="Ví dụ: Nguyễn Văn An"
+                          className="mt-1.5 w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-accent)] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="mobile-phone"
+                          className="block text-xs font-bold text-[var(--text-secondary)]"
+                        >
+                          Số điện thoại / Zalo <span className="text-highlight">*</span>
+                        </label>
+                        <input
+                          id="mobile-phone"
+                          type="tel"
+                          inputMode="numeric"
+                          required
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          placeholder="09xxxxxxxx (10 chữ số)"
+                          className="mt-1.5 w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-accent)] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="mobile-goal"
+                        className="block text-xs font-bold text-[var(--text-secondary)]"
+                      >
+                        Mục tiêu chính khi học Mobile App
+                      </label>
+                      <select
+                        id="mobile-goal"
+                        value={mobileGoal}
+                        onChange={(e) => setMobileGoal(e.target.value)}
+                        className="mt-1.5 w-full cursor-pointer rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] focus:border-[var(--brand-accent)] focus:outline-none"
+                      >
+                        {MOBILE_GOAL_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <div className="block text-xs font-bold text-[var(--text-secondary)]">
+                        Nền tảng phát hành bạn quan tâm
+                      </div>
+                      <div className="mt-2 grid gap-2.5 sm:grid-cols-3">
+                        {MOBILE_PLATFORM_OPTIONS.map((plat) => (
+                          <button
+                            key={plat}
+                            type="button"
+                            onClick={() => setMobilePlatform(plat)}
+                            className={`cursor-pointer rounded-2xl px-3.5 py-2.5 text-xs font-bold transition ${
+                              mobilePlatform === plat
+                                ? 'pill-highlight'
+                                : 'surface-elevated text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                            }`}
+                          >
+                            {plat}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {formError && (
+                      <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-500">
+                        {formError}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="btn-cta flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl py-4 text-sm font-extrabold"
+                    >
+                      <span>Nhận lộ trình 40 buổi &amp; tư vấn 1:1 (Online)</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+
+                    <p className="text-center text-[11px] text-[var(--text-muted)]">
+                      Lớp giới hạn 6 học viên • Hình thức Online 100% • Thông tin được bảo mật.
+                    </p>
+                  </form>
+                ) : (
+                  renderSuccessCard()
+                )}
+              </div>
+            </div>
+          ) : isEmbedded ? (
+            /* ===== FORM VARIANT 3 (EMBEDDED & IoT): Reversed Technical Console Form (Left) + Hardware Outcomes (Right) ===== */
+            <div className="grid gap-8 lg:grid-cols-12">
+              {/* Left Column: Industrial Technical Form */}
+              <div className="surface-card overflow-hidden rounded-xl lg:col-span-7">
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3.5">
+                  <div className="flex items-center gap-2 font-mono-tech text-xs font-extrabold uppercase text-[var(--text-primary)]">
+                    <Terminal className="text-highlight h-4 w-4" />
+                    <span>REGISTRATION_SPEC // EMBEDDED_IOT</span>
+                  </div>
+                  <span className="pill-accent rounded-md px-2 py-0.5 font-mono-tech text-[10px] font-bold">
+                    ONLINE • 9 THÁNG
+                  </span>
                 </div>
 
-                <div className="mt-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Vị trí mục tiêu
+                <div className="p-6 sm:p-7">
+                  <h2 className="text-xl font-extrabold text-[var(--text-primary)] sm:text-2xl">
+                    Đăng ký tư vấn khóa Embedded &amp; IoT
+                  </h2>
+                  <p className="mt-1.5 text-xs text-[var(--text-secondary)] sm:text-sm">
+                    {program.contact.consultationNote}
+                  </p>
+
+                  {!submittedLead ? (
+                    <form onSubmit={handleInlineSubmit} className="mt-6 space-y-4" noValidate>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="emb-name"
+                            className="font-mono-tech block text-[11px] font-bold uppercase text-[var(--text-muted)]"
+                          >
+                            01 // Họ và tên <span className="text-highlight">*</span>
+                          </label>
+                          <input
+                            id="emb-name"
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="Nguyễn Văn An"
+                            className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="emb-phone"
+                            className="font-mono-tech block text-[11px] font-bold uppercase text-[var(--text-muted)]"
+                          >
+                            02 // Số điện thoại / Zalo <span className="text-highlight">*</span>
+                          </label>
+                          <input
+                            id="emb-phone"
+                            type="tel"
+                            inputMode="numeric"
+                            required
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="09xxxxxxxx"
+                            className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="emb-bg"
+                          className="font-mono-tech block text-[11px] font-bold uppercase text-[var(--text-muted)]"
+                        >
+                          03 // Nền tảng hiện tại
+                        </label>
+                        <select
+                          id="emb-bg"
+                          value={embeddedBg}
+                          onChange={(e) => setEmbeddedBg(e.target.value)}
+                          className="mt-1.5 w-full cursor-pointer rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                        >
+                          {EMBEDDED_BG_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <div className="font-mono-tech block text-[11px] font-bold uppercase text-[var(--text-muted)]">
+                          04 // Hướng đồ án phần cứng quan tâm
+                        </div>
+                        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                          {EMBEDDED_PROJECT_OPTIONS.map((proj) => (
+                            <button
+                              key={proj}
+                              type="button"
+                              onClick={() => setEmbeddedProject(proj)}
+                              className={`cursor-pointer rounded-lg px-3 py-2 text-left text-xs font-bold transition ${
+                                embeddedProject === proj
+                                  ? 'pill-highlight'
+                                  : 'surface-elevated text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                              }`}
+                            >
+                              {proj}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {formError && (
+                        <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-400">
+                          {formError}
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        className="btn-cta flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg py-3.5 text-sm font-extrabold"
+                      >
+                        <span>Gửi yêu cầu tư vấn khóa Embedded &amp; IoT</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </form>
+                  ) : (
+                    renderSuccessCard()
+                  )}
+                </div>
+              </div>
+
+              {/* Right Column: Hardware Career Outcomes + Quick Call/Zalo */}
+              <div className="space-y-5 lg:col-span-5">
+                <div className="surface-card rounded-xl p-6">
+                  <div className="font-mono-tech flex items-center gap-2 text-xs font-extrabold uppercase text-[var(--text-primary)]">
+                    <Briefcase className="text-accent h-4 w-4" />
+                    <span>Vị trí nghề nghiệp đầu ra</span>
                   </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {program.outcomes.roles.map((role) => (
                       <span
                         key={role}
-                        className="pill-accent inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold"
+                        className="pill-accent inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold"
                       >
                         <FolderGit2 className="h-3.5 w-3.5" />
                         {role}
                       </span>
                     ))}
                   </div>
-                </div>
-
-                {program.outcomes.outputLevel && (
-                  <div className="mt-4">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                      Năng lực đầu ra
-                    </div>
-                    <p className="text-highlight mt-1 text-sm font-bold">
-                      {program.outcomes.outputLevel}
-                    </p>
-                  </div>
-                )}
-
-                {program.outcomes.jobPlacementCommitment && (
-                  <div className="surface-elevated mt-4 rounded-2xl p-4">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">
-                      <Handshake className="text-highlight h-4 w-4" />
-                      <span>Cam kết giới thiệu việc làm</span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {program.outcomes.jobPlacementCommitment}
-                    </p>
-                  </div>
-                )}
-
-                <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs">
-                  <div className="surface-elevated rounded-xl p-3">
-                    <dt className="text-[var(--text-muted)]">Quy mô lớp</dt>
-                    <dd className="mt-1 font-bold text-[var(--text-primary)]">{program.classSize}</dd>
-                  </div>
-                  <div className="surface-elevated rounded-xl p-3">
-                    <dt className="text-[var(--text-muted)]">Hình thức &amp; Thời gian</dt>
-                    <dd className="text-accent mt-1 font-bold">
-                      {program.learningFormat} • {program.duration}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              {/* Quick Call & Quick Zalo Connect Card */}
-              <div className={`surface-card p-6 ${cardRadius}`}>
-                <div className="text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                  Kết nối nhanh với tư vấn viên
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  Cần giải đáp nhanh về lộ trình, lịch học buổi tối hoặc ưu đãi hiện hành? Gọi trực tiếp hoặc nhắn Zalo ngay.
-                </p>
-
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <a
-                    href={`tel:${program.contact.hotlineTel}`}
-                    className="flex items-center justify-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3.5 text-sm font-extrabold text-emerald-700 transition hover:bg-emerald-600 hover:text-white dark:text-emerald-300 dark:hover:text-emerald-950"
-                  >
-                    <Phone className="h-4 w-4" />
-                    <span>Gọi {program.contact.hotlineDisplay}</span>
-                  </a>
-
-                  <a
-                    href={program.contact.zaloUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2.5 rounded-2xl bg-[#0068FF] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#0068FF]/25 transition hover:brightness-110"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Zalo: {program.contact.zaloDisplay}</span>
-                  </a>
-                </div>
-
-                {program.enrollment.keyword && (
-                  <div className="surface-elevated mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs">
-                    <span className="text-[var(--text-muted)]">Từ khóa nhắn tư vấn nhanh:</span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyKeyword(program.enrollment.keyword!)}
-                      className="pill-highlight inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono-tech font-bold"
-                    >
-                      <span>{program.enrollment.keyword}</span>
-                      {copiedKeyword ? (
-                        <Check className="h-3.5 w-3.5" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Right Column: Inline Consultation Form */}
-            <div className={`surface-card p-6 sm:p-8 lg:col-span-6 ${cardRadius}`}>
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xl font-extrabold text-[var(--text-primary)]">
-                  Để lại thông tin nhận tư vấn
-                </h3>
-                <span className="pill-accent inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold">
-                  <Laptop className="h-3.5 w-3.5" />
-                  {program.learningFormat}
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                Chuyên viên sẽ liên hệ trực tiếp qua điện thoại hoặc Zalo để gửi lộ trình chi tiết, lịch khai giảng và chính sách khóa học mới nhất.
-              </p>
-
-              {!submittedLead ? (
-                <form onSubmit={handleInlineSubmit} className="mt-6 space-y-4" noValidate>
-                  <div>
-                    <label
-                      htmlFor="inline-full-name"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
-                    >
-                      Họ và tên <span className="text-highlight">*</span>
-                    </label>
-                    <input
-                      id="inline-full-name"
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Ví dụ: Nguyễn Văn An"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="inline-phone"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
-                    >
-                      Số điện thoại / Zalo <span className="text-highlight">*</span>
-                    </label>
-                    <input
-                      id="inline-phone"
-                      type="tel"
-                      inputMode="numeric"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="09xxxxxxxx (10 chữ số)"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="inline-note"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
-                    >
-                      Nhu cầu / Câu hỏi thêm (tùy chọn)
-                    </label>
-                    <textarea
-                      id="inline-note"
-                      rows={3}
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      placeholder="Ví dụ: Mình đang bắt đầu từ số 0, muốn nhận lộ trình chi tiết và lịch học buổi tối..."
-                      className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="pill-accent flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-bold">
-                    <span>Hình thức học: {program.learningFormat} (Trực tuyến 100%)</span>
-                    <Check className="h-4 w-4" />
-                  </div>
-
-                  {formError && (
-                    <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-400">
-                      {formError}
+                  {program.outcomes.jobPlacementCommitment && (
+                    <div className="pill-highlight mt-4 rounded-lg p-3.5 text-xs">
+                      <div className="flex items-center gap-1.5 font-extrabold">
+                        <Handshake className="h-4 w-4" />
+                        <span>Cam kết giới thiệu việc làm</span>
+                      </div>
+                      <p className="mt-1 text-[var(--text-secondary)]">
+                        {program.outcomes.jobPlacementCommitment}
+                      </p>
                     </div>
                   )}
+                </div>
 
-                  <button
-                    type="submit"
-                    className="btn-cta flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-extrabold"
-                  >
-                    <span>Gửi thông tin để được tư vấn</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-
-                  <p className="text-center text-[11px] text-[var(--text-muted)]">
-                    Thông tin của bạn được bảo mật. Không spam, chỉ tư vấn đúng nhu cầu học.
-                  </p>
-                </form>
-              ) : (
-                <div className="mt-6 space-y-4">
-                  <div className="pill-accent rounded-2xl p-5">
-                    <div className="flex items-center gap-2 text-sm font-extrabold">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span>Đã ghi nhận thông tin tư vấn</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      Cảm ơn <strong className="text-[var(--text-primary)]">{submittedLead.fullName}</strong> ({submittedLead.phone}). Tư vấn viên sẽ liên hệ cung cấp đầy đủ lộ trình và thông tin khóa <strong className="text-[var(--text-primary)]">{program.name}</strong> cho bạn.
-                    </p>
+                <div className="surface-card rounded-xl p-6">
+                  <div className="font-mono-tech text-xs font-extrabold uppercase text-[var(--text-primary)]">
+                    Kết nối nhanh Hotline &amp; Zalo
                   </div>
-
-                  <div className="grid gap-2.5 sm:grid-cols-2">
+                  <div className="mt-4 space-y-2.5">
+                    <a
+                      href={`tel:${program.contact.hotlineTel}`}
+                      className="flex items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 py-3 text-sm font-extrabold text-emerald-400 transition hover:bg-emerald-500 hover:text-emerald-950"
+                    >
+                      <Phone className="h-4 w-4" />
+                      <span>Gọi nhanh: {program.contact.hotlineDisplay}</span>
+                    </a>
                     <a
                       href={program.contact.zaloUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl bg-[#0068FF] py-3 text-xs font-extrabold text-white"
+                      className="flex items-center justify-center gap-2 rounded-lg bg-[#0068FF] py-3 text-sm font-extrabold text-white"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Nhắn Zalo ngay</span>
-                    </a>
-                    <a
-                      href={program.enrollment.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-3 text-xs font-bold text-[var(--text-primary)]"
-                    >
-                      <span>Mở {program.enrollment.websiteLabel}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <span>Zalo tư vấn: {program.contact.zaloDisplay}</span>
                     </a>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmittedLead(null);
-                      setFullName('');
-                      setPhone('');
-                      setNote('');
-                    }}
-                    className="w-full cursor-pointer text-center text-xs font-semibold text-[var(--text-muted)] underline"
-                  >
-                    Gửi thông tin khác
-                  </button>
+                  {program.enrollment.keyword && (
+                    <div className="surface-elevated mt-3 flex items-center justify-between rounded-lg px-3.5 py-2 text-xs">
+                      <span className="text-[var(--text-muted)]">Từ khóa nhắn tin:</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyKeyword(program.enrollment.keyword!)}
+                        className="pill-highlight inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 font-mono-tech font-bold"
+                      >
+                        <span>{program.enrollment.keyword}</span>
+                        {copiedKeyword ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
-          </div>
+          ) : (
+            /* ===== FORM VARIANT 1 (AI ENGINEER 360): Left Outcomes + Right Pill-Selector Assessment Form ===== */
+            <>
+              <div className="mb-10 max-w-2xl">
+                <span className="pill-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+                  <Briefcase className="h-3.5 w-3.5" />
+                  Đánh giá đầu vào &amp; Tư vấn lộ trình
+                </span>
+                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                  Đầu ra nghề nghiệp &amp; Đăng ký nhận tư vấn
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {program.contact.consultationNote}
+                </p>
+              </div>
+
+              <div className="grid gap-8 lg:grid-cols-12">
+                <div className="space-y-6 lg:col-span-5">
+                  <div className="surface-card rounded-3xl p-6">
+                    <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
+                      <Briefcase className="text-accent h-4 w-4" />
+                      <span>Định hướng nghề nghiệp &amp; Đầu ra</span>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {program.outcomes.roles.map((role) => (
+                        <span
+                          key={role}
+                          className="pill-accent inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold"
+                        >
+                          <FolderGit2 className="h-3.5 w-3.5" />
+                          {role}
+                        </span>
+                      ))}
+                    </div>
+                    {program.outcomes.outputLevel && (
+                      <p className="text-highlight mt-4 text-sm font-bold">
+                        {program.outcomes.outputLevel}
+                      </p>
+                    )}
+                    <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs">
+                      <div className="surface-elevated rounded-xl p-3">
+                        <dt className="text-[var(--text-muted)]">Quy mô lớp</dt>
+                        <dd className="mt-1 font-bold text-[var(--text-primary)]">
+                          {program.classSize}
+                        </dd>
+                      </div>
+                      <div className="surface-elevated rounded-xl p-3">
+                        <dt className="text-[var(--text-muted)]">Hình thức</dt>
+                        <dd className="text-accent mt-1 font-bold">
+                          {program.learningFormat} • {program.duration}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div className="surface-card rounded-3xl p-6">
+                    <div className="text-sm font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
+                      Kết nối nhanh với AI5
+                    </div>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      <a
+                        href={`tel:${program.contact.hotlineTel}`}
+                        className="flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-500 hover:text-emerald-950"
+                      >
+                        <Phone className="h-4 w-4" />
+                        <span>{program.contact.hotlineDisplay}</span>
+                      </a>
+                      <a
+                        href={program.contact.zaloUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 rounded-2xl bg-[#0068FF] px-4 py-3 text-xs font-extrabold text-white"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        <span>Zalo nhanh</span>
+                      </a>
+                    </div>
+                    {program.enrollment.keyword && (
+                      <div className="surface-elevated mt-4 flex items-center justify-between rounded-xl px-4 py-2.5 text-xs">
+                        <span className="text-[var(--text-muted)]">Từ khóa nhắn tư vấn:</span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyKeyword(program.enrollment.keyword!)}
+                          className="pill-highlight inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono-tech font-bold"
+                        >
+                          <span>{program.enrollment.keyword}</span>
+                          {copiedKeyword ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Column: AI360 Pill-Assessment Form */}
+                <div className="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-7">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xl font-extrabold text-[var(--text-primary)]">
+                      Nhận lộ trình AI Engineer 360 &amp; đánh giá đầu vào
+                    </h3>
+                    <span className="pill-accent inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold">
+                      <Laptop className="h-3.5 w-3.5" />
+                      {program.learningFormat}
+                    </span>
+                  </div>
+
+                  {!submittedLead ? (
+                    <form onSubmit={handleInlineSubmit} className="mt-6 space-y-4" noValidate>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="ai-name"
+                            className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                          >
+                            Họ và tên <span className="text-highlight">*</span>
+                          </label>
+                          <input
+                            id="ai-name"
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="Ví dụ: Nguyễn Văn An"
+                            className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="ai-phone"
+                            className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                          >
+                            Số điện thoại / Zalo <span className="text-highlight">*</span>
+                          </label>
+                          <input
+                            id="ai-phone"
+                            type="tel"
+                            inputMode="numeric"
+                            required
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="09xxxxxxxx (10 chữ số)"
+                            className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                          Trình độ hiện tại của bạn
+                        </div>
+                        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                          {AI_LEVEL_OPTIONS.map((lvl) => (
+                            <button
+                              key={lvl}
+                              type="button"
+                              onClick={() => setAiLevel(lvl)}
+                              className={`cursor-pointer rounded-xl px-3 py-2.5 text-xs font-bold transition ${
+                                aiLevel === lvl
+                                  ? 'pill-highlight'
+                                  : 'surface-elevated text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                              }`}
+                            >
+                              {lvl}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                          Vị trí mục tiêu sau khóa học
+                        </div>
+                        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                          {program.outcomes.roles.map((r) => (
+                            <button
+                              key={r}
+                              type="button"
+                              onClick={() => setAiRole(r)}
+                              className={`cursor-pointer rounded-xl px-3 py-2.5 text-xs font-bold transition ${
+                                aiRole === r
+                                  ? 'pill-accent'
+                                  : 'surface-elevated text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                              }`}
+                            >
+                              {r}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="ai-note"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                        >
+                          Câu hỏi thêm (tùy chọn)
+                        </label>
+                        <textarea
+                          id="ai-note"
+                          rows={2}
+                          value={note}
+                          onChange={(e) => setNote(e.target.value)}
+                          placeholder="Ví dụ: Mình muốn hỏi lịch học buổi tối và lộ trình chi tiết 8 giai đoạn..."
+                          className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                        />
+                      </div>
+
+                      {formError && (
+                        <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-400">
+                          {formError}
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        className="btn-cta flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-extrabold"
+                      >
+                        <span>Đăng ký nhận lộ trình AI360</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </form>
+                  ) : (
+                    renderSuccessCard()
+                  )}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </section>
     </>

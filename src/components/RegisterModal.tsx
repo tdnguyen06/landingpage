@@ -8,7 +8,9 @@ import {
   Laptop,
   MessageCircle,
   Phone,
+  Rocket,
   Sparkles,
+  Terminal,
   Users,
   X,
 } from 'lucide-react';
@@ -23,12 +25,46 @@ interface RegisterModalProps {
 interface SubmittedLead {
   fullName: string;
   phone: string;
-  learningFormat: string;
+  extra: string;
 }
 
+const MODAL_EXTRA_CONFIG = {
+  emerald: {
+    heading: 'Nhận lộ trình AI Engineer 360',
+    fieldLabel: 'Trình độ hiện tại của bạn',
+    options: ['Bắt đầu từ số 0', 'Đã biết Python / lập trình cơ bản', 'Đang đi làm CNTT / Dữ liệu'],
+    ctaText: 'Nhận lộ trình & tư vấn AI360',
+  },
+  indigo: {
+    heading: 'Tư vấn 1:1 khóa Mobile App Pro',
+    fieldLabel: 'Mục tiêu xây App của bạn',
+    options: [
+      'Xin việc Fresher Mobile App Developer',
+      'Tự làm app thật đưa lên Store',
+      'Dev Web mở rộng sang React Native',
+    ],
+    ctaText: 'Đăng ký tư vấn lộ trình 40 buổi',
+  },
+  teal: {
+    heading: 'Đăng ký tư vấn Embedded & IoT',
+    fieldLabel: 'Hướng đồ án phần cứng quan tâm',
+    options: [
+      'Hệ thống giám sát môi trường',
+      'Điều khiển thiết bị từ xa',
+      'Gateway thu thập dữ liệu IoT',
+    ],
+    ctaText: 'Gửi yêu cầu tư vấn Embedded',
+  },
+};
+
 export function RegisterModal({ program, onClose }: RegisterModalProps) {
+  const cfg = MODAL_EXTRA_CONFIG[program.themeVariant];
+  const isEmbedded = program.themeVariant === 'teal';
+  const isMobile = program.themeVariant === 'indigo';
+
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [extraOption, setExtraOption] = useState(cfg.options[0]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SubmittedLead | null>(null);
   const [copiedKeyword, setCopiedKeyword] = useState(false);
@@ -62,7 +98,7 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
     setSubmitted({
       fullName: trimmedName,
       phone: normalizedPhone,
-      learningFormat: program.learningFormat,
+      extra: extraOption,
     });
   }
 
@@ -81,10 +117,11 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl sm:p-7"
+        className={`relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl sm:p-7 ${
+          isEmbedded ? 'rounded-xl' : isMobile ? 'rounded-[2rem]' : 'rounded-3xl'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Pills + Close Button */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="pill-highlight inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
@@ -111,18 +148,23 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
           </button>
         </div>
 
-        {/* Heading */}
         <div className="mt-4 border-b border-[var(--border-subtle)] pb-4">
           <h3
             id="register-modal-title"
             className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]"
           >
-            Đăng ký nhận tư vấn &amp; giữ chỗ
+            {cfg.heading}
           </h3>
           <p className="text-accent mt-1.5 flex items-center gap-1.5 text-xs font-semibold sm:text-sm">
-            <Sparkles className="text-highlight h-4 w-4 shrink-0" />
+            {isEmbedded ? (
+              <Terminal className="text-highlight h-4 w-4 shrink-0" />
+            ) : isMobile ? (
+              <Rocket className="text-highlight h-4 w-4 shrink-0" />
+            ) : (
+              <Sparkles className="text-highlight h-4 w-4 shrink-0" />
+            )}
             <span>
-              {program.name} • Hình thức học {program.learningFormat}
+              {program.name} • Hình thức {program.learningFormat}
             </span>
           </p>
         </div>
@@ -130,21 +172,11 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
         {!submitted ? (
           <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
             <div>
-              <div className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                Chương trình quan tâm
-              </div>
-              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-bold text-[var(--text-primary)]">
-                <span>{program.name}</span>
-                <span className="text-highlight font-mono-tech shrink-0 text-xs">
-                  {program.duration}
-                </span>
-              </div>
-            </div>
-
-            <div>
               <label
                 htmlFor="lead-full-name"
-                className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                className={`block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] ${
+                  isEmbedded ? 'font-mono-tech' : ''
+                }`}
               >
                 Họ và tên <span className="text-highlight">*</span>
               </label>
@@ -155,14 +187,18 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Ví dụ: Nguyễn Văn An"
-                className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                className={`mt-1.5 w-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none ${
+                  isEmbedded ? 'rounded-lg' : 'rounded-xl'
+                }`}
               />
             </div>
 
             <div>
               <label
                 htmlFor="lead-phone"
-                className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]"
+                className={`block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] ${
+                  isEmbedded ? 'font-mono-tech' : ''
+                }`}
               >
                 Số điện thoại / Zalo <span className="text-highlight">*</span>
               </label>
@@ -174,24 +210,35 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="09xxxxxxxx (10 chữ số)"
-                className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none"
+                className={`mt-1.5 w-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-highlight)] focus:outline-none ${
+                  isEmbedded ? 'rounded-lg' : 'rounded-xl'
+                }`}
               />
             </div>
 
             <div>
-              <div className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                Hình thức học
-              </div>
-              <div className="pill-highlight mt-1.5 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold">
-                <div className="flex items-center gap-2">
-                  <Laptop className="h-4 w-4" />
-                  <span>{program.learningFormat} (Trực tuyến 100%)</span>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-extrabold">
-                  <Check className="h-3 w-3" />
-                  Đã chọn
-                </span>
-              </div>
+              <label
+                htmlFor="lead-extra"
+                className={`block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] ${
+                  isEmbedded ? 'font-mono-tech' : ''
+                }`}
+              >
+                {cfg.fieldLabel}
+              </label>
+              <select
+                id="lead-extra"
+                value={extraOption}
+                onChange={(e) => setExtraOption(e.target.value)}
+                className={`mt-1.5 w-full cursor-pointer border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] focus:border-[var(--brand-highlight)] focus:outline-none ${
+                  isEmbedded ? 'rounded-lg' : 'rounded-xl'
+                }`}
+              >
+                {cfg.options.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {errorMsg && (
@@ -202,9 +249,11 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
 
             <button
               type="submit"
-              className="btn-cta flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-extrabold"
+              className={`btn-cta flex w-full cursor-pointer items-center justify-center gap-2 py-3.5 text-sm font-extrabold ${
+                isEmbedded ? 'rounded-lg' : 'rounded-xl'
+              }`}
             >
-              <span>Gửi thông tin để được tư vấn</span>
+              <span>{cfg.ctaText}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
 
@@ -226,10 +275,6 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
                 <span>Kết nối Zalo</span>
               </a>
             </div>
-
-            <p className="text-center text-[11px] text-[var(--text-muted)]">
-              Thông tin của bạn được bảo mật. Không spam, chỉ tư vấn đúng nhu cầu học.
-            </p>
           </form>
         ) : (
           <div className="mt-5 space-y-4">
@@ -250,8 +295,8 @@ export function RegisterModal({ program, onClose }: RegisterModalProps) {
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[var(--text-muted)]">Chương trình:</dt>
-                  <dd className="text-highlight text-right font-bold">{program.name}</dd>
+                  <dt className="text-[var(--text-muted)]">Nhu cầu:</dt>
+                  <dd className="text-highlight text-right font-bold">{submitted.extra}</dd>
                 </div>
               </dl>
             </div>
