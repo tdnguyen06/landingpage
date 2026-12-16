@@ -14,10 +14,9 @@ import {
   Sun,
   Terminal,
   Wifi,
-  X,
-  ZoomIn,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { FeedbackShowcase } from '../components/FeedbackShowcase';
 import type { ProgramData } from '../types/program';
 
 interface PageProps {
@@ -46,7 +45,6 @@ export function EmbeddedIotPage({
   onOpenRegisterModal,
 }: PageProps) {
   const [selectedModIdx, setSelectedModIdx] = useState(0);
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
   const [copiedKeyword, setCopiedKeyword] = useState(false);
 
   const [fullName, setFullName] = useState('');
@@ -340,29 +338,7 @@ export function EmbeddedIotPage({
             <div className="font-mono-tech text-accent text-xs font-extrabold">[04] VERIFIED_LOGS // FEEDBACK HỌC VIÊN</div>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-4xl">{program.feedback.title}</h2>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {program.feedback.items.map((item, idx) => (
-                <article key={item.name} className="surface-card group flex flex-col overflow-hidden rounded-lg">
-                  <div className="font-mono-tech flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-[11px] font-bold">
-                    <span className="text-highlight">LOG_0{idx + 1}</span>
-                    <span className="text-[var(--text-muted)]">{item.name}</span>
-                  </div>
-                  {item.screenshot && (
-                    <button
-                      type="button"
-                      onClick={() => setLightboxImage({ src: item.screenshot!, alt: item.name })}
-                      className="relative flex aspect-[9/7.8] w-full cursor-zoom-in items-start justify-center overflow-hidden bg-[#e2e9f1]"
-                    >
-                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-contain object-top" />
-                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white opacity-0 transition group-hover:opacity-100">
-                        <ZoomIn className="h-3.5 w-3.5" /> Zoom
-                      </span>
-                    </button>
-                  )}
-                  <div className="mt-auto border-t border-[var(--border-subtle)] p-3.5 text-xs text-[var(--text-muted)]">{item.role}</div>
-                </article>
-              ))}
-            </div>
+            <FeedbackShowcase items={program.feedback.items} variant="industrial" />
           </div>
         </section>
 
@@ -517,17 +493,6 @@ export function EmbeddedIotPage({
           Đăng ký
         </button>
       </div>
-
-      {lightboxImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={() => setLightboxImage(null)}>
-          <div className="relative max-w-xl" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => setLightboxImage(null)} className="absolute top-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md bg-black/70 text-white">
-              <X className="h-4 w-4" />
-            </button>
-            <img src={lightboxImage.src} alt={lightboxImage.alt} className="max-h-[88vh] rounded-lg object-contain" />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

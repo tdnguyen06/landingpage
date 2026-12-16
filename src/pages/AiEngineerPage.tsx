@@ -21,9 +21,9 @@ import {
   Sun,
   Users,
   X,
-  ZoomIn,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { FeedbackShowcase } from '../components/FeedbackShowcase';
 import type { ProgramData } from '../types/program';
 
 interface PageProps {
@@ -39,12 +39,6 @@ const AI_LEVEL_OPTIONS = [
   'Đang đi làm CNTT / Dữ liệu',
 ];
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
-}
-
 export function AiEngineerPage({
   program,
   isDark,
@@ -53,7 +47,6 @@ export function AiEngineerPage({
 }: PageProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeStageIdx, setActiveStageIdx] = useState(5);
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
   const [copiedKeyword, setCopiedKeyword] = useState(false);
 
   const [fullName, setFullName] = useState('');
@@ -382,33 +375,7 @@ export function AiEngineerPage({
               <p className="mt-2 text-sm text-[var(--text-secondary)]">{program.feedback.subtitle}</p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {program.feedback.items.map((item) => (
-                <article key={item.name} className="surface-card group flex flex-col overflow-hidden rounded-3xl transition hover:-translate-y-1">
-                  {item.screenshot && (
-                    <button
-                      type="button"
-                      onClick={() => setLightboxImage({ src: item.screenshot!, alt: `Feedback của ${item.name}` })}
-                      className="relative flex aspect-[9/7.8] w-full cursor-zoom-in items-start justify-center overflow-hidden bg-[#e2e9f1]"
-                    >
-                      <img src={item.screenshot} alt={item.name} loading="lazy" className="h-full w-full object-contain object-top" />
-                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
-                        <ZoomIn className="h-3.5 w-3.5" /> Xem rõ
-                      </span>
-                    </button>
-                  )}
-                  <div className="mt-auto flex items-center gap-3 border-t border-[var(--border-subtle)] p-4">
-                    <div className="pill-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono-tech text-xs font-extrabold">
-                      {getInitials(item.name)}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-bold">{item.name}</div>
-                      <div className="truncate text-xs text-[var(--text-muted)]">{item.role}</div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <FeedbackShowcase items={program.feedback.items} variant="emerald" />
           </div>
         </section>
 
@@ -585,17 +552,6 @@ export function AiEngineerPage({
           Nhận lộ trình AI360
         </button>
       </div>
-
-      {lightboxImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={() => setLightboxImage(null)}>
-          <div className="relative max-w-xl" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => setLightboxImage(null)} className="absolute top-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white">
-              <X className="h-4 w-4" />
-            </button>
-            <img src={lightboxImage.src} alt={lightboxImage.alt} className="max-h-[88vh] rounded-3xl object-contain" />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
