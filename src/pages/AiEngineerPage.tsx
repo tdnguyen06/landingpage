@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { FeedbackShowcase } from '../components/FeedbackShowcase';
+import { RealClassroomGallery } from '../components/RealClassroomGallery';
+import { ScarcityCtaSection, TopUrgencyBar } from '../components/UrgencyCountdown';
 import type { ProgramData } from '../types/program';
 
 interface PageProps {
@@ -83,33 +85,13 @@ export function AiEngineerPage({
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* Classic Full-Width Sticky Header with Top Announcement Strip */}
+      {/* Classic Full-Width Sticky Header with Live Countdown Urgency Bar */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-md">
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/90">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
-            <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
-              <span className="line-clamp-1 font-medium">{program.announcementText}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <a
-                href={`tel:${program.contact.hotlineTel}`}
-                className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-[11px] font-bold text-[var(--text-primary)] sm:inline-flex"
-              >
-                <Phone className="text-accent h-3 w-3" />
-                <span>{program.contact.hotlineDisplay}</span>
-              </a>
-              <button
-                type="button"
-                onClick={onOpenRegisterModal}
-                className="btn-cta inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-bold"
-              >
-                Nhận tư vấn
-                <ArrowRight className="h-3 w-3" />
-              </button>
-            </div>
-          </div>
-        </div>
+        <TopUrgencyBar
+          classSize={program.classSize}
+          onCtaClick={onOpenRegisterModal}
+          variant="emerald"
+        />
 
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5">
@@ -375,9 +357,19 @@ export function AiEngineerPage({
               <p className="mt-2 text-sm text-[var(--text-secondary)]">{program.feedback.subtitle}</p>
             </div>
 
+            <RealClassroomGallery variant="emerald" />
             <FeedbackShowcase items={program.feedback.items} variant="emerald" />
           </div>
         </section>
+
+        <ScarcityCtaSection
+          programName={program.name}
+          classSize={program.classSize}
+          maxSlots={6}
+          filledSlots={4}
+          onCtaClick={onOpenRegisterModal}
+          variant="emerald"
+        />
 
         {/* SECTION: REGISTRATION (Split Outcomes Left + Assessment Form Right) */}
         <section id="dang-ky" className="scroll-mt-24 border-b border-[var(--border-subtle)] py-16 sm:py-20">

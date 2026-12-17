@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { FeedbackShowcase } from '../components/FeedbackShowcase';
+import { RealClassroomGallery } from '../components/RealClassroomGallery';
+import { ScarcityCtaSection, TopUrgencyBar } from '../components/UrgencyCountdown';
 import type { ProgramData } from '../types/program';
 
 interface PageProps {
@@ -82,8 +84,13 @@ export function EmbeddedIotPage({
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* INDUSTRIAL HARDWARE DATASHEET HEADER */}
+      {/* INDUSTRIAL HARDWARE DATASHEET HEADER + COUNTDOWN BAR */}
       <header className="sticky top-0 z-40 border-b-2 border-[var(--border-strong)] bg-[var(--bg-page)]/95 backdrop-blur-md">
+        <TopUrgencyBar
+          classSize={program.classSize}
+          onCtaClick={onOpenRegisterModal}
+          variant="industrial"
+        />
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href="#top" className="flex items-center gap-3">
             <div className="bar-top flex h-9 w-9 items-center justify-center rounded-md text-white">
@@ -338,9 +345,19 @@ export function EmbeddedIotPage({
             <div className="font-mono-tech text-accent text-xs font-extrabold">[04] VERIFIED_LOGS // FEEDBACK HỌC VIÊN</div>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-4xl">{program.feedback.title}</h2>
 
+            <RealClassroomGallery variant="industrial" />
             <FeedbackShowcase items={program.feedback.items} variant="industrial" />
           </div>
         </section>
+
+        <ScarcityCtaSection
+          programName={program.name}
+          classSize={program.classSize}
+          maxSlots={10}
+          filledSlots={7}
+          onCtaClick={onOpenRegisterModal}
+          variant="industrial"
+        />
 
         {/* [05] REGISTRATION SPEC FORM (LEFT) + CAREER TRACKS & HOTLINE (RIGHT) */}
         <section id="dang-ky" className="scroll-mt-20 border-b border-[var(--border-subtle)] py-16">

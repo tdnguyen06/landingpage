@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { FeedbackShowcase } from '../components/FeedbackShowcase';
+import { RealClassroomGallery } from '../components/RealClassroomGallery';
+import { ScarcityCtaSection, TopUrgencyBar } from '../components/UrgencyCountdown';
 import type { ProgramData } from '../types/program';
 
 interface PageProps {
@@ -73,8 +75,13 @@ export function MobileAppPage({
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* FLOATING PILL NAVBAR (Apple / Startup Launch Style — NO top bar!) */}
-      <div className="sticky top-3 z-40 px-4">
+      <TopUrgencyBar
+        classSize={program.classSize}
+        onCtaClick={onOpenRegisterModal}
+        variant="indigo"
+      />
+      {/* FLOATING PILL NAVBAR (Apple / Startup Launch Style) */}
+      <div className="sticky top-3 z-40 mt-2 px-4">
         <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 px-4 py-2.5 shadow-lg backdrop-blur-md sm:px-6">
           <a href="#top" className="flex items-center gap-2">
             <span className="btn-cta flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold">
@@ -349,9 +356,19 @@ export function MobileAppPage({
               <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{program.feedback.title}</h2>
             </div>
 
+            <RealClassroomGallery variant="indigo" />
             <FeedbackShowcase items={program.feedback.items} variant="indigo" />
           </div>
         </section>
+
+        <ScarcityCtaSection
+          programName={program.name}
+          classSize={program.classSize}
+          maxSlots={6}
+          filledSlots={4}
+          onCtaClick={onOpenRegisterModal}
+          variant="indigo"
+        />
 
         {/* CENTERED STARTUP GRADIENT BAND + SINGLE-COLUMN FORM */}
         <section id="dang-ky" className="scroll-mt-24 bg-gradient-to-b from-indigo-500/10 via-pink-500/5 to-transparent py-16 sm:py-20">
