@@ -194,6 +194,14 @@
         "quote": "Nắm rõ bức tranh tổng thể về AI và cách phân tích trade-off sát thực tế trong dự án.",
         "rating": 5,
         "screenshot": "/images/feedback/ai360-real-3.jpg"
+      },
+      {
+        "name": "Nguyễn Minh Quân",
+        "role": "Học viên AI Engineer 360",
+        "cohort": "AI Engineer 360",
+        "quote": "Đi từ nền tảng Python, Git đến xử lý dữ liệu, RAG và triển khai bản demo bỏ vào CV.",
+        "rating": 5,
+        "screenshot": "/images/feedback/ai360-gen-4.jpg"
       }
     ]
   },

@@ -187,6 +187,22 @@
         "quote": "Đi thẳng vào tư duy sản phẩm, kiến trúc ứng dụng và luồng kết nối backend thực tế.",
         "rating": 5,
         "screenshot": "/images/feedback/mobile-real-2.jpg"
+      },
+      {
+        "name": "Phạm Đức Thắng",
+        "role": "Học viên AI Mobile App Engineer Pro",
+        "cohort": "AI Mobile App Engineer Pro",
+        "quote": "Review code 1:1 từ React Native, TypeScript, API đến Store Policy thực tế.",
+        "rating": 5,
+        "screenshot": "/images/feedback/mobile-gen-3.jpg"
+      },
+      {
+        "name": "Trần Khánh Linh",
+        "role": "Học viên AI Mobile App Engineer Pro",
+        "cohort": "AI Mobile App Engineer Pro",
+        "quote": "Code trực tiếp từng buổi, tích hợp tính năng thiết bị và AI chatbot vào app thật.",
+        "rating": 5,
+        "screenshot": "/images/feedback/mobile-gen-4.jpg"
       }
     ]
   },

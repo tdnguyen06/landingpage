@@ -186,6 +186,22 @@
         "quote": "Rèn lại C chuẩn, tự viết driver STM32 và làm FreeRTOS với ESP32 trên kit thật.",
         "rating": 5,
         "screenshot": "/images/feedback/embedded-real-2.jpg"
+      },
+      {
+        "name": "Nguyễn Tuấn Kiệt",
+        "role": "Học viên Embedded & IoT Engineer",
+        "cohort": "Embedded & IoT Engineer",
+        "quote": "Dùng AI hỗ trợ tra cứu datasheet, tự kiểm chứng trên kit STM32 + ESP32 và hoàn thiện gateway IoT.",
+        "rating": 5,
+        "screenshot": "/images/feedback/embedded-gen-3.jpg"
+      },
+      {
+        "name": "Vũ Văn Hải",
+        "role": "Học viên Embedded & IoT Engineer",
+        "cohort": "Embedded & IoT Engineer",
+        "quote": "Nắm chắc C chuẩn, ngoại vi STM32 và FreeRTOS, tự tin trả lời phỏng vấn Firmware.",
+        "rating": 5,
+        "screenshot": "/images/feedback/embedded-gen-4.jpg"
       }
     ]
   },
