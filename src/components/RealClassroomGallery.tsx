@@ -4,39 +4,29 @@ import { Monitor, X, ZoomIn } from 'lucide-react';
 interface ClassroomPhoto {
   id: string;
   imageUrl: string;
-  mode: string;
-  title: string;
-  caption: string;
+  alt: string;
 }
 
 const REAL_ONLINE_PHOTOS: ClassroomPhoto[] = [
   {
     id: 'class-1',
     imageUrl: '/images/classroom/class-1.jpg',
-    mode: 'Lớp Online • 20:24',
-    title: 'Thực chiến triển khai sản phẩm trực tiếp trên lớp',
-    caption: 'Giảng viên và học viên cùng chạy demo, kiểm tra sản phẩm trực tiếp qua Google Meet với lớp sĩ số nhỏ.',
+    alt: 'Hình ảnh lớp học Online thực tế tại Học viện',
   },
   {
     id: 'class-2',
     imageUrl: '/images/classroom/class-2.jpg',
-    mode: 'Lớp Online • Tương tác 1-1',
-    title: 'Vẽ sơ đồ hệ thống & hỏi đáp sôi nổi trực tiếp',
-    caption: 'Phân tích kiến trúc từng bước, học viên trao đổi thẳng trên khung chat và được giải đáp ngay tại buổi học.',
+    alt: 'Hình ảnh buổi học Online tương tác trực tiếp cùng giảng viên',
   },
   {
     id: 'class-3',
     imageUrl: '/images/classroom/class-3.jpg',
-    mode: 'Lớp Online • Thực hành',
-    title: 'Thực hành dòng lệnh & quản trị hạ tầng thực tế',
-    caption: 'Cầm tay chỉ việc trực tiếp trên môi trường Ubuntu/Linux, hiểu rõ cấu trúc hệ thống thay vì học lý thuyết suông.',
+    alt: 'Hình ảnh học viên thực hành trực tiếp trên lớp Online',
   },
   {
     id: 'class-4',
     imageUrl: '/images/classroom/class-4.jpg',
-    mode: 'Lớp Online • 22:02',
-    title: 'Hướng dẫn quy trình CI/CD & triển khai chuẩn doanh nghiệp',
-    caption: 'Review từng dòng cấu hình thực tế, ghi hình 100% buổi học để học viên dễ dàng ôn lại bất cứ lúc nào.',
+    alt: 'Hình ảnh lớp học Online sĩ số nhỏ kèm sát từng học viên',
   },
 ];
 
@@ -61,20 +51,21 @@ export function RealClassroomGallery({ variant = 'emerald' }: RealClassroomGalle
     <div className="mb-10">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-base font-extrabold text-[var(--text-primary)] sm:text-lg">
-          Hình ảnh lớp học Online thực tế
+          Không khí lớp học Online thực tế tại Học viện
         </h3>
         <span className="text-accent text-xs font-semibold">
-          Bấm vào ảnh để xem rõ chi tiết
+          Bấm vào ảnh để xem rõ
         </span>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {REAL_ONLINE_PHOTOS.map((photo) => (
           <button
             key={photo.id}
             type="button"
             onClick={() => setLightbox(photo)}
-            className={`surface-card group flex cursor-pointer flex-col overflow-hidden p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] ${
+            aria-label="Phóng to ảnh lớp học"
+            className={`surface-card group relative block cursor-pointer overflow-hidden p-2 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] ${
               isSharp ? 'rounded-sm' : 'rounded-2xl'
             }`}
           >
@@ -85,28 +76,21 @@ export function RealClassroomGallery({ variant = 'emerald' }: RealClassroomGalle
             >
               <img
                 src={photo.imageUrl}
-                alt={photo.title}
+                alt={photo.alt}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <span
-                className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 bg-black/80 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-sm ${
+                className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-sm ${
                   isSharp ? 'rounded-sm font-mono-tech' : 'rounded-full'
                 }`}
               >
                 <Monitor className="h-3 w-3 text-emerald-400" />
-                {photo.mode}
+                Lớp Online
               </span>
               <span className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white ring-1 ring-white/25 transition-transform group-hover:scale-110">
                 <ZoomIn className="h-4 w-4" />
               </span>
-            </div>
-
-            <div className="mt-3 px-1 pb-1">
-              <p className="text-sm font-extrabold text-[var(--text-primary)]">{photo.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                {photo.caption}
-              </p>
             </div>
           </button>
         ))}
@@ -116,12 +100,12 @@ export function RealClassroomGallery({ variant = 'emerald' }: RealClassroomGalle
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={lightbox.title}
+          aria-label="Ảnh lớp học Online thực tế"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           onClick={() => setLightbox(null)}
         >
           <div
-            className={`relative z-10 max-h-[90vh] max-w-4xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 shadow-2xl ${
+            className={`relative z-10 max-h-[90vh] max-w-4xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2.5 shadow-2xl ${
               isSharp ? 'rounded-sm' : 'rounded-2xl'
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -136,14 +120,11 @@ export function RealClassroomGallery({ variant = 'emerald' }: RealClassroomGalle
             </button>
             <img
               src={lightbox.imageUrl}
-              alt={lightbox.title}
-              className={`max-h-[78vh] w-auto object-contain ${
+              alt={lightbox.alt}
+              className={`max-h-[82vh] w-auto object-contain ${
                 isSharp ? 'rounded-sm' : 'rounded-xl'
               }`}
             />
-            <p className="mt-2.5 text-center text-xs font-semibold text-accent">
-              {lightbox.title} — {lightbox.caption}
-            </p>
           </div>
         </div>
       )}
