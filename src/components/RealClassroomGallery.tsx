@@ -11,18 +11,32 @@ interface ClassroomPhoto {
 
 const REAL_ONLINE_PHOTOS: ClassroomPhoto[] = [
   {
-    id: 'online-1',
-    imageUrl: '/images/classroom/online-1.jpg',
-    mode: 'Lớp Online • Google Meet',
-    title: 'Buổi học Online trực tiếp & ghi hình 100%',
-    caption: 'Giảng viên chia sẻ màn hình, giảng trực tiếp kiến trúc hệ thống và sửa bài ngay trên lớp.',
+    id: 'class-1',
+    imageUrl: '/images/classroom/class-1.jpg',
+    mode: 'Lớp Online • 20:24',
+    title: 'Thực chiến triển khai sản phẩm trực tiếp trên lớp',
+    caption: 'Giảng viên và học viên cùng chạy demo, kiểm tra sản phẩm trực tiếp qua Google Meet với lớp sĩ số nhỏ.',
   },
   {
-    id: 'online-2',
-    imageUrl: '/images/classroom/online-2.jpg',
+    id: 'class-2',
+    imageUrl: '/images/classroom/class-2.jpg',
     mode: 'Lớp Online • Tương tác 1-1',
-    title: 'Kèm sát từng học viên trong lớp sĩ số nhỏ',
-    caption: 'Học viên trao đổi trực tiếp, hỏi đáp lỗi thực tế và được review tiến độ xuyên suốt buổi học.',
+    title: 'Vẽ sơ đồ hệ thống & hỏi đáp sôi nổi trực tiếp',
+    caption: 'Phân tích kiến trúc từng bước, học viên trao đổi thẳng trên khung chat và được giải đáp ngay tại buổi học.',
+  },
+  {
+    id: 'class-3',
+    imageUrl: '/images/classroom/class-3.jpg',
+    mode: 'Lớp Online • Thực hành',
+    title: 'Thực hành dòng lệnh & quản trị hạ tầng thực tế',
+    caption: 'Cầm tay chỉ việc trực tiếp trên môi trường Ubuntu/Linux, hiểu rõ cấu trúc hệ thống thay vì học lý thuyết suông.',
+  },
+  {
+    id: 'class-4',
+    imageUrl: '/images/classroom/class-4.jpg',
+    mode: 'Lớp Online • 22:02',
+    title: 'Hướng dẫn quy trình CI/CD & triển khai chuẩn doanh nghiệp',
+    caption: 'Review từng dòng cấu hình thực tế, ghi hình 100% buổi học để học viên dễ dàng ôn lại bất cứ lúc nào.',
   },
 ];
 
